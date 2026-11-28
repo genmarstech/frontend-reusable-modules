@@ -470,7 +470,7 @@ function BusinessOnboarding() {
 
     const finishOnboarding = () => {
         if (!business?.id) return;
-        navigate(`/dashboard/${business.id}/overview`, { replace: true });
+        navigate(`/dashboard/${business.slug || business.id}/overview`, { replace: true });
     };
 
     // --------------------------------------------------

@@ -57,7 +57,8 @@ function DefaultRoutes() {
         <Route path="/onboarding/business" element={<BusinessOnboarding />} />
         <Route path="/businesses" element={<BusinessSelection />} />
 
-        <Route path="/dashboard/:businessId" element={<DashboardLayout />}>
+        {/* :businessRef is the business slug; old numeric ids still work and redirect */}
+        <Route path="/dashboard/:businessRef" element={<DashboardLayout />}>
           <Route index element={<Navigate to="overview" replace />} />
           <Route path="overview" element={<DashboardOverview />} />
           <Route path="bookings" element={<BookingsPage />} />

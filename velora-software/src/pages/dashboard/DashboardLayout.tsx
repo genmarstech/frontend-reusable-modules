@@ -19,7 +19,7 @@ import {
     Users,
 } from "lucide-react";
 
-import { getBusiness, getBusinessStaff, getServices } from "../../lib/api/auth";
+import { getBusiness, getBusinessStaff, getMyBusiness, getServices } from "../../lib/api/auth";
 import {
     getBookings,
     getBookingsSeenAt,
@@ -64,14 +64,37 @@ const NAV = [
     { to: "settings", label: "Settings", icon: Settings },
 ] as const;
 
+const isNumericRef = (ref: string) => /^\d+$/.test(ref);
+
+/** The same page and query, for the business's slug: /dashboard/6/bookings?x -> /dashboard/glow-salon/bookings?x */
+function dashboardPathFor(slug: string) {
+    const { pathname, search, hash } = window.location;
+    const rest = pathname.split("/").slice(3).join("/");
+    return `/dashboard/${encodeURIComponent(slug)}${rest ? `/${rest}` : ""}${search}${hash}`;
+}
+
 function DashboardLayout() {
-    const { businessId } = useParams<{ businessId: string }>();
-    const id = Number(businessId);
-    const validId = Number.isInteger(id) && id > 0;
+    // The URL names the business by its booking-link slug (/dashboard/glow-salon/overview).
+    // Older numeric links (/dashboard/6/overview) still open and are switched to the slug.
+    // Either way the server only returns businesses this account owns.
+    const { businessRef = "" } = useParams<{ businessRef: string }>();
     const navigate = useNavigate();
     const { logout, user } = useAuth();
 
-    const [business, setBusiness] = useState<Business | null>(null);
+    // Slug -> id, found among this account's businesses. Set from async results and
+    // events only, so the id below can be worked out during render.
+    const [resolved, setResolved] = useState<{ ref: string; id: number | null }>({ ref: "", id: null });
+    const [business, setBusinessState] = useState<Business | null>(null);
+    const numericRef = isNumericRef(businessRef);
+    const id: number | null = numericRef
+        ? Number(businessRef)
+        : business?.slug === businessRef
+          ? business.id
+          : resolved.ref === businessRef
+            ? resolved.id
+            : null;
+    const validId = id !== null && Number.isInteger(id) && id > 0;
+    const refError = !numericRef && resolved.ref === businessRef && resolved.id === null;
     const [policy, setPolicy] = useState<BookingPolicy | null>(null);
     const [services, setServices] = useState<Service[]>([]);
     const [staff, setStaff] = useState<Staff[]>([]);
@@ -80,6 +103,39 @@ function DashboardLayout() {
     const [newBookings, setNewBookings] = useState<Booking[]>([]);
     const [failedMessages, setFailedMessages] = useState(0);
     const { pathname } = useLocation();
+
+    // Which of this account's businesses the slug in the URL points to.
+    const needsLookup = !numericRef && business?.slug !== businessRef && resolved.ref !== businessRef;
+    useEffect(() => {
+        if (!needsLookup) return;
+        let active = true;
+        getMyBusiness()
+            .then((list) => {
+                const match = (Array.isArray(list) ? list : []).find((b) => b.slug === businessRef);
+                if (active) setResolved({ ref: businessRef, id: match ? match.id : null });
+            })
+            .catch(() => active && setResolved({ ref: businessRef, id: null }));
+        return () => {
+            active = false;
+        };
+    }, [needsLookup, businessRef]);
+
+    // Old numeric link: once the business is loaded, show its slug in the address bar instead.
+    useEffect(() => {
+        if (business?.slug && numericRef && business.id === Number(businessRef)) {
+            navigate(dashboardPathFor(business.slug), { replace: true });
+        }
+    }, [business, businessRef, numericRef, navigate]);
+
+    // The owner changed the booking link in Settings: follow it in the address bar.
+    const setBusiness = useCallback(
+        (next: Business) => {
+            setBusinessState(next);
+            setResolved({ ref: next.slug, id: next.id });
+            if (next.slug && next.slug !== businessRef) navigate(dashboardPathFor(next.slug), { replace: true });
+        },
+        [businessRef, navigate]
+    );
 
     // Tab title: "Bookings · Glow Salon · Velora"
     const section = pathname.split("/")[3] || "overview";
@@ -91,12 +147,12 @@ function DashboardLayout() {
     );
 
     useEffect(() => {
-        if (!validId) return;
+        if (!validId || id === null) return;
         let active = true;
         Promise.all([getBusiness(id), getPolicy(id), getServices(id), getBusinessStaff(id)])
             .then(([b, p, s, t]) => {
                 if (!active) return;
-                setBusiness(b);
+                setBusinessState(b);
                 setPolicy(p);
                 setServices(s);
                 setStaff(t);
@@ -112,7 +168,7 @@ function DashboardLayout() {
 
     // Badge on "Bookings": online bookings made since the owner last looked.
     useEffect(() => {
-        if (!validId) return;
+        if (!validId || id === null) return;
         let active = true;
         const check = () => {
             const since = getBookingsSeenAt(id) || new Date(Date.now() - 7 * 86400000).toISOString();
@@ -154,11 +210,11 @@ function DashboardLayout() {
     }, [navOpen]);
 
     const reloadServices = useCallback(async () => {
-        setServices(await getServices(id));
+        if (id) setServices(await getServices(id));
     }, [id]);
 
     const reloadStaff = useCallback(async () => {
-        setStaff(await getBusinessStaff(id));
+        if (id) setStaff(await getBusinessStaff(id));
     }, [id]);
 
     const handleLogout = async () => {
@@ -177,19 +233,24 @@ function DashboardLayout() {
         }
     }, [business?.slug, id]);
 
-    if (!validId || error) {
+    const notFound = refError || (isNumericRef(businessRef) && !validId);
+    if (notFound || error) {
         return (
             <StatusPage
                 art={<LostArt />}
                 title="We couldn’t open this business"
-                text={validId ? error : "That link does not point to a business."}
+                text={
+                    notFound
+                        ? "That link does not point to one of your businesses."
+                        : error
+                }
             >
                 <Link to="/businesses" className="v-btn">Back to your businesses</Link>
             </StatusPage>
         );
     }
 
-    if (!business || !policy) {
+    if (!validId || !business || !policy || business.id !== id) {
         return <PageLoading label="Loading your workspace..." />;
     }
 
@@ -198,6 +259,7 @@ function DashboardLayout() {
             name={user?.name || business.business_name}
             email={user?.email || ""}
             slug={business.slug}
+            base={`/dashboard/${encodeURIComponent(business.slug || String(business.id))}`}
             newBookings={newBookings}
             failedMessages={failedMessages}
             timeZone={policy.timezone}
@@ -338,6 +400,7 @@ function AccountActions({
     name,
     email,
     slug,
+    base,
     newBookings,
     failedMessages,
     timeZone,
@@ -347,6 +410,9 @@ function AccountActions({
     name: string;
     email: string;
     slug: string;
+    /** Absolute dashboard path, e.g. /dashboard/glow-salon. This menu renders inside each
+     * page's header, so relative links would resolve under the page (/overview/settings → 404). */
+    base: string;
     newBookings: Booking[];
     failedMessages: number;
     timeZone: string;
@@ -399,7 +465,7 @@ function AccountActions({
                     <strong className="v-popover-title">Notifications</strong>
                     {count === 0 && <p className="v-popover-empty">You’re all caught up.</p>}
                     {newBookings.slice(0, 5).map((b) => (
-                        <Link key={b.id} to="bookings?sort=newest" className="v-popover-item" onClick={() => setOpen(null)}>
+                        <Link key={b.id} to={`${base}/bookings?sort=newest`} className="v-popover-item" onClick={() => setOpen(null)}>
                             <Avatar name={b.customer_name} size={30} />
                             <span>
                                 <b>{b.customer_name}</b> booked {b.service_name}
@@ -410,12 +476,12 @@ function AccountActions({
                         </Link>
                     ))}
                     {newBookings.length > 5 && (
-                        <Link to="bookings?sort=newest" className="v-popover-more" onClick={() => setOpen(null)}>
+                        <Link to={`${base}/bookings?sort=newest`} className="v-popover-more" onClick={() => setOpen(null)}>
                             {newBookings.length - 5} more new bookings →
                         </Link>
                     )}
                     {failedMessages > 0 && (
-                        <Link to="notifications" className="v-popover-item is-warning" onClick={() => setOpen(null)}>
+                        <Link to={`${base}/notifications`} className="v-popover-item is-warning" onClick={() => setOpen(null)}>
                             <span className="v-popover-icon"><Bell size={15} /></span>
                             <span>
                                 <b>{failedMessages}</b> {failedMessages === 1 ? "message" : "messages"} could not be sent
@@ -448,10 +514,10 @@ function AccountActions({
                     >
                         <Link2 size={15} /> {copied ? "Link copied" : "Copy booking link"}
                     </button>
-                    <Link className="v-popover-link" to="settings" role="menuitem" onClick={() => setOpen(null)}>
+                    <Link className="v-popover-link" to={`${base}/settings`} role="menuitem" onClick={() => setOpen(null)}>
                         <Settings size={15} /> Settings
                     </Link>
-                    <Link className="v-popover-link" to="/businesses" role="menuitem">
+                    <Link className="v-popover-link" to="/businesses" role="menuitem" onClick={() => setOpen(null)}>
                         <Users size={15} /> Switch business
                     </Link>
                     <button type="button" className="v-popover-link" role="menuitem" onClick={onLogout}>
