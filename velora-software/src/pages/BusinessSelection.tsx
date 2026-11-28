@@ -37,7 +37,7 @@ function BusinessSelection() {
     }, [navigate]);
 
     const selectBusiness = (business: Business): void => {
-        navigate(`/dashboard/${business.id}/overview`);
+        navigate(`/dashboard/${business.slug || business.id}/overview`);
     };
 
     const createNewBusiness = (): void => {
