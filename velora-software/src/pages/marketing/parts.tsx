@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 /** The heading block at the top of each public page. */
 export function PageIntro({
@@ -53,9 +53,6 @@ export function FinalCta({
 }) {
     return (
         <section className="final-cta">
-            <div className="cta-decoration" aria-hidden="true">
-                <Sparkles />
-            </div>
             <span>{eyebrow}</span>
             <h2>
                 Make room for what

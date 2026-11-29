@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, Banknote, Cross, Play, Scissors, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Banknote, Cross, Play, Scissors, ShieldCheck, Zap } from "lucide-react";
 import { BookingArt, ClientsArt, PhoneBookingArt, SuccessArt } from "../../components/Illustrations";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { PHOTOS } from "../../lib/photos";
@@ -22,10 +22,7 @@ function Home() {
       {/* HERO */}
       <section className="hero2">
         <div className="hero2-content">
-          <div className="hero2-tag">
-            <Sparkles size={16} aria-hidden="true" />
-            <span>The complete salon &amp; beauty business solution</span>
-          </div>
+          <p className="hero2-tag">For salons, barbershops, spas &amp; clinics</p>
 
           <h1>
             Beautifully

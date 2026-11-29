@@ -12,7 +12,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  Sparkles,
   Loader2,
   AlertCircle,
   CheckCircle2
@@ -23,7 +22,7 @@ import { handleApiError } from "../lib/api/handleErrors";
 import "./Register.css";
 import ProductPeek from "../components/ProductPeek";
 import { Link, useNavigate } from "react-router";
-import { Logo } from "../components/Brand";
+import { Logo, LogoMark } from "../components/Brand";
 import type { RegisterPayload } from "../types/register.auth";
 import { RegisterUser } from "../lib/api/auth";
 import { useAuth } from "../context/auth-context";
@@ -175,7 +174,6 @@ function Register() {
 
           <div className="brand-message">
             <div className="brand-tag">
-              <Sparkles size={15} />
               <span>WELCOME TO VELORA</span>
             </div>
 
@@ -197,7 +195,7 @@ function Register() {
           <div className="brand-bottom">
             <div className="brand-decoration">
               <div className="decoration-circle">
-                <Sparkles size={28} />
+                <LogoMark />
               </div>
             </div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import { Logo } from "../components/Brand";
 import type { ChangeEvent, FormEvent } from "react";
@@ -15,6 +15,7 @@ import {
 } from "../lib/api/auth";
 
 import "./BusinessOnboarding.css";
+import { shrinkLogo } from "../lib/images";
 import HoursEditor from "./dashboard/HoursEditor";
 
 interface BusinessFormData {
@@ -80,6 +81,17 @@ function getApiErrors(data: unknown): FieldErrors {
     return errors;
 }
 
+
+function newRequestId(): string {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+        return crypto.randomUUID();
+    }
+    // Older browsers: a v4-shaped id from Math.random is enough here.
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+        (Number(c) ^ ((Math.random() * 16) >> (Number(c) / 4))).toString(16)
+    );
+}
+
 function BusinessOnboarding() {
     const { user, loading } = useAuth();
     const navigate = useNavigate();
@@ -94,6 +106,10 @@ function BusinessOnboarding() {
 
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState<boolean>(false);
+    // One id for this business, sent with every "Create business" attempt. If an
+    // attempt times out after the server already saved the business, pressing
+    // the button again returns that business instead of making a second one.
+    const creationRequestId = useRef<string>(newRequestId());
     const [error, setError] = useState<string>("");
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
@@ -207,11 +223,16 @@ function BusinessOnboarding() {
             String(Math.max(1, Number(formData.number_of_service_users) || 1))
         );
 
-        if (formData.business_logo) {
-            payload.append("business_logo", formData.business_logo);
-        }
+        payload.append("creation_request_id", creationRequestId.current);
 
         try {
+            if (formData.business_logo) {
+                payload.append(
+                    "business_logo",
+                    await shrinkLogo(formData.business_logo)
+                );
+            }
+
             const response = await createBusiness(payload);
 
             const createdBusiness: Business = response;
@@ -228,7 +249,13 @@ function BusinessOnboarding() {
         } catch (err: unknown) {
             console.error("Business creation failed:", err);
 
-            if (axios.isAxiosError(err)) {
+            if (axios.isAxiosError(err) && !err.response) {
+                setError(
+                    err.code === "ECONNABORTED" || err.code === "ETIMEDOUT"
+                        ? "This is taking longer than usual. Press Create business again; your business will not be created twice."
+                        : "We couldn't reach Velora. Check your connection and press Create business again."
+                );
+            } else if (axios.isAxiosError(err)) {
                 const responseData = err.response?.data;
 
                 setFieldErrors(getApiErrors(responseData));
