@@ -190,46 +190,6 @@ body,
   padding: 13px 24px;
 }
 
-/* ---------- Business picker ---------- */
-
-.business-selection {
-  background: #f7f4ee;
-}
-
-.business-selection header.business-selection-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-}
-
-.business-selection-eyebrow {
-  display: inline-flex;
-  margin-bottom: 14px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #e5e9dc;
-  color: #26332c;
-}
-
-.create-business-button {
-  border-radius: 999px !important;
-  padding: 13px 24px !important;
-}
-
-.business-grid {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
-  justify-content: center;
-}
-
-.business-card {
-  padding: 18px;
-  border-color: #ebe7dc;
-  border-radius: 22px;
-  background: #fffefb;
-  box-shadow: 0 1px 2px rgba(29, 40, 34, .03), 0 14px 34px rgba(29, 40, 34, .06);
-}
-
 /* ---------- Business onboarding ---------- */
 
 .business-onboarding {

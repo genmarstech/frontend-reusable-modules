@@ -44,6 +44,7 @@ import { LostArt } from "../../components/Illustrations";
 import StatusPage from "../../components/StatusPage";
 import { usePageMeta } from "../../lib/usePageMeta";
 
+import { rememberLastBusiness } from "../../lib/lastBusiness";
 import "../DashboardOverview.css";
 import "../../styles/dashboard.css";
 import "../../styles/dashboard-refresh.css";
@@ -153,6 +154,7 @@ function DashboardLayout() {
             .then(([b, p, s, t]) => {
                 if (!active) return;
                 setBusinessState(b);
+                rememberLastBusiness(b.slug);
                 setPolicy(p);
                 setServices(s);
                 setStaff(t);
