@@ -6,17 +6,14 @@ import {
     CalendarDays,
     Check,
     Clock,
-    Heart,
     History,
     Loader2,
     MessageCircle,
     RotateCcw,
     Search,
-    ShieldCheck,
     Sparkles,
     UserRound,
     Users,
-    Zap,
 } from "lucide-react";
 
 import {
@@ -35,11 +32,10 @@ import type { PublicBooking, PublicBusiness, PublicService, Slot } from "../../t
 import type { CustomerSession, FavouriteService } from "../../types/customers";
 import { CustomerAuthForm, type AuthMode } from "./CustomerAuth";
 import { Alert, Field, PageLoading } from "../../components/ui";
-import { LogoMark } from "../../components/Brand";
 import { LostArt, SuccessArt } from "../../components/Illustrations";
 import { BookingOrnament } from "../../components/CategoryArt";
-import { LeafSpray } from "../../components/Decor";
-import { heroPhotoFor, serviceLook } from "../../lib/bookingLook";
+import { BookingFooter, BookingShell, BookingTrust } from "../../components/BookingShell";
+import { contactLinks, serviceLook } from "../../lib/bookingLook";
 import { artThemeFor } from "../../lib/artTheme";
 import StatusPage from "../../components/StatusPage";
 import { usePageMeta } from "../../lib/usePageMeta";
@@ -415,10 +411,16 @@ function BookingPage() {
     const logo = mediaUrl(business.business_logo);
     const staffName = staffId ? business.staff.find((m) => m.id === staffId)?.staff_name : null;
     const artTheme = artThemeFor(business.business_category);
-    const hero = heroPhotoFor(artTheme);
+    const shell = {
+        name: business.business_name,
+        slug: business.slug,
+        logo,
+        category: business.business_category,
+        whatsappNumber: business.whatsapp_number,
+        email: business.business_email,
+    };
     const categoryLabel = CATEGORY_LABELS[business.business_category] || business.business_category_label || "";
-    const whatsappLink = business.whatsapp_number ? `https://wa.me/${business.whatsapp_number.replace(/\D/g, "")}` : "";
-    const contactLink = whatsappLink || (business.business_email ? `mailto:${business.business_email}` : "");
+    const whatsappLink = contactLinks(shell).whatsapp;
     const closed = business.services.length === 0 || business.accepting_bookings === false;
     const q = query.trim().toLowerCase();
     const shownServices = q
@@ -434,20 +436,14 @@ function BookingPage() {
     const scrollToCard = () => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
     return (
-        <main className="bk-page bkx">
-            <LeafSpray className="bkx-leaf bkx-leaf-top" />
-            <LeafSpray className="bkx-leaf bkx-leaf-bottom" />
-
-            <header className="bkx-nav">
-                <Link to={`/book/${business.slug}`} className="bkx-brand" onClick={() => step !== "done" && setStep("service")}>
-                    <span className="bkx-brand-tile">{logo ? <img src={logo} alt="" /> : business.business_name.charAt(0)}</span>
-                    <span className="bkx-brand-name">{business.business_name}</span>
-                </Link>
-                <nav className="bkx-links" aria-label="Booking page">
-                    <button type="button" onClick={() => { if (step !== "done") setStep("service"); scrollToCard(); }}>Our services</button>
-                    {contactLink && <a href={contactLink} target="_blank" rel="noreferrer">Contact</a>}
-                </nav>
-                <div className="bkx-account">
+        <BookingShell
+            business={shell}
+            chip={<><CalendarDays size={15} /> Book your appointment{categoryLabel ? ` · ${categoryLabel}` : ""}</>}
+            intro={business.business_description || `Book your favourite ${categoryLabel ? categoryLabel.toLowerCase() + " " : ""}service in just a few clicks.`}
+            note={account && <><UserRound size={14} /> Welcome back, {account.first_name}</>}
+            links={<button type="button" onClick={() => { if (step !== "done") setStep("service"); scrollToCard(); }}>Our services</button>}
+            account={
+                <>
                     {business.chat_links?.whatsapp && (
                         <a className="bkx-pill" href={business.chat_links.whatsapp} target="_blank" rel="noreferrer">
                             <MessageCircle size={15} /> <span>WhatsApp</span>
@@ -465,28 +461,10 @@ function BookingPage() {
                             </button>
                         )
                     )}
-                    <button type="button" className="bkx-cta" onClick={scrollToCard}>
-                        Book appointment <ArrowRight size={16} />
-                    </button>
-                </div>
-            </header>
-
-            <section className="bkx-hero">
-                <div className="bkx-hero-photo" aria-hidden="true">
-                    <picture>
-                        <source media="(max-width: 760px)" srcSet={hero.phone} />
-                        <img src={hero.src} alt="" style={{ objectPosition: hero.position }} />
-                    </picture>
-                </div>
-                <div className="bkx-hero-text">
-                    <span className="bkx-chip"><CalendarDays size={15} /> Book your appointment{categoryLabel ? ` · ${categoryLabel}` : ""}</span>
-                    <h1>{business.business_name}</h1>
-                    <p>{business.business_description || `Book your favourite ${categoryLabel ? categoryLabel.toLowerCase() + " " : ""}service in just a few clicks.`}</p>
-                    {account && <span className="bkx-hello"><UserRound size={14} /> Welcome back, {account.first_name}</span>}
-                </div>
-            </section>
-
-            <div className="bkx-wrap">
+                </>
+            }
+            cta={{ label: "Book appointment", onClick: scrollToCard }}
+        >
                 <div className="bkx-card" ref={cardRef}>
                     <ol className="bkx-stepper">
                         {STEP_LABELS.map((label, i) => {
@@ -863,18 +841,9 @@ function BookingPage() {
                     </div>
                 )}
 
-                <ul className="bkx-trust">
-                    <li><ShieldCheck size={26} strokeWidth={1.5} /><div><strong>Private &amp; secure</strong><small>Your details go only to {business.business_name}</small></div></li>
-                    <li><Zap size={26} strokeWidth={1.5} /><div><strong>Book in a minute</strong><small>No calls, no waiting</small></div></li>
-                    <li><Heart size={26} strokeWidth={1.5} /><div><strong>Easy to change</strong><small>Reschedule or cancel online, up to {business.policy.cancellation_window_hours}h before</small></div></li>
-                </ul>
-
-                <div className="bk-footer">
-                    {whatsappLink && <>Questions? <a href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp {business.business_name}</a><br /></>}
-                    <Link to="/" className="bk-powered">Powered by <LogoMark /> <span>velora.</span></Link>
-                </div>
-            </div>
-        </main>
+                <BookingTrust businessName={business.business_name} changeHours={business.policy.cancellation_window_hours} />
+                <BookingFooter business={shell} />
+        </BookingShell>
     );
 }
 

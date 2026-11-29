@@ -60,3 +60,18 @@ export function serviceLook(name: string): { icon: LucideIcon; tone: ServiceTone
     const hit = LOOKS.find(([re]) => re.test(lower));
     return hit ? { icon: hit[1], tone: hit[2] } : { icon: Sparkles, tone: "sage" };
 }
+
+/** What the booking pages' top bar and footer need to know about a business. */
+export interface ShellBusiness {
+    name: string;
+    slug: string;
+    logo?: string | null;
+    category?: string | null;
+    whatsappNumber?: string;
+    email?: string;
+}
+
+export function contactLinks(business: ShellBusiness) {
+    const whatsapp = business.whatsappNumber ? `https://wa.me/${business.whatsappNumber.replace(/\D/g, "")}` : "";
+    return { whatsapp, contact: whatsapp || (business.email ? `mailto:${business.email}` : "") };
+}
