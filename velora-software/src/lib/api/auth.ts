@@ -117,3 +117,22 @@ export const updateStaff = async (
 export const deleteStaff = async (staffId: number): Promise<void> => {
     await backendClient.delete(`bn/staff/${staffId}/`);
 };
+
+// ------------------------------------------------------------------
+// Forgot password (business owners)
+// ------------------------------------------------------------------
+
+export interface PasswordResetLink {
+    uid: string;
+    token: string;
+}
+
+/** Always resolves with the same message, whether or not the email has an account. */
+export const requestPasswordReset = async (email: string): Promise<{ message: string }> =>
+    (await backendClient.post<{ message: string }>("idn/api/auth/password-reset/", { email })).data;
+
+export const validatePasswordReset = async (link: PasswordResetLink): Promise<{ valid: boolean; email?: string }> =>
+    (await backendClient.post<{ valid: boolean; email?: string }>("idn/api/auth/password-reset/validate/", link)).data;
+
+export const confirmPasswordReset = async (payload: PasswordResetLink & { password: string }): Promise<AuthResponse> =>
+    (await backendClient.post<AuthResponse>("idn/api/auth/password-reset/confirm/", payload)).data;

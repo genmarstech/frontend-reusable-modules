@@ -32,3 +32,15 @@ export const updateCustomerProfile = async (business: string, payload: { full_na
 
 export const getMyBookings = async (business: string) =>
     (await backendClient.get<CustomerBookings>("cu/bookings/", { params: { business } })).data;
+
+// Forgot password. The link in the email opens /book/<slug>/reset-password.
+
+/** `identifier` is the phone number or email on the account. The answer is the same either way. */
+export const requestCustomerPasswordReset = async (business: string, identifier: string) =>
+    (await backendClient.post<{ message: string }>("cu/password-reset/", { business, identifier })).data;
+
+export const validateCustomerPasswordReset = async (link: { uid: string; token: string }) =>
+    (await backendClient.post<{ valid: boolean; first_name?: string }>("cu/password-reset/validate/", link)).data;
+
+export const confirmCustomerPasswordReset = async (payload: { business: string; uid: string; token: string; password: string }) =>
+    (await backendClient.post<CustomerSession>("cu/password-reset/confirm/", payload)).data;

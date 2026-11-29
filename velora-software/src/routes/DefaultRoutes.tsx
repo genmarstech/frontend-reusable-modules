@@ -13,6 +13,8 @@ const Terms = lazy(() => import("../pages/marketing/Legal").then((m) => ({ defau
 const Privacy = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Privacy })))
 const Login = lazy(() => import("../pages/Login"))
 const Register = lazy(() => import("../pages/Register"))
+const ForgotPassword = lazy(() => import("../pages/PasswordReset").then((m) => ({ default: m.ForgotPassword })))
+const ResetPassword = lazy(() => import("../pages/PasswordReset").then((m) => ({ default: m.ResetPassword })))
 const BusinessOnboarding = lazy(() => import("../pages/BusinessOnboarding"))
 const BusinessSelection = lazy(() => import("../pages/BusinessSelection"))
 const DashboardOverview = lazy(() => import("../pages/DashboardOverview"))
@@ -30,6 +32,7 @@ const ChannelsPage = lazy(() => import("../pages/dashboard/ChannelsPage"))
 const BookingPage = lazy(() => import("../pages/public/BookingPage"))
 const ManageBooking = lazy(() => import("../pages/public/ManageBooking"))
 const CustomerBookings = lazy(() => import("../pages/public/CustomerBookings"))
+const CustomerResetPassword = lazy(() => import("../pages/public/CustomerResetPassword"))
 const NotFound = lazy(() => import("../pages/NotFound"))
 
 function DefaultRoutes() {
@@ -47,10 +50,13 @@ function DefaultRoutes() {
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Customer-facing: guests can book; customers can join a business and rebook */}
       <Route path="/book/:businessRef" element={<BookingPage />} />
       <Route path="/book/:businessRef/account" element={<CustomerBookings />} />
+      <Route path="/book/:businessRef/reset-password" element={<CustomerResetPassword />} />
       <Route path="/manage/:token" element={<ManageBooking />} />
 
       <Route element={<ProtectedRoute />}>

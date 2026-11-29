@@ -236,3 +236,69 @@ body,
 .progress-fill {
   background: #3e5948;
 }
+
+/* Forgot password / new password pages (pages/PasswordReset.tsx) */
+a.login-submit {
+  text-decoration: none;
+}
+
+.login-submit.reset-secondary {
+  background: transparent;
+  color: #3e5948;
+  border: 1px solid #cfd8cc;
+  box-shadow: none;
+}
+
+.login-submit.reset-secondary:hover:not(:disabled) {
+  background: #eef2ea;
+}
+
+.reset-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  color: #56735b;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reset-back:hover {
+  color: #2f463a;
+}
+
+.reset-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 4px 0 18px;
+  border-radius: 12px;
+  background: #eef2ea;
+  border: 1px solid #dfe6da;
+  color: #3e5948;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reset-note svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.reset-hint {
+  display: block;
+  margin-top: 7px;
+  color: #9ba298;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.reset-checking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #627c69;
+  font-size: 13px;
+}
