@@ -1,0 +1,59 @@
+/* Sign in with Google: a white button on the cream pages, the brand green on hover. */
+
+.google-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #dfe3da;
+    background: #fff;
+    color: #2b3a30;
+    font-family: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.google-btn:hover {
+    border-color: #405b49;
+    box-shadow: 0 6px 18px rgba(38, 51, 44, 0.08);
+    transform: translateY(-1px);
+}
+
+.google-btn:focus-visible {
+    outline: 2px solid #405b49;
+    outline-offset: 2px;
+}
+
+.google-btn-login {
+    min-height: 52px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.google-btn-booking {
+    min-height: 46px;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+.google-or {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: #9ba298;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.google-or::before,
+.google-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eceee8;
+}

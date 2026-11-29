@@ -1,13 +1,15 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
 import { loginCustomer, registerCustomer, requestCustomerPasswordReset } from "../../lib/api/customers";
+import { clearGoogleParams, finishGoogleSignIn, googleErrorMessage, googleStartUrl } from "../../lib/api/google";
+import { GoogleButton, OrDivider } from "../../components/GoogleButton";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import type { CustomerSession } from "../../types/customers";
 import { Alert, Field } from "../../components/ui";
 
 export type AuthMode = "join" | "signin";
-type FormMode = AuthMode | "forgot";
+type FormMode = AuthMode | "forgot" | "google";
 
 /**
  * Sign up ("join") or sign in as a customer of one business, from its booking link.
@@ -18,21 +20,29 @@ export function CustomerAuthForm({
     businessSlug,
     businessName,
     initialMode = "join",
+    googleSignIn = false,
+    googlePending = null,
     onDone,
     onCancel,
 }: {
     businessSlug: string;
     businessName: string;
     initialMode?: AuthMode;
+    /** Offer "Continue with Google" (from the customer session). */
+    googleSignIn?: boolean;
+    /** A first-time Google sign-in still waiting for a name and WhatsApp number. */
+    googlePending?: CustomerSession["google_pending"];
     onDone: (session: CustomerSession) => void;
     onCancel?: () => void;
 }) {
-    const [mode, setMode] = useState<FormMode>(initialMode);
+    const [mode, setMode] = useState<FormMode>(googlePending ? "google" : initialMode);
     const [form, setForm] = useState({ full_name: "", phone_number: "", email: "", password: "" });
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
-    const [error, setError] = useState("");
+    // A refused Google sign-in comes back to this page as ?google_error=<code>.
+    const [error, setError] = useState(() => googleErrorMessage(new URLSearchParams(window.location.search).get("google_error")));
     const [busy, setBusy] = useState(false);
+    useEffect(clearGoogleParams, []);
 
     const switchTo = (next: FormMode) => {
         setMode(next);
@@ -87,6 +97,18 @@ export function CustomerAuthForm({
         }
     };
 
+    if (mode === "google" && googlePending) {
+        return (
+            <GoogleFinish
+                businessSlug={businessSlug}
+                businessName={businessName}
+                pending={googlePending}
+                onDone={onDone}
+                onSignIn={() => switchTo("signin")}
+            />
+        );
+    }
+
     if (mode === "forgot") {
         return (
             <CustomerForgotPassword
@@ -115,6 +137,15 @@ export function CustomerAuthForm({
                     : "Sign in with your phone number to see your bookings and rebook in a tap."}
             </p>
             <Alert>{error}</Alert>
+            {googleSignIn && (
+                <>
+                    <GoogleButton
+                        variant="booking"
+                        href={googleStartUrl({ as: "customer", business: businessSlug, next: window.location.pathname })}
+                    />
+                    <OrDivider label="or use your phone number" />
+                </>
+            )}
             <div className="v-form-grid">
                 {mode === "join" && (
                     <Field label="Full name" error={errors.full_name}>
@@ -248,6 +279,105 @@ function CustomerForgotPassword({
                     {busy ? "Sending..." : "Email me a link"}
                 </button>
             </div>
+        </form>
+    );
+}
+
+/**
+ * The one extra step for a first-time Google customer. Google gives us their name and
+ * email but not a phone number, and the phone number is how a customer is known on
+ * Velora (and how WhatsApp reminders reach them).
+ */
+function GoogleFinish({
+    businessSlug,
+    businessName,
+    pending,
+    onDone,
+    onSignIn,
+}: {
+    businessSlug: string;
+    businessName: string;
+    pending: NonNullable<CustomerSession["google_pending"]>;
+    onDone: (session: CustomerSession) => void;
+    onSignIn: () => void;
+}) {
+    const [form, setForm] = useState({ full_name: pending.full_name, phone_number: "" });
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const [error, setError] = useState("");
+    const [taken, setTaken] = useState(false);
+    const [busy, setBusy] = useState(false);
+
+    const submit = async (e: FormEvent) => {
+        e.preventDefault();
+        setError("");
+        setTaken(false);
+        const missing: Record<string, string> = {};
+        if (form.full_name.trim().length < 2) missing.full_name = "Please enter your name.";
+        if (!form.phone_number.trim()) missing.phone_number = "Please enter your WhatsApp number.";
+        setErrors(missing);
+        if (Object.keys(missing).length) return;
+        setBusy(true);
+        try {
+            onDone(await finishGoogleSignIn({
+                business: businessSlug,
+                full_name: form.full_name.trim(),
+                phone_number: form.phone_number.trim(),
+            }));
+        } catch (err) {
+            const fields = fieldErrorsFrom(err);
+            setErrors(fields);
+            const apiError = handleApiError(err);
+            const code = (apiError.errors as { code?: string } | null)?.code;
+            setTaken(code === "phone_taken");
+            if (apiError.status === 429) setError("Too many attempts. Please wait a little and try again.");
+            else if (!fields.phone_number && !fields.full_name) setError(apiError.message);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <form className="bk-auth" onSubmit={submit} noValidate>
+            <h2>Almost there</h2>
+            <p className="bk-sub">
+                You're signed in with Google as <strong>{pending.email}</strong>. Add your name and WhatsApp number
+                so {businessName} can send your confirmations and reminders. You only do this once.
+            </p>
+            <Alert>{error}</Alert>
+            <div className="v-form-grid">
+                <Field label="Full name" error={errors.full_name}>
+                    <input
+                        value={form.full_name}
+                        onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                        autoComplete="name"
+                        required
+                    />
+                </Field>
+                <Field label="WhatsApp number" error={errors.phone_number} hint="Your bookings and reminders come here.">
+                    <input
+                        type="tel"
+                        inputMode="tel"
+                        placeholder="07XX XXX XXX"
+                        autoComplete="tel"
+                        value={form.phone_number}
+                        onChange={(e) => setForm({ ...form, phone_number: e.target.value })}
+                        autoFocus
+                        required
+                    />
+                </Field>
+            </div>
+            <div className="bk-actions">
+                <button type="button" className="bk-back" onClick={onSignIn}>Use my phone number instead</button>
+                <button type="submit" className="v-btn" disabled={busy}>
+                    {busy ? "Please wait..." : "Continue"}
+                </button>
+            </div>
+            {taken && (
+                <p className="v-hint bk-auth-help">
+                    Already booked with that number before?{" "}
+                    <button type="button" className="bk-link" onClick={onSignIn}>Sign in with your password</button>
+                </p>
+            )}
         </form>
     );
 }

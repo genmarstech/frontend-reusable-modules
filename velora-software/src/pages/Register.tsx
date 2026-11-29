@@ -26,6 +26,8 @@ import { Link, useNavigate } from "react-router";
 import { Logo } from "../components/Brand";
 import type { RegisterPayload } from "../types/register.auth";
 import { RegisterUser } from "../lib/api/auth";
+import { googleStartUrl } from "../lib/api/google";
+import { GoogleButton, OrDivider } from "../components/GoogleButton";
 import { useAuth } from "../context/auth-context";
 
 // VALIDATION SCHEMA
@@ -76,7 +78,7 @@ function Register() {
   const [serverError, setServerError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate()
-  const { login } = useAuth();
+  const { login, googleSignIn } = useAuth();
 
   const {
     register,
@@ -237,6 +239,13 @@ function Register() {
               <CheckCircle2 size={18} />
               <span>{successMessage}</span>
             </div>
+          )}
+
+          {googleSignIn && (
+            <>
+              <GoogleButton href={googleStartUrl({ as: "owner" })} label="Sign up with Google" />
+              <OrDivider label="or sign up with email" />
+            </>
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate>

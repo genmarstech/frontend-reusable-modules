@@ -1,6 +1,6 @@
 
 import { Logo } from "../components/Brand";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 
 import { LoginUser } from "../lib/api/auth";
+import { clearGoogleParams, googleErrorMessage, googleStartUrl } from "../lib/api/google";
+import { GoogleButton, OrDivider } from "../components/GoogleButton";
 import { handleApiError } from "../lib/api/handleErrors";
 import { useAuth } from "../context/auth-context";
 
@@ -46,7 +48,11 @@ function Login() {
     (location.state as { from?: string } | null)?.from || "/businesses";
 
   const [showPassword, setShowPassword] = useState(false);
-  const [serverError, setServerError] = useState("");
+  // A refused Google sign-in comes back as /login?google_error=<code>.
+  const [serverError, setServerError] = useState(() =>
+    googleErrorMessage(new URLSearchParams(location.search).get("google_error"))
+  );
+  useEffect(clearGoogleParams, []);
 
   const {
     register,
@@ -63,7 +69,7 @@ function Login() {
     }
   });
 
-  const { login } = useAuth();
+  const { login, googleSignIn } = useAuth();
 
 
   const onSubmit = async (data: LoginFormValues) => {
@@ -190,6 +196,13 @@ function Login() {
               <AlertCircle size={18} />
               <span>{serverError}</span>
             </div>
+          )}
+
+          {googleSignIn && (
+            <>
+              <GoogleButton href={googleStartUrl({ as: "owner", next: redirectTo })} />
+              <OrDivider label="or log in with email" />
+            </>
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate>

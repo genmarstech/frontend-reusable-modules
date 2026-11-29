@@ -15,6 +15,10 @@ export interface CustomerSession {
     account: CustomerAccount | null;
     /** Whether the account is a customer of the business in ?business=. */
     joined: boolean;
+    /** Whether the server offers "Continue with Google". */
+    google_sign_in?: boolean;
+    /** A Google sign-in waiting for the customer's name and WhatsApp number (first time only). */
+    google_pending?: { email: string; full_name: string } | null;
 }
 
 export interface RebookInfo {
