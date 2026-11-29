@@ -11,7 +11,7 @@ import {
     MessageCircle,
     RotateCcw,
     Search,
-    Sparkles,
+    CalendarPlus,
     UserRound,
     Users,
 } from "lucide-react";
@@ -787,7 +787,7 @@ function BookingPage() {
                                     </div>
                                 ) : (
                                     <div className="bkx-sum-service is-empty">
-                                        <span className="bkx-svc-icon is-large tone-sage"><Sparkles size={24} strokeWidth={1.5} /></span>
+                                        <span className="bkx-svc-icon is-large tone-sage"><CalendarPlus size={24} strokeWidth={1.5} /></span>
                                         <div><strong>No service yet</strong><small>Choose one to get started</small></div>
                                     </div>
                                 )}

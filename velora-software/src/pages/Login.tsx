@@ -12,7 +12,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  Sparkles,
   Loader2,
   AlertCircle,
   ShieldCheck
@@ -128,7 +127,6 @@ function Login() {
           <div className="login-brand-message">
 
             <div className="login-brand-tag">
-              <Sparkles size={15} />
               <span>WELCOME BACK</span>
             </div>
 

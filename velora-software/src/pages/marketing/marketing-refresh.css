@@ -78,8 +78,15 @@
   top: calc(100% + 12px);
   left: 50%;
   z-index: 60;
-  width: 380px;
+  box-sizing: border-box;
+  /* Never wider than the window, and short enough to scroll on a short laptop. */
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px;
+  white-space: normal;
   border: 1px solid var(--velora-border);
   border-radius: 20px;
   background: var(--velora-card);
@@ -100,7 +107,10 @@
 
 .nav-dropdown-panel ul a {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
+  /* The header keeps its links on one line; the descriptions in here must wrap. */
+  white-space: normal;
   min-height: 0;
   padding: 10px 12px;
   border-radius: 13px;
@@ -114,6 +124,10 @@
 
 .nav-dropdown-panel ul a:hover {
   background: #f3f1ea;
+}
+
+.nav-dropdown-panel ul a > span:last-child {
+  min-width: 0;
 }
 
 .nav-dropdown-panel strong {
@@ -209,20 +223,7 @@
 }
 
 .hero2-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 22px;
-  padding: 11px 20px;
-  border-radius: 999px;
-  background: #e5e9dc;
-  color: #26332c;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.hero2-tag svg {
-  color: var(--velora-green-dark);
+  margin: 0 0 26px;
 }
 
 .hero2 h1 {
@@ -477,15 +478,52 @@
 
 /* ---------- Other public pages ---------- */
 
-.section-eyebrow {
+/*
+ * Eyebrows: a quiet editorial label, set in small caps with a hairline rule in
+ * front, instead of the icon-in-a-pill badge most templates use. One style for the
+ * hero, page intros and section labels so the whole site speaks with one voice.
+ */
+.hero2-tag,
+.section-eyebrow,
+.final-cta > span {
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #e5e9dc;
-  color: #26332c;
-  font-size: 11.5px;
-  letter-spacing: .1em;
+  gap: 14px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--velora-green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.hero2-tag::before,
+.section-eyebrow::before,
+.final-cta > span::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+
+/* Centred labels get a rule on both sides. */
+.final-cta > span::after,
+.section-heading .section-eyebrow::after {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+
+.final-cta > span {
+  color: #bdcbbb;
 }
 
 .page-intro h1,
@@ -693,8 +731,13 @@
   }
 
   .hero2-tag {
-    font-size: 13px;
-    padding: 9px 14px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: .13em;
+  }
+
+  .hero2-tag::before {
+    display: none;
   }
 
   .hero2-description {

@@ -37,7 +37,10 @@ export const getCurrentUser = async (): Promise<SessionResponse> => {
 // ------------------------------------------------------------------
 
 export const createBusiness = async (payload: FormData): Promise<Business> => {
-    const { data } = await backendClient.post<Business>("bn/business/", payload);
+    // Carries a logo, so allow more time than a plain request on a slow connection.
+    const { data } = await backendClient.post<Business>("bn/business/", payload, {
+        timeout: 60000,
+    });
     return data;
 };
 

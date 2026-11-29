@@ -14,11 +14,24 @@ body,
 
 .login-brand-tag,
 .brand-tag {
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .1);
-  color: #e3ebdf;
-  letter-spacing: .12em;
+  gap: 14px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #d5e0d2;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+/* Same hairline-rule eyebrow as the public site, in place of a badge. */
+.login-brand-tag::before,
+.brand-tag::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
 }
 
 .login-brand-message h1 em,
@@ -29,11 +42,24 @@ body,
 .login-eyebrow,
 .form-eyebrow {
   display: inline-flex;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #e5e9dc;
-  color: #26332c;
-  letter-spacing: .12em;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--velora-green-dark, #3e5948);
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.login-eyebrow::before,
+.form-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
 }
 
 .login-heading h2,
@@ -301,4 +327,14 @@ a.login-submit {
   gap: 10px;
   color: #627c69;
   font-size: 13px;
+}
+
+/* The Velora mark closes the register panel (it used to be a sparkle icon). */
+.brand-decoration .decoration-circle {
+  border: none;
+}
+
+.brand-decoration .decoration-circle .brand-mark {
+  width: 34px;
+  height: 34px;
 }

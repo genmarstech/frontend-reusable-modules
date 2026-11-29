@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { shrinkLogo } from "../../lib/images";
 
 import { updateBusiness } from "../../lib/api/auth";
 import { publicBookingUrl, updatePolicy } from "../../lib/api/bookings";
@@ -304,8 +305,8 @@ function ProfileSection() {
         setMessage("");
         const payload = new FormData();
         Object.entries(form).forEach(([k, v]) => payload.append(k, v));
-        if (logo) payload.append("business_logo", logo);
         try {
+            if (logo) payload.append("business_logo", await shrinkLogo(logo));
             const updated = await updateBusiness(business.id, payload);
             setBusiness(updated);
             setMessage("Profile saved.");
