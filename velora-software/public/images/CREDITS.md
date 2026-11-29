@@ -35,6 +35,8 @@ staff or reviews.
 | `booking/hero-spa.webp`, `booking/hero-spa-phone.webp` | 1600×1067, 800×721 (phone crop) | [19641828](https://www.pexels.com/photo/19641828/) | Jonathan Borba |
 | `booking/hero-clinic.webp`, `booking/hero-clinic-phone.webp` | 1600×1067, 800×533 | [7446675](https://www.pexels.com/photo/7446675/) | Gustavo Fring |
 | `booking/hero-barber.webp`, `booking/hero-barber-phone.webp` | 1600×1067, 800×533 | [7697667](https://www.pexels.com/photo/7697667/) | RDNE Stock project |
+| `workspace/cover-salon.webp` | 1200×800 | [853427](https://www.pexels.com/photo/853427/) | See linked page |
+| `workspace/backdrop-spa-room.webp` | 900×1200 | [11774389](https://www.pexels.com/photo/11774389/) | See linked page |
 
 Photographer names were taken from Pexels listings for these photos or for the same
 photo series. Check the linked page if you need the exact credit.

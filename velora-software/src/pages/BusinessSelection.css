@@ -1,318 +1,573 @@
-
 /* =========================================
-   VELORA — BUSINESS SELECTION
+   VELORA — SELECT A BUSINESS  (/businesses)
+   Matches the "Business Workspace Selection" mockup. Everything is
+   scoped to .bsx so it cannot leak into other pages.
 ========================================= */
 
-.business-selection {
+.bsx {
+    --bsx-ink: #1f2a24;
+    --bsx-green: #3e5948;
+    --bsx-green-deep: #2f4638;
+    --bsx-sage: #627c69;
+    --bsx-muted: #6f766f;
+    --bsx-cream: #f8f5ee;
+    --bsx-card: #fffdf8;
+    --bsx-line: #e7e2d6;
+
+    position: relative;
     min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--bsx-cream);
+    color: var(--bsx-ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- Background: spa photo, soft shapes, plants ---------- */
+
+.bsx-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -3;
+    width: min(54vw, 860px);
+    height: 640px;
+    /* Fade into the cream to the left and below, like the mockup. */
+    -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 96%), linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, #000 40%, transparent 96%), linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.bsx-backdrop img {
     width: 100%;
-    padding: 75px 7%;
-    background: #f8f7f2;
-    font-family: "DM Sans", sans-serif;
-    color: #202b26;
-}
-
-/* =========================================
-   HEADER
-========================================= */
-
-.business-selection header {
-    max-width: 760px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-.business-selection header h1 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
-    font-weight: 500;
-    letter-spacing: -1.3px;
-    line-height: 1.2;
-    color: #202b26;
-    margin: 0 0 16px;
-}
-
-.business-selection header p {
-    max-width: 540px;
-    margin: 0 auto;
-    font-size: 15px;
-    line-height: 1.8;
-    color: #858b83;
-}
-
-/* =========================================
-   BUSINESS GRID
-========================================= */
-
-.business-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(270px, 1fr)
-    );
-    gap: 24px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* =========================================
-   BUSINESS CARD
-========================================= */
-
-.business-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-
-    width: 100%;
-    min-width: 0;
-    padding: 12px;
-
-    background: #ffffff;
-    border: 1px solid #e8e8df;
-    border-radius: 10px;
-
-    cursor: pointer;
-    font-family: inherit;
-
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.business-card:hover {
-    transform: translateY(-5px);
-    border-color: #aab9aa;
-    box-shadow: 0 14px 32px rgba(32, 43, 38, 0.08);
-}
-
-.business-card:focus-visible {
-    outline: 3px solid #627c69;
-    outline-offset: 4px;
-}
-
-/* =========================================
-   BUSINESS IMAGE
-========================================= */
-
-.business-card img {
-    display: block;
-    width: 100%;
-    height: 185px;
-
+    height: 100%;
     object-fit: cover;
-    object-position: center;
-
-    border-radius: 7px;
-    background: #e9ece4;
+    object-position: 50% 62%;
+    opacity: .5;
+    filter: saturate(.75) blur(1.5px);
 }
 
-/* =========================================
-   BUSINESS NAME
-========================================= */
-
-.business-card h3 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 22px;
-    font-weight: 500;
-    line-height: 1.35;
-
-    color: #202b26;
-    margin: 20px 5px 7px;
+.bsx-blob {
+    position: absolute;
+    top: -260px;
+    left: -180px;
+    z-index: -2;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: #ebebdd;
 }
 
-/* =========================================
-   BUSINESS CATEGORY
-========================================= */
-
-.business-card p {
-    font-size: 13px;
-    font-weight: 500;
-    color: #858b83;
-
-    margin: 0 5px 22px;
-    letter-spacing: 0.2px;
+/* The soft cream band the cards sit on. */
+.bsx-wave {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 470px;
+    bottom: 0;
+    z-index: -2;
+    border-radius: 50% 50% 0 0 / 120px 120px 0 0;
+    background: linear-gradient(#fbf9f3, #f6f3ea);
 }
 
-/* =========================================
-   OPEN DASHBOARD ACTION
-========================================= */
+.bsx-plant {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
 
-.business-card span {
+.bsx-plant-left {
+    top: 90px;
+    left: -40px;
+    width: 300px;
+    transform: rotate(28deg);
+    transform-origin: 0 100%;
+}
+
+.bsx-plant-bottom-left {
+    bottom: -40px;
+    left: -30px;
+    width: 230px;
+}
+
+.bsx-plant-bottom-right {
+    right: -30px;
+    bottom: -40px;
+    width: 230px;
+}
+
+/* ---------- Top bar ---------- */
+
+.bsx-top {
+    position: relative;
+    z-index: 5;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-    margin-top: auto;
-    padding: 15px 5px 5px;
-
-    border-top: 1px solid #e8e8df;
-
-    color: #3e5948;
-    font-size: 13px;
-    font-weight: 600;
-
-    transition: color 0.2s ease;
-}
-
-.business-card:hover span {
-    color: #627c69;
-}
-
-/* =========================================
-   LOADING / ERROR STATES
-========================================= */
-
-.business-selection > p {
-    text-align: center;
-    color: #858b83;
-    font-size: 14px;
-    margin-top: 50px;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 768px) {
-    .business-selection {
-        padding: 55px 5%;
-    }
-
-    .business-selection header {
-        margin-bottom: 40px;
-    }
-
-    .business-grid {
-        grid-template-columns: repeat(
-            auto-fill,
-            minmax(230px, 1fr)
-        );
-        gap: 18px;
-    }
-}
-
-@media (max-width: 480px) {
-    .business-selection {
-        padding: 40px 18px;
-    }
-
-    .business-selection header h1 {
-        font-size: 2.2rem;
-    }
-
-    .business-selection header p {
-        font-size: 14px;
-    }
-
-    .business-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .business-card img {
-        height: 200px;
-    }
-}
-
-
-
-.business-selection-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
     gap: 24px;
-    margin-bottom: 45px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 40px;
 }
 
-.business-selection-eyebrow {
-    display: block;
-    color: #82947b;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+.bsx-logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--bsx-green-deep);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+    text-decoration: none;
 }
 
-.business-selection-header h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(32px, 5vw, 48px);
-    color: #202b26;
-    margin: 0 0 12px;
+.bsx-logo .brand-mark {
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: .35em;
 }
 
-.business-selection-header h1 span {
-    color: #82947b;
+.bsx-logo span { color: var(--bsx-sage); }
+
+.bsx-links {
+    display: flex;
+    gap: 36px;
+    margin: 0 auto;
 }
 
-.business-selection-header p {
-    color: #777d75;
+.bsx-links a {
+    color: #2c3830;
+    font-size: 15px;
+    text-decoration: none;
+    transition: color .15s;
+}
+
+.bsx-links a:hover { color: var(--bsx-sage); }
+
+.bsx-account { position: relative; }
+
+.bsx-avatar-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #4b544d;
+    cursor: pointer;
+}
+
+.bsx-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bsx-green);
+    color: #f8f7f2;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bsx-avatar-button:focus-visible .bsx-avatar { outline: 2px solid var(--bsx-sage); outline-offset: 3px; }
+
+.bsx-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 220px;
+    padding: 8px;
+    border: 1px solid var(--bsx-line);
+    border-radius: 16px;
+    background: #fffefb;
+    box-shadow: 0 18px 40px rgba(29, 40, 34, .12);
+}
+
+.bsx-menu-user {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px 10px;
+    border-bottom: 1px solid #efebe1;
+    margin-bottom: 6px;
+}
+
+.bsx-menu-user strong { font-size: 14px; }
+.bsx-menu-user small { color: var(--bsx-muted); font-size: 12.5px; word-break: break-all; }
+
+.bsx-menu button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #2c3830;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.bsx-menu button:hover { background: #f1efe6; }
+
+/* ---------- Intro ---------- */
+
+.bsx-main {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 32px 64px;
+}
+
+.bsx-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Plain, quiet label: small caps with hairlines, not a pill badge. */
+.bsx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bsx-sage);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.bsx-eyebrow::before,
+.bsx-eyebrow::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #b9c4b5;
+}
+
+.bsx-intro h1 {
+    margin: 20px 0 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    color: var(--bsx-ink);
+}
+
+.bsx-intro h1 em {
+    color: var(--bsx-sage);
+    font-style: italic;
+}
+
+.bsx-intro p {
     margin: 0;
+    color: #4f5852;
+    font-size: clamp(15px, 1.6vw, 19px);
 }
 
-.create-business-button {
+.bsx-create {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 15px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bsx-green);
+    color: #fbfaf5;
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(47, 70, 56, .22);
+    cursor: pointer;
+    transition: background .15s, transform .15s, box-shadow .15s;
+}
+
+.bsx-create:hover {
+    background: var(--bsx-green-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(47, 70, 56, .26);
+}
+
+/* ---------- Business cards ---------- */
+
+.bsx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 362px));
+    justify-content: center;
+    gap: 24px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bsx-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 20px;
+    border: 1px solid var(--bsx-line);
+    border-radius: 22px;
+    background: var(--bsx-card);
+    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 18px 40px rgba(29, 40, 34, .07);
+    text-align: center;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.bsx-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 24px 48px rgba(29, 40, 34, .11);
+}
+
+.bsx-card.is-default {
+    border: 1.5px solid #6f8b74;
+}
+
+.bsx-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e9e6dc;
+}
+
+.bsx-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bsx-default {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 7px;
+    border-radius: 999px;
+    background: rgba(47, 70, 56, .9);
+    color: #fbfaf5;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+}
+
+.bsx-default svg {
+    padding: 2px;
+    border-radius: 50%;
+    background: #fbfaf5;
+    color: var(--bsx-green);
+    box-sizing: content-box;
+}
+
+.bsx-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-top: -34px;
+    overflow: hidden;
+    border: 3px solid var(--bsx-card);
+    border-radius: 50%;
+    background: #f1eee5;
+    color: #2f3a33;
+    position: relative;
+    z-index: 1;
+}
+
+.bsx-icon.has-logo { background: #fff; }
+.bsx-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+.bsx-card h2 {
+    margin: 14px 0 6px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--bsx-ink);
+    overflow-wrap: anywhere;
+}
+
+.bsx-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--bsx-muted);
+    font-size: 14.5px;
+}
+
+.bsx-meta span { color: #a3a89f; }
+
+.bsx-open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 7px;
-    background: #3e5948;
-    color: #fff;
-    font-size: 14px;
+    gap: 8px;
+    width: calc(100% - 8px);
+    margin-top: 24px;
+    padding: 13px 18px;
+    border: 1px solid #d9d5c9;
+    border-radius: 14px;
+    background: #fffefb;
+    color: var(--bsx-ink);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+}
+
+/* The whole card opens the dashboard, not just the button. */
+.bsx-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+}
+
+.bsx-card.is-default .bsx-open {
+    border-color: transparent;
+    background: #e7eadc;
+}
+
+.bsx-card:hover .bsx-open { border-color: #b9c4b5; background: #f2f3ea; }
+.bsx-card.is-default:hover .bsx-open { background: #dde2d0; }
+
+.bsx-open:focus-visible { outline: 2px solid var(--bsx-sage); outline-offset: 2px; }
+
+/* ---------- Divider and hint ---------- */
+
+.bsx-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 44px auto 22px;
+    max-width: 560px;
+    color: #5b6f5f;
+}
+
+.bsx-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--dir, right), transparent, #c9cec2);
+}
+
+.bsx-divider span:last-child { --dir: left; }
+
+.bsx-hint {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 16px 28px 16px 22px;
+    border: 1px solid var(--bsx-line);
+    border-radius: 999px;
+    background: rgba(243, 240, 231, .85);
+    color: #3a443d;
+}
+
+.bsx-hint > svg { flex: none; color: #4a3f2f; }
+
+.bsx-hint p {
+    flex: 1;
+    margin: 0;
+    font-size: 14.5px;
+}
+
+.bsx-hint a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--bsx-green-deep);
+    font-size: 14.5px;
     font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
     white-space: nowrap;
 }
 
-.create-business-button:hover {
-    background: #2d4436;
-    transform: translateY(-2px);
-}
+.bsx-hint a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.create-business-button span {
-    font-size: 21px;
-    line-height: 1;
-}
+/* ---------- Loading / error ---------- */
 
-.business-logo-placeholder {
-    width: 65px;
-    height: 65px;
+.bsx-state {
     display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #e9eee6;
-    color: #3e5948;
-    font-size: 25px;
-    font-weight: 700;
-}
-
-.business-selection-error {
-    padding: 18px;
-    border-radius: 8px;
-    background: #fcebea;
-    color: #a33b35;
-}
-
-.business-selection-loading {
-    padding: 60px 20px;
+    justify-items: center;
+    gap: 14px;
+    padding: 120px 0;
+    color: var(--bsx-muted);
     text-align: center;
-    color: #777d75;
 }
 
-@media (max-width: 650px) {
-    .business-selection-header {
+.bsx-state .bsx-create { margin-top: 0; }
+
+.bsx-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #dfe3d8;
+    border-top-color: var(--bsx-green);
+    border-radius: 50%;
+    animation: bsx-spin .8s linear infinite;
+}
+
+@keyframes bsx-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+    .bsx-links { display: none; }
+    .bsx-top { justify-content: space-between; padding: 18px 22px; }
+    .bsx-backdrop { width: 78vw; height: 520px; }
+    .bsx-plant-left { width: 220px; left: -80px; opacity: .8; }
+}
+
+@media (max-width: 600px) {
+    .bsx-top { padding: 14px 16px; }
+    .bsx-logo { font-size: 26px; }
+    .bsx-avatar { width: 36px; height: 36px; font-size: 15px; }
+
+    .bsx-backdrop { width: 100vw; height: 420px; }
+    .bsx-backdrop img { opacity: .38; }
+    .bsx-blob { width: 380px; height: 380px; top: -200px; left: -160px; }
+    .bsx-wave { top: 400px; border-radius: 50% 50% 0 0 / 50px 50px 0 0; }
+    .bsx-plant-left { width: 150px; top: 70px; left: -70px; opacity: .55; }
+    .bsx-plant-bottom-left { width: 150px; left: -60px; bottom: -50px; }
+    .bsx-plant-bottom-right { width: 140px; right: -50px; bottom: -50px; }
+
+    .bsx-main { padding: 14px 16px 90px; }
+    .bsx-eyebrow { font-size: 11.5px; letter-spacing: .16em; }
+    .bsx-eyebrow::before, .bsx-eyebrow::after { width: 18px; }
+    .bsx-intro h1 { margin: 14px 0 10px; }
+    .bsx-intro p { font-size: 15px; max-width: 290px; }
+    .bsx-create { margin-top: 22px; padding: 13px 24px; font-size: 15.5px; }
+
+    .bsx-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+    .bsx-card h2 { font-size: 23px; }
+
+    .bsx-divider { margin: 32px auto 16px; }
+    .bsx-hint {
+        flex-wrap: wrap;
         align-items: flex-start;
-        flex-direction: column;
+        gap: 10px 12px;
+        padding: 16px 18px;
+        border-radius: 20px;
     }
+    .bsx-hint p { flex-basis: calc(100% - 32px); font-size: 14px; }
+    .bsx-hint a { margin-left: 30px; }
+}
 
-    .create-business-button {
-        width: 100%;
-    }
-
+@media (prefers-reduced-motion: reduce) {
+    .bsx-card, .bsx-create { transition: none; }
+    .bsx-card:hover, .bsx-create:hover { transform: none; }
 }

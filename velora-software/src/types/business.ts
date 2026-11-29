@@ -10,6 +10,8 @@ export interface Business {
     business_email: string;
     business_logo: string | null;
     number_of_service_users?: number;
+    /** How many services the business offers (older API versions leave it out). */
+    service_count?: number;
     created_at: string;
     updated_at: string;
 }
