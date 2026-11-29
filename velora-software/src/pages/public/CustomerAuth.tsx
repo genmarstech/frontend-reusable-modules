@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-import { loginCustomer, registerCustomer } from "../../lib/api/customers";
+import { loginCustomer, registerCustomer, requestCustomerPasswordReset } from "../../lib/api/customers";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import type { CustomerSession } from "../../types/customers";
 import { Alert, Field } from "../../components/ui";
 
 export type AuthMode = "join" | "signin";
+type FormMode = AuthMode | "forgot";
 
 /**
  * Sign up ("join") or sign in as a customer of one business, from its booking link.
@@ -26,12 +27,18 @@ export function CustomerAuthForm({
     onDone: (session: CustomerSession) => void;
     onCancel?: () => void;
 }) {
-    const [mode, setMode] = useState<AuthMode>(initialMode);
+    const [mode, setMode] = useState<FormMode>(initialMode);
     const [form, setForm] = useState({ full_name: "", phone_number: "", email: "", password: "" });
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
+
+    const switchTo = (next: FormMode) => {
+        setMode(next);
+        setError("");
+        setErrors({});
+    };
 
     const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value });
 
@@ -80,13 +87,24 @@ export function CustomerAuthForm({
         }
     };
 
+    if (mode === "forgot") {
+        return (
+            <CustomerForgotPassword
+                businessSlug={businessSlug}
+                businessName={businessName}
+                initialIdentifier={form.phone_number}
+                onBack={() => switchTo("signin")}
+            />
+        );
+    }
+
     return (
         <form className="bk-auth" onSubmit={submit} noValidate>
             <div className="bk-auth-tabs" role="tablist" aria-label="Account">
-                <button type="button" role="tab" aria-selected={mode === "join"} className={mode === "join" ? "active" : ""} onClick={() => { setMode("join"); setError(""); setErrors({}); }}>
+                <button type="button" role="tab" aria-selected={mode === "join"} className={mode === "join" ? "active" : ""} onClick={() => switchTo("join")}>
                     New here
                 </button>
-                <button type="button" role="tab" aria-selected={mode === "signin"} className={mode === "signin" ? "active" : ""} onClick={() => { setMode("signin"); setError(""); setErrors({}); }}>
+                <button type="button" role="tab" aria-selected={mode === "signin"} className={mode === "signin" ? "active" : ""} onClick={() => switchTo("signin")}>
                     I have an account
                 </button>
             </div>
@@ -138,9 +156,98 @@ export function CustomerAuthForm({
             </div>
             {mode === "signin" && (
                 <p className="v-hint bk-auth-help">
-                    Forgot your password? You can still book as a guest, and {businessName} can help you with your booking.
+                    Forgot your password?{" "}
+                    <button type="button" className="bk-link" onClick={() => switchTo("forgot")}>
+                        Reset it by email
+                    </button>
                 </p>
             )}
+        </form>
+    );
+}
+
+/** "Forgot password" on a booking link: the customer gives their phone or email and gets a link by email. */
+function CustomerForgotPassword({
+    businessSlug,
+    businessName,
+    initialIdentifier,
+    onBack,
+}: {
+    businessSlug: string;
+    businessName: string;
+    initialIdentifier: string;
+    onBack: () => void;
+}) {
+    const [identifier, setIdentifier] = useState(initialIdentifier);
+    const [fieldError, setFieldError] = useState("");
+    const [error, setError] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [sent, setSent] = useState(false);
+
+    const submit = async (e: FormEvent) => {
+        e.preventDefault();
+        setError("");
+        if (!identifier.trim()) {
+            setFieldError("Enter the phone number or email on your account.");
+            return;
+        }
+        setFieldError("");
+        setBusy(true);
+        try {
+            await requestCustomerPasswordReset(businessSlug, identifier.trim());
+            setSent(true);
+        } catch (err) {
+            const apiError = handleApiError(err);
+            setError(apiError.status === 429 ? "Too many requests. Please wait a little and try again." : apiError.message);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    if (sent) {
+        return (
+            <div className="bk-auth">
+                <h2>Check your email</h2>
+                <p className="bk-sub">
+                    If that matches a Velora account, we've emailed a link to choose a new password. It works once and
+                    expires after an hour. It can take a few minutes, so check your spam folder too.
+                </p>
+                <Alert kind="info">
+                    No email on your account? You can still book as a guest, and {businessName} can help with your bookings.
+                </Alert>
+                <div className="bk-actions">
+                    <button type="button" className="bk-back" onClick={onBack}>← Back to sign in</button>
+                    <button type="button" className="v-btn v-btn-ghost" onClick={() => setSent(false)}>Send again</button>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <form className="bk-auth" onSubmit={submit} noValidate>
+            <h2>Reset your password</h2>
+            <p className="bk-sub">
+                Enter the phone number or email on your account. We'll email you a link to choose a new password.
+            </p>
+            <Alert>{error}</Alert>
+            <div className="v-form-grid">
+                <Field full label="Phone number or email" error={fieldError} hint="The same account works at every business on Velora.">
+                    <input
+                        value={identifier}
+                        onChange={(e) => setIdentifier(e.target.value)}
+                        placeholder="07XX XXX XXX or you@example.com"
+                        autoComplete="username"
+                        autoFocus
+                        required
+                    />
+                </Field>
+            </div>
+            <div className="bk-actions">
+                <button type="button" className="bk-back" onClick={onBack}>← Back to sign in</button>
+                <button type="submit" className="v-btn" disabled={busy}>
+                    {busy ? "Sending..." : "Email me a link"}
+                </button>
+            </div>
         </form>
     );
 }

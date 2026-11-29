@@ -52,6 +52,7 @@ function Login() {
     register,
     handleSubmit,
     setError,
+    getValues,
     formState: { errors, isSubmitting }
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -222,7 +223,14 @@ function Login() {
               <div className="login-password-label">
                 <label htmlFor="password">Password</label>
 
-                <Link to="/forgot-password">
+                <Link
+                  to="/forgot-password"
+                  onClick={(e) => {
+                    // Carry over the email they already typed.
+                    e.preventDefault();
+                    navigate("/forgot-password", { state: { email: getValues("email") } });
+                  }}
+                >
                   Forgot password?
                 </Link>
               </div>
