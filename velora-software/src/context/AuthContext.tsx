@@ -7,11 +7,13 @@ import { AuthContext } from "./auth-context";
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [loading, setLoading] = useState(true);
+    const [googleSignIn, setGoogleSignIn] = useState(false);
 
     const checkSession = useCallback(async () => {
         try {
             const response = await getCurrentUser();
             setUser(response.authenticated ? response.user : null);
+            setGoogleSignIn(Boolean(response.google_sign_in));
         } catch {
             setUser(null);
         } finally {
@@ -25,7 +27,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ensureCsrfToken();
         getCurrentUser()
             .then((response) => {
-                if (active) setUser(response.authenticated ? response.user : null);
+                if (!active) return;
+                setUser(response.authenticated ? response.user : null);
+                setGoogleSignIn(Boolean(response.google_sign_in));
             })
             .catch(() => {
                 if (active) setUser(null);
@@ -52,8 +56,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const value = useMemo(
-        () => ({ user, loading, isAuthenticated: Boolean(user), login, logout, checkSession }),
-        [user, loading, login, logout, checkSession]
+        () => ({ user, loading, isAuthenticated: Boolean(user), googleSignIn, login, logout, checkSession }),
+        [user, loading, googleSignIn, login, logout, checkSession]
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

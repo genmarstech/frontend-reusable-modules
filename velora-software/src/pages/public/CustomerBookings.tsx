@@ -149,6 +149,8 @@ function CustomerBookings() {
                             businessSlug={business.slug}
                             businessName={business.business_name}
                             initialMode="signin"
+                            googleSignIn={session.google_sign_in}
+                            googlePending={session.google_pending}
                             onDone={signedIn}
                             onCancel={() => navigate(`/book/${business.slug}`)}
                         />

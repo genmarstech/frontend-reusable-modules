@@ -178,7 +178,14 @@ function BookingPage() {
         if (!business) return;
         let active = true;
         getCustomerSession(business.slug)
-            .then((s) => active && applySession(s, business.slug))
+            .then((s) => {
+                if (!active) return;
+                applySession(s, business.slug);
+                // Back from Google: finish a first-time sign-in, or show why it was refused.
+                if (s.google_pending || new URLSearchParams(window.location.search).has("google_error")) {
+                    setStep("account");
+                }
+            })
             .catch(() => active && setSession({ authenticated: false, account: null, joined: false }));
         return () => {
             active = false;
@@ -490,6 +497,8 @@ function BookingPage() {
                                     businessSlug={business.slug}
                                     businessName={business.business_name}
                                     initialMode={authMode}
+                                    googleSignIn={session?.google_sign_in}
+                                    googlePending={session?.google_pending}
                                     onDone={signedIn}
                                     onCancel={() => setStep(returnStep)}
                                 />

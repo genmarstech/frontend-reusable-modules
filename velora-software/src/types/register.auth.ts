@@ -27,5 +27,7 @@ export interface AuthResponse {
 export interface SessionResponse {
     authenticated: boolean;
     user: AuthUser | null;
+    /** Whether the server offers "Continue with Google". */
+    google_sign_in?: boolean;
     csrfToken?: string;
 }
