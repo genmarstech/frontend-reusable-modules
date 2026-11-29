@@ -1,6 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
-import { History, Loader2, MessageCircle, RotateCcw, UserRound } from "lucide-react";
+import {
+    ArrowLeft,
+    ArrowRight,
+    CalendarDays,
+    Check,
+    Clock,
+    Heart,
+    History,
+    Loader2,
+    MessageCircle,
+    RotateCcw,
+    Search,
+    ShieldCheck,
+    Sparkles,
+    UserRound,
+    Users,
+    Zap,
+} from "lucide-react";
 
 import {
     createPublicBooking,
@@ -20,13 +37,16 @@ import { CustomerAuthForm, type AuthMode } from "./CustomerAuth";
 import { Alert, Field, PageLoading } from "../../components/ui";
 import { LogoMark } from "../../components/Brand";
 import { LostArt, SuccessArt } from "../../components/Illustrations";
-import { BookingHeroArt, BookingOrnament, BookingPatternArt } from "../../components/CategoryArt";
+import { BookingOrnament } from "../../components/CategoryArt";
+import { LeafSpray } from "../../components/Decor";
+import { heroPhotoFor, serviceLook } from "../../lib/bookingLook";
 import { artThemeFor } from "../../lib/artTheme";
 import StatusPage from "../../components/StatusPage";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { CATEGORY_LABELS } from "../../types/business";
 import "../../styles/dashboard.css";
 import "../../styles/booking.css";
+import "../../styles/booking-spa.css";
 
 function getSessionKey(): string {
     const make = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -57,6 +77,8 @@ function detectSource(param: string | null): string {
 }
 
 type Step = "service" | "staff" | "time" | "details" | "account" | "done";
+
+const STEP_LABELS = ["Service", "Date & Time", "Your Details", "Confirmation"];
 
 function BookingPage() {
     // The link is /book/<slug>; older /book/<id> links still load and are
@@ -91,6 +113,19 @@ function BookingPage() {
         business ? business.business_description || `Book your next appointment at ${business.business_name} online.` : undefined
     );
     const [waitlisted, setWaitlisted] = useState(false);
+    const [query, setQuery] = useState("");
+    const cardRef = useRef<HTMLDivElement>(null);
+    const firstStep = useRef(true);
+
+    // On a phone the card's top can be far above the fold after a step change; bring it back.
+    useEffect(() => {
+        if (firstStep.current) {
+            firstStep.current = false;
+            return;
+        }
+        const top = cardRef.current?.getBoundingClientRect().top;
+        if (top !== undefined && top < 0) cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, [step]);
 
     // Customer account: signed-in customers skip the details form and can rebook in a tap.
     const [session, setSession] = useState<CustomerSession | null>(null);
@@ -217,20 +252,22 @@ function BookingPage() {
         );
     }
 
-    const chooseService = (s: PublicService) => {
+    /** Picking a card only selects it; "Continue" (or a double click) moves on. */
+    const selectService = (s: PublicService) => {
+        if (service?.id === s.id) return;
         setService(s);
+        setStaffId(null);
         setSlot(null);
         setSlots(null);
         setDays(null);
         setDate("");
         trackFunnel(business.id, "service_selected", sessionKey, source);
+    };
+
+    const continueFrom = (s: PublicService) => {
+        if (service?.id !== s.id) selectService(s);
         const eligible = business.staff.filter((m) => !m.service_ids.length || m.service_ids.includes(s.id));
-        if (eligible.length <= 1) {
-            setStaffId(null);
-            setStep("time");
-        } else {
-            setStep("staff");
-        }
+        setStep(eligible.length <= 1 ? "time" : "staff");
     };
 
     const rebook = (serviceId: number, staff: number | null) => {
@@ -374,327 +411,466 @@ function BookingPage() {
         }
     };
 
-    const stepIndex = { service: 0, staff: 1, time: 2, details: 3, account: 3, done: 4 }[step];
+    const stepIndex = { service: 0, staff: 0, time: 1, details: 2, account: 2, done: 3 }[step];
     const logo = mediaUrl(business.business_logo);
     const staffName = staffId ? business.staff.find((m) => m.id === staffId)?.staff_name : null;
     const artTheme = artThemeFor(business.business_category);
+    const hero = heroPhotoFor(artTheme);
+    const categoryLabel = CATEGORY_LABELS[business.business_category] || business.business_category_label || "";
+    const whatsappLink = business.whatsapp_number ? `https://wa.me/${business.whatsapp_number.replace(/\D/g, "")}` : "";
+    const contactLink = whatsappLink || (business.business_email ? `mailto:${business.business_email}` : "");
+    const closed = business.services.length === 0 || business.accepting_bookings === false;
+    const q = query.trim().toLowerCase();
+    const shownServices = q
+        ? business.services.filter((s) => `${s.service_name} ${s.service_description || ""}`.toLowerCase().includes(q))
+        : business.services;
+
+    const goToStep = (i: number) => {
+        if (i >= stepIndex || step === "done") return;
+        if (i === 0) setStep("service");
+        else if (i === 1 && service) setStep("time");
+    };
+
+    const scrollToCard = () => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
     return (
-        <main className="bk-page">
-            <BookingPatternArt theme={artTheme} className="bk-pattern" />
-            <section className="bk-hero">
-                <BookingHeroArt theme={artTheme} className="bk-hero-art bk-hero-art-left" />
-                <BookingHeroArt theme={artTheme} className="bk-hero-art" />
-                <div className="bk-hero-inner">
-                    <div className="bk-hero-logo">{logo ? <img src={logo} alt="" /> : business.business_name.charAt(0)}</div>
-                    <div>
-                        <span className="bk-eyebrow">{CATEGORY_LABELS[business.business_category] || business.business_category_label} · Book online</span>
-                        <h1>{business.business_name}</h1>
-                        <p>{business.business_description}</p>
-                    </div>
-                    <div className="bk-account">
-                        {business.chat_links?.whatsapp && (
-                            <a className="bk-account-link" href={business.chat_links.whatsapp} target="_blank" rel="noreferrer">
-                                <MessageCircle size={14} /> Book on WhatsApp
-                            </a>
-                        )}
-                        {account ? (
-                            <>
-                                <span className="bk-account-name"><UserRound size={14} /> Hi, {account.first_name}</span>
-                                <Link to={`/book/${business.slug}/account`} className="bk-account-link"><History size={14} /> My bookings</Link>
-                                <button type="button" className="bk-account-link" onClick={signOut}>Sign out</button>
-                            </>
-                        ) : (
-                            session && step !== "account" && (
-                                <button type="button" className="bk-account-link" onClick={() => openAuth("signin")}>
-                                    <UserRound size={14} /> Sign in
-                                </button>
-                            )
-                        )}
-                    </div>
+        <main className="bk-page bkx">
+            <LeafSpray className="bkx-leaf bkx-leaf-top" />
+            <LeafSpray className="bkx-leaf bkx-leaf-bottom" />
+
+            <header className="bkx-nav">
+                <Link to={`/book/${business.slug}`} className="bkx-brand" onClick={() => step !== "done" && setStep("service")}>
+                    <span className="bkx-brand-tile">{logo ? <img src={logo} alt="" /> : business.business_name.charAt(0)}</span>
+                    <span className="bkx-brand-name">{business.business_name}</span>
+                </Link>
+                <nav className="bkx-links" aria-label="Booking page">
+                    <button type="button" onClick={() => { if (step !== "done") setStep("service"); scrollToCard(); }}>Our services</button>
+                    {contactLink && <a href={contactLink} target="_blank" rel="noreferrer">Contact</a>}
+                </nav>
+                <div className="bkx-account">
+                    {business.chat_links?.whatsapp && (
+                        <a className="bkx-pill" href={business.chat_links.whatsapp} target="_blank" rel="noreferrer">
+                            <MessageCircle size={15} /> <span>WhatsApp</span>
+                        </a>
+                    )}
+                    {account ? (
+                        <>
+                            <Link to={`/book/${business.slug}/account`} className="bkx-pill"><History size={15} /> <span>My bookings</span></Link>
+                            <button type="button" className="bkx-pill bkx-pill-quiet" onClick={signOut}>Sign out</button>
+                        </>
+                    ) : (
+                        session && step !== "account" && (
+                            <button type="button" className="bkx-pill" onClick={() => openAuth("signin")}>
+                                <UserRound size={15} /> <span>Sign in</span>
+                            </button>
+                        )
+                    )}
+                    <button type="button" className="bkx-cta" onClick={scrollToCard}>
+                        Book appointment <ArrowRight size={16} />
+                    </button>
+                </div>
+            </header>
+
+            <section className="bkx-hero">
+                <div className="bkx-hero-photo" aria-hidden="true">
+                    <picture>
+                        <source media="(max-width: 760px)" srcSet={hero.phone} />
+                        <img src={hero.src} alt="" style={{ objectPosition: hero.position }} />
+                    </picture>
+                </div>
+                <div className="bkx-hero-text">
+                    <span className="bkx-chip"><CalendarDays size={15} /> Book your appointment{categoryLabel ? ` · ${categoryLabel}` : ""}</span>
+                    <h1>{business.business_name}</h1>
+                    <p>{business.business_description || `Book your favourite ${categoryLabel ? categoryLabel.toLowerCase() + " " : ""}service in just a few clicks.`}</p>
+                    {account && <span className="bkx-hello"><UserRound size={14} /> Welcome back, {account.first_name}</span>}
                 </div>
             </section>
 
-            <div className="bk-container">
-                <div className="bk-card">
-                    <div className="bk-steps">
-                        {[0, 1, 2, 3].map((i) => <span key={i} className={i <= stepIndex ? "done" : ""} />)}
-                    </div>
-
-                    {step !== "done" && <Alert>{error}</Alert>}
-
-                    {step === "account" && (
-                        <CustomerAuthForm
-                            businessSlug={business.slug}
-                            businessName={business.business_name}
-                            initialMode={authMode}
-                            onDone={signedIn}
-                            onCancel={() => setStep(returnStep)}
-                        />
-                    )}
-
-                    {step === "service" && (
-                        <>
-                            {account && favourites.length > 0 && (
-                                <div className="bk-again">
-                                    <h3><RotateCcw size={15} /> Book again</h3>
-                                    <div className="bk-again-list">
-                                        {favourites.map((f) => (
-                                            <button key={`${f.service}-${f.staff}`} type="button" className="bk-again-item" onClick={() => rebook(f.service, f.staff)}>
-                                                <strong>{f.service_name}</strong>
-                                                <small>{f.staff_name ? `with ${f.staff_name} · ` : ""}{formatMoney(f.price)}</small>
-                                                <span>Pick a time →</span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                            {session && !account && (
-                                <div className="bk-join">
-                                    <div>
-                                        <strong>Book faster as a {business.business_name} client</strong>
-                                        <small>Save your details once and rebook your favourite service in one tap.</small>
-                                    </div>
-                                    <div className="bk-join-actions">
-                                        <button type="button" className="v-btn v-btn-small" onClick={() => openAuth("join")}>Join</button>
-                                        <button type="button" className="bk-back" onClick={() => openAuth("signin")}>Sign in</button>
-                                    </div>
-                                </div>
-                            )}
-                            <h2>Choose a service</h2>
-                            <p>Pick what you would like to book.</p>
-                            {business.services.length === 0 || business.accepting_bookings === false ? (
-                                <div className="bk-closed">
-                                    <strong>{business.business_name} is not taking online bookings yet.</strong>
-                                    <span>
-                                        They are still setting up their booking page.
-                                        {business.whatsapp_number && (
-                                            <> Message them on <a href={`https://wa.me/${business.whatsapp_number.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a> to book.</>
-                                        )}
-                                    </span>
-                                </div>
-                            ) : (
-                                <div className="bk-options">
-                                    {business.services.map((s) => (
-                                        <button key={s.id} type="button" className={`bk-option ${service?.id === s.id ? "active" : ""}`} onClick={() => chooseService(s)} disabled={s.bookable === false}>
-                                            <div>
-                                                <strong>{s.service_name}</strong>
-                                                <small>
-                                                    {s.bookable === false
-                                                        ? "Not bookable online yet"
-                                                        : `${s.duration_minutes} min${s.service_description ? ` · ${s.service_description}` : ""}`}
-                                                </small>
-                                            </div>
-                                            <span className="bk-price">{formatMoney(s.price)}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </>
-                    )}
-
-                    {step === "staff" && service && (
-                        <>
-                            <h2>Who would you like?</h2>
-                            <p>{service.service_name} · {service.duration_minutes} min</p>
-                            <div className="bk-options">
-                                <button type="button" className="bk-option" onClick={() => { setStaffId(null); setStep("time"); }}>
-                                    <div><strong>Anyone available</strong><small>Shows the most open times</small></div>
-                                </button>
-                                {staffForService.map((m) => (
-                                    <button key={m.id} type="button" className={`bk-option ${staffId === m.id ? "active" : ""}`} onClick={() => { setStaffId(m.id); setStep("time"); }}>
-                                        <div><strong>{m.staff_name}</strong></div>
+            <div className="bkx-wrap">
+                <div className="bkx-card" ref={cardRef}>
+                    <ol className="bkx-stepper">
+                        {STEP_LABELS.map((label, i) => {
+                            const state = step === "done" || i < stepIndex ? "done" : i === stepIndex ? "current" : "todo";
+                            const clickable = state === "done" && step !== "done" && (i === 0 || (i === 1 && service));
+                            return (
+                                <li key={label} className={`is-${state}`} aria-current={state === "current" ? "step" : undefined}>
+                                    <button type="button" disabled={!clickable} onClick={() => goToStep(i)}>
+                                        <span className="bkx-step-dot">{state === "done" ? <Check size={14} strokeWidth={3} /> : i + 1}</span>
+                                        <span className="bkx-step-label">{label}</span>
                                     </button>
-                                ))}
-                            </div>
-                            <div className="bk-actions"><button className="bk-back" onClick={() => setStep("service")}>← Back</button></div>
-                        </>
-                    )}
+                                </li>
+                            );
+                        })}
+                    </ol>
 
-                    {step === "time" && service && (
-                        <>
-                            <h2>Pick a time</h2>
-                            <p>{service.service_name}{staffName ? ` with ${staffName}` : ""} · times shown in {timeZone.replace("_", " ")}</p>
-                            {days === null ? (
-                                <div className="v-loading"><Loader2 size={18} className="v-spin" /> Finding open days...</div>
-                            ) : (
-                                <div className="bk-days">
-                                    {days.map((d) => {
-                                        const [y, m, dd] = d.date.split("-").map(Number);
-                                        const dt = new Date(Date.UTC(y, m - 1, dd));
-                                        return (
-                                            <button key={d.date} type="button" className={`bk-day ${date === d.date ? "active" : ""}`} onClick={() => { if (d.date !== date) { setDate(d.date); setSlots(null); setWaitlisted(false); } }}>
-                                                <small>{dt.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" })}</small>
-                                                <strong>{dd}</strong>
-                                                <em>{d.available ? `${d.available} open` : "Full"}</em>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
+                    <div className={`bkx-body ${step === "done" ? "is-done" : ""}`}>
+                        <div className="bkx-main">
+                            {step !== "done" && <Alert>{error}</Alert>}
+
+                            {step === "account" && (
+                                <CustomerAuthForm
+                                    businessSlug={business.slug}
+                                    businessName={business.business_name}
+                                    initialMode={authMode}
+                                    onDone={signedIn}
+                                    onCancel={() => setStep(returnStep)}
+                                />
                             )}
-                            {days && days.length > 0 && days.every((d) => d.available === 0) && (
-                                <div className="bk-closed">
-                                    <strong>No open times in the next {days.length} days.</strong>
-                                    <span>
-                                        {business.business_name} has no free times for {service.service_name} right now.
-                                        {business.whatsapp_number && (
-                                            <> Message them on <a href={`https://wa.me/${business.whatsapp_number.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>, or join the waitlist below.</>
-                                        )}
-                                    </span>
-                                </div>
-                            )}
-                            {date && (
+
+                            {step === "service" && (
                                 <>
-                                    <h3 className="v-subheading" style={{ marginTop: 0 }}>{formatDayLabel(date)}</h3>
-                                    {slots === null ? (
-                                        <div className="v-loading"><Loader2 size={18} className="v-spin" /> Loading times...</div>
-                                    ) : slots.length === 0 ? (
-                                        waitlisted ? (
-                                            <Alert kind="success">You are on the waitlist for {formatDayLabel(date)}. We will message you if a slot opens. This is not a booking yet.</Alert>
-                                        ) : (
-                                            <div className="bk-policy">
-                                                No open times on this day. Pick another day, or join the waitlist and we will message you if something opens up. The waitlist is not a booking.
-                                                {!account && (
-                                                    <div className="v-form-grid v-form-grid-3" style={{ marginTop: 12 }}>
-                                                        <input className="v-input" placeholder="Your name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
-                                                        <input className="v-input" type="tel" placeholder="Phone" value={form.phone_number} onChange={(e) => setForm({ ...form, phone_number: e.target.value })} />
-                                                        <input className="v-input" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-                                                    </div>
-                                                )}
-                                                <button className="v-btn v-btn-small" style={{ marginTop: 10 }} onClick={addToWaitlist}>Join the waitlist for {formatDayLabel(date)}</button>
+                                    {account && favourites.length > 0 && (
+                                        <div className="bk-again">
+                                            <h3><RotateCcw size={15} /> Book again</h3>
+                                            <div className="bk-again-list">
+                                                {favourites.map((f) => (
+                                                    <button key={`${f.service}-${f.staff}`} type="button" className="bk-again-item" onClick={() => rebook(f.service, f.staff)}>
+                                                        <strong>{f.service_name}</strong>
+                                                        <small>{f.staff_name ? `with ${f.staff_name} · ` : ""}{formatMoney(f.price)}</small>
+                                                        <span>Pick a time →</span>
+                                                    </button>
+                                                ))}
                                             </div>
-                                        )
+                                        </div>
+                                    )}
+                                    <h2 className="bkx-title">Choose a service</h2>
+                                    <p className="bkx-sub">Pick the service you'd like to book.</p>
+                                    {closed ? (
+                                        <div className="bk-closed">
+                                            <strong>{business.business_name} is not taking online bookings yet.</strong>
+                                            <span>
+                                                They are still setting up their booking page.
+                                                {whatsappLink && (
+                                                    <> Message them on <a href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp</a> to book.</>
+                                                )}
+                                            </span>
+                                        </div>
                                     ) : (
-                                        <div className="v-slots">
-                                            {slots.map((s) => (
-                                                <button key={s.start} type="button" className={`v-slot ${slot?.start === s.start ? "active" : ""}`} onClick={() => chooseSlot(s)}>
-                                                    {s.label}
-                                                </button>
-                                            ))}
+                                        <>
+                                            {business.services.length > 3 && (
+                                                <label className="bkx-search">
+                                                    <Search size={17} aria-hidden="true" />
+                                                    <input type="search" placeholder="Search for a service..." value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search for a service" />
+                                                </label>
+                                            )}
+                                            {shownServices.length === 0 ? (
+                                                <p className="bkx-empty">No service matches "{query}". <button type="button" className="bk-link" onClick={() => setQuery("")}>Show all services</button></p>
+                                            ) : (
+                                                <div className="bkx-services">
+                                                    {shownServices.map((s) => {
+                                                        const look = serviceLook(s.service_name);
+                                                        const Icon = look.icon;
+                                                        const active = service?.id === s.id;
+                                                        return (
+                                                            <button key={s.id} type="button" className={`bkx-svc ${active ? "active" : ""}`} onClick={() => selectService(s)} onDoubleClick={() => s.bookable !== false && continueFrom(s)} disabled={s.bookable === false} aria-pressed={active}>
+                                                                <span className={`bkx-svc-icon tone-${look.tone}`}><Icon size={20} strokeWidth={1.6} /></span>
+                                                                <span className="bkx-svc-text">
+                                                                    <strong>{s.service_name}</strong>
+                                                                    {s.bookable === false ? (
+                                                                        <small>Not bookable online yet</small>
+                                                                    ) : (
+                                                                        <small><Clock size={13} /> {s.duration_minutes} min</small>
+                                                                    )}
+                                                                    {s.service_description && <em>{s.service_description}</em>}
+                                                                </span>
+                                                                <span className="bkx-svc-price">{formatMoney(s.price)}</span>
+                                                                {active && <span className="bkx-svc-check"><Check size={13} strokeWidth={3} /></span>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                    {session && !account && !closed && (
+                                        <div className="bk-join bkx-join">
+                                            <div>
+                                                <strong>Book faster as a {business.business_name} client</strong>
+                                                <small>Save your details once and rebook your favourite service in one tap.</small>
+                                            </div>
+                                            <div className="bk-join-actions">
+                                                <button type="button" className="v-btn v-btn-small" onClick={() => openAuth("join")}>Join</button>
+                                                <button type="button" className="bk-back" onClick={() => openAuth("signin")}>Sign in</button>
+                                            </div>
                                         </div>
                                     )}
                                 </>
                             )}
-                            <div className="bk-actions">
-                                <button className="bk-back" onClick={() => setStep(staffForService.length > 1 ? "staff" : "service")}>← Back</button>
-                            </div>
-                        </>
-                    )}
 
-                    {step === "details" && service && slot && (
-                        <form onSubmit={submit} noValidate>
-                            <h2>{account ? "Confirm your booking" : "Your details"}</h2>
-                            <p>{account ? `${business.business_name} will confirm it and you'll get a message.` : "We will send your confirmation and reminders here."}</p>
-                            <dl className="bk-summary">
-                                <div><dt>Service</dt><dd>{service.service_name}</dd></div>
-                                <div><dt>When</dt><dd>{formatDateTime(slot.start, timeZone)}</dd></div>
-                                <div><dt>With</dt><dd>{staffName || "Any available team member"}</dd></div>
-                                <div><dt>Price</dt><dd>{formatMoney(service.price)}{deposit > 0 && ` · deposit ${formatMoney(deposit)}`}</dd></div>
-                            </dl>
-                            {account ? (
-                                <div className="v-form-grid">
-                                    <div className="bk-booking-as v-field-full">
-                                        <UserRound size={16} />
-                                        <span>
-                                            Booking as <strong>{account.full_name}</strong> · {account.phone_number}
-                                            {account.email ? ` · ${account.email}` : ""}
-                                        </span>
-                                        <button type="button" className="bk-back" onClick={signOut}>Not you?</button>
+                            {step === "staff" && service && (
+                                <>
+                                    <h2 className="bkx-title">Who would you like?</h2>
+                                    <p className="bkx-sub">{service.service_name} · {service.duration_minutes} min</p>
+                                    <div className="bkx-services">
+                                        <button type="button" className="bkx-svc" onClick={() => { setStaffId(null); setStep("time"); }}>
+                                            <span className="bkx-svc-icon tone-sage"><Users size={20} strokeWidth={1.6} /></span>
+                                            <span className="bkx-svc-text"><strong>Anyone available</strong><small>Shows the most open times</small></span>
+                                        </button>
+                                        {staffForService.map((m) => (
+                                            <button key={m.id} type="button" className={`bkx-svc ${staffId === m.id ? "active" : ""}`} onClick={() => { setStaffId(m.id); setStep("time"); }}>
+                                                <span className="bkx-svc-icon tone-sage bkx-initial">{m.staff_name.charAt(0)}</span>
+                                                <span className="bkx-svc-text"><strong>{m.staff_name}</strong></span>
+                                            </button>
+                                        ))}
                                     </div>
-                                    <Field label="Anything we should know?" full error={errors.intake_notes}>
-                                        <textarea placeholder="Allergies, hair type, preferences..." value={form.intake_notes} onChange={(e) => setForm({ ...form, intake_notes: e.target.value })} />
-                                    </Field>
-                                </div>
-                            ) : (
-                            <div className="v-form-grid">
-                                <Field label="Full name" error={errors.full_name}>
-                                    <input value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} autoComplete="name" required />
-                                </Field>
-                                <Field label="Phone number" error={errors.phone_number}>
-                                    <input type="tel" placeholder="+254 7XX XXX XXX" autoComplete="tel" value={form.phone_number} onChange={(e) => setForm({ ...form, phone_number: e.target.value })} required />
-                                </Field>
-                                <Field label="Email" error={errors.email}>
-                                    <input type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-                                </Field>
-                                <Field label="Where should we message you?">
-                                    <select value={form.preferred_channel} onChange={(e) => setForm({ ...form, preferred_channel: e.target.value })}>
-                                        <option value="">However the business prefers</option>
-                                        <option value="whatsapp">WhatsApp</option>
-                                        <option value="sms">SMS</option>
-                                        <option value="email">Email</option>
-                                    </select>
-                                </Field>
-                                <Field label="Anything we should know?" full error={errors.intake_notes}>
-                                    <textarea placeholder="Allergies, hair type, preferences..." value={form.intake_notes} onChange={(e) => setForm({ ...form, intake_notes: e.target.value })} />
-                                </Field>
-                                <div className="bk-save-account v-field-full">
-                                    <label className="bk-check">
-                                        <input type="checkbox" checked={saveAccount} onChange={(e) => setSaveAccount(e.target.checked)} />
-                                        <span>
-                                            <strong>Save my details and join {business.business_name}</strong>
-                                            <small>Next time, rebook in one tap. You sign in with your phone number.</small>
-                                        </span>
-                                    </label>
-                                    {saveAccount && (
-                                        <Field label="Choose a password" error={errors.password} hint="At least 8 characters.">
-                                            <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                                        </Field>
+                                    <div className="bk-actions"><button className="bk-back" onClick={() => setStep("service")}><ArrowLeft size={15} /> Back to services</button></div>
+                                </>
+                            )}
+
+                            {step === "time" && service && (
+                                <>
+                                    <h2 className="bkx-title">Pick a date &amp; time</h2>
+                                    <p className="bkx-sub">{service.service_name}{staffName ? ` with ${staffName}` : ""} · times shown in {timeZone.replace("_", " ")}</p>
+                                    {days === null ? (
+                                        <div className="v-loading"><Loader2 size={18} className="v-spin" /> Finding open days...</div>
+                                    ) : (
+                                        <div className="bk-days">
+                                            {days.map((d) => {
+                                                const [y, m, dd] = d.date.split("-").map(Number);
+                                                const dt = new Date(Date.UTC(y, m - 1, dd));
+                                                return (
+                                                    <button key={d.date} type="button" className={`bk-day ${date === d.date ? "active" : ""}`} onClick={() => { if (d.date !== date) { setDate(d.date); setSlots(null); setWaitlisted(false); } }}>
+                                                        <small>{dt.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" })}</small>
+                                                        <strong>{dd}</strong>
+                                                        <em>{d.available ? `${d.available} open` : "Full"}</em>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
                                     )}
-                                    <p className="v-hint">
-                                        Already a client? <button type="button" className="bk-link" onClick={() => openAuth("signin")}>Sign in</button>
+                                    {days && days.length > 0 && days.every((d) => d.available === 0) && (
+                                        <div className="bk-closed">
+                                            <strong>No open times in the next {days.length} days.</strong>
+                                            <span>
+                                                {business.business_name} has no free times for {service.service_name} right now.
+                                                {whatsappLink && (
+                                                    <> Message them on <a href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp</a>, or join the waitlist below.</>
+                                                )}
+                                            </span>
+                                        </div>
+                                    )}
+                                    {date && (
+                                        <>
+                                            <h3 className="bkx-day-title">{formatDayLabel(date)}</h3>
+                                            {slots === null ? (
+                                                <div className="v-loading"><Loader2 size={18} className="v-spin" /> Loading times...</div>
+                                            ) : slots.length === 0 ? (
+                                                waitlisted ? (
+                                                    <Alert kind="success">You are on the waitlist for {formatDayLabel(date)}. We will message you if a slot opens. This is not a booking yet.</Alert>
+                                                ) : (
+                                                    <div className="bk-policy">
+                                                        No open times on this day. Pick another day, or join the waitlist and we will message you if something opens up. The waitlist is not a booking.
+                                                        {!account && (
+                                                            <div className="v-form-grid v-form-grid-3" style={{ marginTop: 12 }}>
+                                                                <input className="v-input" placeholder="Your name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
+                                                                <input className="v-input" type="tel" placeholder="Phone" value={form.phone_number} onChange={(e) => setForm({ ...form, phone_number: e.target.value })} />
+                                                                <input className="v-input" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                                                            </div>
+                                                        )}
+                                                        <button className="v-btn v-btn-small" style={{ marginTop: 10 }} onClick={addToWaitlist}>Join the waitlist for {formatDayLabel(date)}</button>
+                                                    </div>
+                                                )
+                                            ) : (
+                                                <div className="v-slots">
+                                                    {slots.map((s) => (
+                                                        <button key={s.start} type="button" className={`v-slot ${slot?.start === s.start ? "active" : ""}`} onClick={() => chooseSlot(s)}>
+                                                            {s.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                    <div className="bk-actions">
+                                        <button className="bk-back" onClick={() => setStep(staffForService.length > 1 ? "staff" : "service")}><ArrowLeft size={15} /> Back</button>
+                                    </div>
+                                </>
+                            )}
+
+                            {step === "details" && service && slot && (
+                                <form id="bk-details-form" onSubmit={submit} noValidate>
+                                    <h2 className="bkx-title">{account ? "Confirm your booking" : "Your details"}</h2>
+                                    <p className="bkx-sub">{account ? `${business.business_name} will confirm it and you'll get a message.` : "We will send your confirmation and reminders here."}</p>
+                                    {account ? (
+                                        <div className="v-form-grid">
+                                            <div className="bk-booking-as v-field-full">
+                                                <UserRound size={16} />
+                                                <span>
+                                                    Booking as <strong>{account.full_name}</strong> · {account.phone_number}
+                                                    {account.email ? ` · ${account.email}` : ""}
+                                                </span>
+                                                <button type="button" className="bk-back" onClick={signOut}>Not you?</button>
+                                            </div>
+                                            <Field label="Anything we should know?" full error={errors.intake_notes}>
+                                                <textarea placeholder="Allergies, hair type, preferences..." value={form.intake_notes} onChange={(e) => setForm({ ...form, intake_notes: e.target.value })} />
+                                            </Field>
+                                        </div>
+                                    ) : (
+                                    <div className="v-form-grid">
+                                        <Field label="Full name" error={errors.full_name}>
+                                            <input value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} autoComplete="name" required />
+                                        </Field>
+                                        <Field label="Phone number" error={errors.phone_number}>
+                                            <input type="tel" placeholder="+254 7XX XXX XXX" autoComplete="tel" value={form.phone_number} onChange={(e) => setForm({ ...form, phone_number: e.target.value })} required />
+                                        </Field>
+                                        <Field label="Email" error={errors.email}>
+                                            <input type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+                                        </Field>
+                                        <Field label="Where should we message you?">
+                                            <select value={form.preferred_channel} onChange={(e) => setForm({ ...form, preferred_channel: e.target.value })}>
+                                                <option value="">However the business prefers</option>
+                                                <option value="whatsapp">WhatsApp</option>
+                                                <option value="sms">SMS</option>
+                                                <option value="email">Email</option>
+                                            </select>
+                                        </Field>
+                                        <Field label="Anything we should know?" full error={errors.intake_notes}>
+                                            <textarea placeholder="Allergies, hair type, preferences..." value={form.intake_notes} onChange={(e) => setForm({ ...form, intake_notes: e.target.value })} />
+                                        </Field>
+                                        <div className="bk-save-account v-field-full">
+                                            <label className="bk-check">
+                                                <input type="checkbox" checked={saveAccount} onChange={(e) => setSaveAccount(e.target.checked)} />
+                                                <span>
+                                                    <strong>Save my details and join {business.business_name}</strong>
+                                                    <small>Next time, rebook in one tap. You sign in with your phone number.</small>
+                                                </span>
+                                            </label>
+                                            {saveAccount && (
+                                                <Field label="Choose a password" error={errors.password} hint="At least 8 characters.">
+                                                    <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                                                </Field>
+                                            )}
+                                            <p className="v-hint">
+                                                Already a client? <button type="button" className="bk-link" onClick={() => openAuth("signin")}>Sign in</button>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    )}
+                                    <div className="bk-actions">
+                                        <button type="button" className="bk-back" onClick={() => setStep("time")}><ArrowLeft size={15} /> Change time</button>
+                                        <button type="submit" className="v-btn" disabled={submitting || (!account && !form.full_name.trim())}>
+                                            {submitting ? "Booking..." : deposit > 0 ? "Reserve my slot" : "Confirm booking"}
+                                        </button>
+                                    </div>
+                                    <Policy business={business} />
+                                </form>
+                            )}
+
+                            {step === "done" && booking && (
+                                <div className="bk-success">
+                                    <SuccessArt className="bk-success-art" />
+                                    <h2 className="bkx-title">
+                                        {booking.status === "confirmed" ? "You're booked!" : booking.status === "held" ? "Your slot is on hold" : "Request received"}
+                                    </h2>
+                                    <p className="bk-sub">
+                                        {booking.status === "confirmed"
+                                            ? "We've sent your confirmation. You'll get a reminder before your visit."
+                                            : booking.status === "held"
+                                              ? `Pay the deposit of ${formatMoney(booking.deposit_amount)} to confirm. ${business.business_name} will share how to pay.`
+                                              : `${business.business_name} will confirm your booking shortly.`}
+                                    </p>
+                                    <dl className="bk-summary" style={{ textAlign: "left" }}>
+                                        <div><dt>Service</dt><dd>{booking.service_name}</dd></div>
+                                        <div><dt>When</dt><dd>{formatDateTime(booking.start, timeZone)}</dd></div>
+                                        <div><dt>With</dt><dd>{booking.staff_name || "Our team"}</dd></div>
+                                        <div><dt>Price</dt><dd>{formatMoney(booking.price)}</dd></div>
+                                    </dl>
+                                    <div className="bk-done-actions">
+                                        <Link className="v-btn" to={`/manage/${booking.manage_token}`}>View or change booking</Link>
+                                        {account && (
+                                            <Link className="v-btn v-btn-ghost" to={`/book/${business.slug}/account`}>All my bookings</Link>
+                                        )}
+                                    </div>
+                                    <p className="v-hint" style={{ marginTop: 12 }}>
+                                        {account
+                                            ? "Your bookings are saved to your account. Sign in any time to rebook in a tap."
+                                            : "Save this link: you can reschedule or cancel from it."}
                                     </p>
                                 </div>
-                            </div>
                             )}
-                            <div className="bk-actions">
-                                <button type="button" className="bk-back" onClick={() => setStep("time")}>← Change time</button>
-                                <button type="submit" className="v-btn" disabled={submitting || (!account && !form.full_name.trim())}>
-                                    {submitting ? "Booking..." : deposit > 0 ? "Reserve my slot" : "Confirm booking"}
-                                </button>
-                            </div>
-                            <Policy business={business} />
-                        </form>
-                    )}
 
-                    {step === "done" && booking && (
-                        <div className="bk-success">
-                            <SuccessArt className="bk-success-art" />
-                            <h2>
-                                {booking.status === "confirmed" ? "You're booked!" : booking.status === "held" ? "Your slot is on hold" : "Request received"}
-                            </h2>
-                            <p className="bk-sub">
-                                {booking.status === "confirmed"
-                                    ? "We've sent your confirmation. You'll get a reminder before your visit."
-                                    : booking.status === "held"
-                                      ? `Pay the deposit of ${formatMoney(booking.deposit_amount)} to confirm. ${business.business_name} will share how to pay.`
-                                      : `${business.business_name} will confirm your booking shortly.`}
-                            </p>
-                            <dl className="bk-summary" style={{ textAlign: "left" }}>
-                                <div><dt>Service</dt><dd>{booking.service_name}</dd></div>
-                                <div><dt>When</dt><dd>{formatDateTime(booking.start, timeZone)}</dd></div>
-                                <div><dt>With</dt><dd>{booking.staff_name || "Our team"}</dd></div>
-                                <div><dt>Price</dt><dd>{formatMoney(booking.price)}</dd></div>
-                            </dl>
-                            <div className="bk-done-actions">
-                                <Link className="v-btn" to={`/manage/${booking.manage_token}`}>View or change booking</Link>
-                                {account && (
-                                    <Link className="v-btn v-btn-ghost" to={`/book/${business.slug}/account`}>All my bookings</Link>
-                                )}
-                            </div>
-                            <p className="v-hint" style={{ marginTop: 12 }}>
-                                {account
-                                    ? "Your bookings are saved to your account. Sign in any time to rebook in a tap."
-                                    : "Save this link: you can reschedule or cancel from it."}
-                            </p>
+                            {step !== "done" && step !== "account" && <BookingOrnament theme={artTheme} className="bk-ornament" />}
                         </div>
-                    )}
 
-                    {step !== "done" && step !== "account" && <BookingOrnament theme={artTheme} className="bk-ornament" />}
+                        {step !== "done" && (
+                            <aside className="bkx-summary" aria-label="Appointment summary">
+                                <h3>Appointment summary</h3>
+                                {service ? (
+                                    <div className="bkx-sum-service">
+                                        {(() => {
+                                            const look = serviceLook(service.service_name);
+                                            const Icon = look.icon;
+                                            return <span className={`bkx-svc-icon is-large tone-${look.tone}`}><Icon size={26} strokeWidth={1.5} /></span>;
+                                        })()}
+                                        <div>
+                                            <strong>{service.service_name}</strong>
+                                            <small><Clock size={13} /> {service.duration_minutes} min</small>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="bkx-sum-service is-empty">
+                                        <span className="bkx-svc-icon is-large tone-sage"><Sparkles size={24} strokeWidth={1.5} /></span>
+                                        <div><strong>No service yet</strong><small>Choose one to get started</small></div>
+                                    </div>
+                                )}
+                                <dl className="bkx-sum-rows">
+                                    <div>
+                                        <dt>When?</dt>
+                                        <dd className={slot ? "" : "is-muted"}><CalendarDays size={16} /> {slot ? formatDateTime(slot.start, timeZone) : "Select date & time"}</dd>
+                                    </div>
+                                    {business.staff.length > 1 && (
+                                        <div>
+                                            <dt>With</dt>
+                                            <dd className={staffName ? "" : "is-muted"}><Users size={16} /> {staffName || "Anyone available"}</dd>
+                                        </div>
+                                    )}
+                                    <div>
+                                        <dt>For whom?</dt>
+                                        <dd className={account || form.full_name.trim() ? "" : "is-muted"}><UserRound size={16} /> {account?.full_name || form.full_name.trim() || "You"}</dd>
+                                    </div>
+                                    {service && (
+                                        <div className="bkx-sum-total">
+                                            <dt>Price</dt>
+                                            <dd>
+                                                {formatMoney(service.price)}
+                                                {deposit > 0 && <small>Deposit {formatMoney(deposit)} to hold your slot</small>}
+                                            </dd>
+                                        </div>
+                                    )}
+                                </dl>
+                                {step === "service" && !closed && (
+                                    <button type="button" className="v-btn bkx-continue" disabled={!service || service.bookable === false} onClick={() => service && continueFrom(service)}>
+                                        Continue to date &amp; time <ArrowRight size={16} />
+                                    </button>
+                                )}
+                                {step !== "service" && (
+                                    <p className="bkx-sum-note">
+                                        Free to reschedule or cancel online up to {business.policy.cancellation_window_hours} hours before.
+                                    </p>
+                                )}
+                            </aside>
+                        )}
+                    </div>
                 </div>
 
+                {step === "service" && service && !closed && (
+                    <div className="bkx-mobile-bar">
+                        <div>
+                            <strong>{service.service_name}</strong>
+                            <small>{service.duration_minutes} min · {formatMoney(service.price)}</small>
+                        </div>
+                        <button type="button" className="v-btn" onClick={() => continueFrom(service)}>Continue <ArrowRight size={16} /></button>
+                    </div>
+                )}
+
+                <ul className="bkx-trust">
+                    <li><ShieldCheck size={26} strokeWidth={1.5} /><div><strong>Private &amp; secure</strong><small>Your details go only to {business.business_name}</small></div></li>
+                    <li><Zap size={26} strokeWidth={1.5} /><div><strong>Book in a minute</strong><small>No calls, no waiting</small></div></li>
+                    <li><Heart size={26} strokeWidth={1.5} /><div><strong>Easy to change</strong><small>Reschedule or cancel online, up to {business.policy.cancellation_window_hours}h before</small></div></li>
+                </ul>
+
                 <div className="bk-footer">
-                    Questions? {business.whatsapp_number && <a href={`https://wa.me/${business.whatsapp_number.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp {business.business_name}</a>}
-                    <br />
+                    {whatsappLink && <>Questions? <a href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp {business.business_name}</a><br /></>}
                     <Link to="/" className="bk-powered">Powered by <LogoMark /> <span>velora.</span></Link>
                 </div>
             </div>
