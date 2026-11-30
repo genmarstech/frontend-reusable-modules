@@ -1,0 +1,616 @@
+/* =========================================
+   VELORA — PLANS
+   The three plan cards (public /pricing and the plan step at /onboarding/plan),
+   and the plan step's own page. Cream, deep green pills and Playfair headings,
+   as in the rest of the site (BRAND.md).
+========================================= */
+
+:root {
+    --plan-ink: #1f2a24;
+    --plan-green: #3e5948;
+    --plan-green-deep: #2f4638;
+    --plan-sage: #627c69;
+    --plan-muted: #6f766f;
+    --plan-cream: #f8f5ee;
+    --plan-card: #fffdf8;
+    --plan-line: #e7e2d6;
+    --plan-mist: #edf2ec;
+}
+
+/* ---------- Cards ---------- */
+
+.plan-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px 28px;
+    border: 1px solid var(--plan-line);
+    border-radius: 22px;
+    background: var(--plan-card);
+    box-shadow: 0 1px 2px rgba(29, 40, 34, .03), 0 14px 34px rgba(29, 40, 34, .06);
+    color: var(--plan-ink);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.plan-card.is-popular {
+    border-color: #c9d6c7;
+    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 22px 44px rgba(62, 89, 72, .14);
+}
+
+.plan-card.is-selected {
+    border-color: var(--plan-green);
+    box-shadow: 0 0 0 2px var(--plan-green), 0 22px 44px rgba(62, 89, 72, .16);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -12px;
+    left: 26px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--plan-green);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.plan-badge.is-current {
+    left: auto;
+    right: 26px;
+    background: var(--plan-mist);
+    color: var(--plan-green-deep);
+}
+
+.plan-card h3 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.plan-for {
+    min-height: 2.8em;
+    margin: 6px 0 18px;
+    color: var(--plan-muted);
+    font-size: 14.5px;
+    line-height: 1.4;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.plan-price strong {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.plan-price span {
+    color: var(--plan-muted);
+    font-size: 15px;
+}
+
+.plan-then {
+    margin: 6px 0 22px;
+    color: var(--plan-sage);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.plan-features {
+    display: grid;
+    gap: 11px;
+    margin: 0 0 26px;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--plan-line);
+    list-style: none;
+    font-size: 14.5px;
+    line-height: 1.4;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #3c4740;
+}
+
+.plan-features li.is-limit {
+    color: var(--plan-ink);
+    font-weight: 600;
+}
+
+.plan-features svg {
+    flex: none;
+    margin-top: 1px;
+    color: var(--plan-sage);
+}
+
+.plan-action {
+    margin-top: auto;
+}
+
+.plan-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1.5px solid var(--plan-green);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--plan-green);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.plan-button:hover {
+    background: var(--plan-mist);
+}
+
+.plan-button.is-primary {
+    background: var(--plan-green);
+    color: #fff;
+}
+
+.plan-button.is-primary:hover {
+    background: var(--plan-green-deep);
+}
+
+.plan-button:disabled {
+    opacity: .6;
+    cursor: progress;
+}
+
+.plan-button:focus-visible {
+    outline: 3px solid #a8bea9;
+    outline-offset: 2px;
+}
+
+.pricing-offer {
+    max-width: 720px;
+    margin: 0 auto 38px;
+    padding: 14px 22px;
+    border: 1px dashed #b8c9b6;
+    border-radius: 999px;
+    background: var(--plan-mist);
+    color: var(--plan-green-deep);
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ---------- Public /pricing ---------- */
+
+.pricing-section {
+    padding: 20px 5% 90px;
+}
+
+.pricing-mpesa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0 0;
+    color: var(--plan-muted);
+    font-size: 14.5px;
+}
+
+.pricing-faq {
+    max-width: 860px;
+    margin: 80px auto 0;
+}
+
+.pricing-faq h2 {
+    margin: 0 0 26px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    text-align: center;
+}
+
+.pricing-faq dl {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.pricing-faq dl > div {
+    padding: 22px 26px;
+    border: 1px solid var(--plan-line);
+    border-radius: 18px;
+    background: var(--plan-card);
+}
+
+.pricing-faq dt {
+    margin-bottom: 6px;
+    color: var(--plan-ink);
+    font-weight: 600;
+}
+
+.pricing-faq dd {
+    margin: 0;
+    color: #4f5a53;
+    line-height: 1.55;
+}
+
+/* ---------- The plan step: /onboarding/plan and /billing ---------- */
+
+.plan-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 0 0, #ebebdd 0 300px, transparent 301px),
+        var(--plan-cream);
+    color: var(--plan-ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 22px 5%;
+}
+
+.plan-logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--plan-green-deep);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+    text-decoration: none;
+}
+
+.plan-logo .brand-mark {
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: .35em;
+}
+
+.plan-logo span { color: var(--plan-sage); }
+
+.plan-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.plan-back,
+.plan-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: none;
+    color: var(--plan-green);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.plan-logout {
+    color: var(--plan-muted);
+}
+
+.plan-main {
+    padding: 10px 5% 90px;
+}
+
+.plan-intro {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.plan-intro .section-eyebrow {
+    justify-content: center;
+}
+
+.plan-intro h1,
+.plan-result h1 {
+    margin: 14px 0 12px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.08;
+}
+
+.plan-intro h1 em,
+.plan-result h1 em {
+    color: var(--plan-green);
+    font-weight: 500;
+}
+
+.plan-intro > p {
+    margin: 0 auto 24px;
+    color: #4f5a53;
+    font-size: 16.5px;
+    line-height: 1.55;
+}
+
+.plan-intro .pricing-offer {
+    margin-bottom: 10px;
+}
+
+.plan-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 760px;
+    margin: 0 auto 30px;
+    padding: 14px 18px;
+    border: 1px solid #ecc9bd;
+    border-radius: 16px;
+    background: #fbf0ea;
+    color: #7a3b25;
+}
+
+.plan-alert p {
+    flex: 1;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.plan-alert button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.plan-pay {
+    display: grid;
+    gap: 16px;
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 30px;
+    border: 1px solid var(--plan-line);
+    border-radius: 22px;
+    background: var(--plan-card);
+    box-shadow: 0 14px 34px rgba(29, 40, 34, .07);
+    scroll-margin: 40px;
+}
+
+.plan-pay h2 {
+    margin: 0 0 6px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.plan-pay p {
+    margin: 0;
+    color: #4f5a53;
+    line-height: 1.5;
+}
+
+.plan-field {
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.plan-field input {
+    min-height: 50px;
+    padding: 0 16px;
+    border: 1.5px solid var(--plan-line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--plan-ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: .02em;
+}
+
+.plan-field input:focus {
+    border-color: var(--plan-green);
+    outline: 3px solid rgba(98, 124, 105, .2);
+}
+
+.plan-notice {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fbf5e6;
+    color: #6b5420 !important;
+}
+
+.plan-error {
+    color: #a1402a !important;
+    font-weight: 500;
+}
+
+.plan-small {
+    color: var(--plan-muted) !important;
+    font-size: 13.5px;
+    text-align: center;
+}
+
+.plan-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 560px;
+    margin: 60px auto;
+    padding: 46px 34px;
+    border: 1px solid var(--plan-line);
+    border-radius: 26px;
+    background: var(--plan-card);
+    box-shadow: 0 14px 34px rgba(29, 40, 34, .07);
+    text-align: center;
+}
+
+.plan-result > svg {
+    color: var(--plan-green);
+}
+
+.plan-result p {
+    margin: 0 0 18px;
+    color: #4f5a53;
+    line-height: 1.55;
+}
+
+.plan-result .plan-button {
+    width: auto;
+    margin-top: 6px;
+}
+
+.plan-receipt {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--plan-mist);
+    color: var(--plan-green-deep) !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.plan-phone {
+    display: grid;
+    width: 84px;
+    height: 84px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--plan-mist);
+    color: var(--plan-green);
+    animation: plan-pulse 2s ease-in-out infinite;
+}
+
+.plan-spinner {
+    width: 30px;
+    height: 30px;
+    margin: 4px 0 18px;
+    border: 3px solid var(--plan-mist);
+    border-top-color: var(--plan-green);
+    border-radius: 50%;
+    animation: plan-spin 1s linear infinite;
+}
+
+@keyframes plan-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes plan-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(98, 124, 105, .25); }
+    50% { box-shadow: 0 0 0 14px rgba(98, 124, 105, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-phone,
+    .plan-spinner {
+        animation: none;
+    }
+}
+
+.plan-gate-error {
+    display: grid;
+    min-height: 60vh;
+    place-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.plan-gate-error button {
+    justify-self: center;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--plan-green);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------- Phones and tablets ---------- */
+
+@media (max-width: 960px) {
+    .plan-cards {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 480px;
+        gap: 26px;
+    }
+
+    .plan-for {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .plan-top {
+        padding: 16px;
+    }
+
+    .plan-logo {
+        font-size: 28px;
+    }
+
+    .plan-back {
+        display: none;
+    }
+
+    .plan-main,
+    .pricing-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .plan-pay,
+    .plan-result {
+        padding: 26px 20px;
+    }
+
+    .pricing-offer {
+        border-radius: 18px;
+    }
+}
+
+.plan-limit-link {
+    margin: -6px 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.plan-limit-link a,
+.form-error a {
+    color: #3e5948;
+    text-decoration: underline;
+}

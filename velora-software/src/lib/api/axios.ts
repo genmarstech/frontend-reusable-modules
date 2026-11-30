@@ -76,9 +76,14 @@ backendClient.interceptors.response.use(
         }
         return response;
     },
-    async (error: AxiosError<{ detail?: string }>) => {
+    async (error: AxiosError<{ detail?: string; code?: string }>) => {
         const config = error.config as RetriableConfig | undefined;
         const detail = error.response?.data?.detail || "";
+        // The plan ran out while the workspace was open: every owner API answers 402.
+        // Go to the plan page rather than leave the owner looking at error messages.
+        if (error.response?.status === 402 && !window.location.pathname.startsWith("/onboarding/plan")) {
+            window.location.assign("/onboarding/plan");
+        }
         if (
             config &&
             !config._csrfRetried &&

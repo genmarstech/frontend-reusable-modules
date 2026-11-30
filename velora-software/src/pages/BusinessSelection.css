@@ -194,7 +194,8 @@
 .bsx-menu-user strong { font-size: 14px; }
 .bsx-menu-user small { color: var(--bsx-muted); font-size: 12.5px; word-break: break-all; }
 
-.bsx-menu button {
+.bsx-menu button,
+.bsx-menu a {
     display: flex;
     align-items: center;
     gap: 9px;
@@ -209,7 +210,8 @@
     cursor: pointer;
 }
 
-.bsx-menu button:hover { background: #f1efe6; }
+.bsx-menu button:hover,
+.bsx-menu a:hover { background: #f1efe6; }
 
 /* ---------- Intro ---------- */
 

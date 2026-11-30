@@ -5,6 +5,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import axios from "axios";
 
 import { useAuth } from "../context/auth-context";
+import { isPlanLimit } from "../lib/api/billing";
 import type { Staff, StaffFormData } from "../types/staff";
 import type { Service, ServicePayload } from "../types/services";
 import { CATEGORY_LABELS, type Business } from "../types/business";
@@ -111,6 +112,7 @@ function BusinessOnboarding() {
     // the button again returns that business instead of making a second one.
     const creationRequestId = useRef<string>(newRequestId());
     const [error, setError] = useState<string>("");
+    const [planLimit, setPlanLimit] = useState(false);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
     // Services
@@ -257,6 +259,7 @@ function BusinessOnboarding() {
                 );
             } else if (axios.isAxiosError(err)) {
                 const responseData = err.response?.data;
+                setPlanLimit(isPlanLimit(err));
 
                 setFieldErrors(getApiErrors(responseData));
 
@@ -628,6 +631,12 @@ function BusinessOnboarding() {
                         {error && (
                             <div className="form-error" role="alert">
                                 {error}
+                                {planLimit && (
+                                    <>
+                                        {" "}
+                                        <Link to="/billing">See plans</Link>
+                                    </>
+                                )}
                             </div>
                         )}
 

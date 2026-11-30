@@ -1,6 +1,7 @@
 import { lazy } from "react"
 import { Navigate, Route, Routes } from "react-router"
 import ProtectedRoute from "../components/ProtectedRoutes"
+import SubscribedRoute from "../components/SubscribedRoute"
 
 // Each page loads on demand, so the landing and booking pages stay light.
 const MarketingLayout = lazy(() => import("../pages/marketing/MarketingLayout"))
@@ -9,12 +10,14 @@ const Features = lazy(() => import("../pages/marketing/Features"))
 const Solutions = lazy(() => import("../pages/marketing/Solutions"))
 const HowItWorks = lazy(() => import("../pages/marketing/HowItWorks"))
 const About = lazy(() => import("../pages/marketing/About"))
+const Pricing = lazy(() => import("../pages/marketing/Pricing"))
 const Terms = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Terms })))
 const Privacy = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Privacy })))
 const Login = lazy(() => import("../pages/Login"))
 const Register = lazy(() => import("../pages/Register"))
 const ForgotPassword = lazy(() => import("../pages/PasswordReset").then((m) => ({ default: m.ForgotPassword })))
 const ResetPassword = lazy(() => import("../pages/PasswordReset").then((m) => ({ default: m.ResetPassword })))
+const PlanPage = lazy(() => import("../pages/PlanPage"))
 const BusinessOnboarding = lazy(() => import("../pages/BusinessOnboarding"))
 const BusinessSelection = lazy(() => import("../pages/BusinessSelection"))
 const DashboardOverview = lazy(() => import("../pages/DashboardOverview"))
@@ -44,6 +47,7 @@ function DefaultRoutes() {
         <Route path="/features" element={<Features />} />
         <Route path="/solutions" element={<Solutions />} />
         <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
@@ -60,6 +64,12 @@ function DefaultRoutes() {
       <Route path="/manage/:token" element={<ManageBooking />} />
 
       <Route element={<ProtectedRoute />}>
+        {/* Choosing and paying for a plan comes before the workspace (backend docs/PAYMENTS.md). */}
+        <Route path="/onboarding/plan" element={<PlanPage />} />
+        <Route path="/billing" element={<PlanPage />} />
+      </Route>
+
+      <Route element={<SubscribedRoute />}>
         <Route path="/onboarding/business" element={<BusinessOnboarding />} />
         <Route path="/businesses" element={<BusinessSelection />} />
 

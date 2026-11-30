@@ -21,7 +21,7 @@ import { handleApiError } from "../lib/api/handleErrors";
 
 import "./Register.css";
 import ProductPeek from "../components/ProductPeek";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Logo, LogoMark } from "../components/Brand";
 import type { RegisterPayload } from "../types/register.auth";
 import { RegisterUser } from "../lib/api/auth";
@@ -78,6 +78,10 @@ function Register() {
   const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate()
   const { login, googleSignIn } = useAuth();
+  // A plan picked on the Pricing page is carried through to the plan step.
+  const [searchParams] = useSearchParams();
+  const pickedPlan = searchParams.get("plan") || "";
+  const planStep = /^(basic|standard|premium)$/.test(pickedPlan) ? `/onboarding/plan?plan=${pickedPlan}` : "/onboarding/plan";
 
   const {
     register,
@@ -122,7 +126,7 @@ function Register() {
         reset();
 
         setTimeout(() => {
-            navigate("/onboarding/business", { replace: true });
+            navigate(planStep, { replace: true });
         }, 1200);
 
     } catch (error: unknown) {
@@ -241,7 +245,7 @@ function Register() {
 
           {googleSignIn && (
             <>
-              <GoogleButton href={googleStartUrl({ as: "owner" })} label="Sign up with Google" />
+              <GoogleButton href={googleStartUrl({ as: "owner", next: planStep })} label="Sign up with Google" />
               <OrDivider label="or sign up with email" />
             </>
           )}

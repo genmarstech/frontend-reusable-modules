@@ -12,6 +12,7 @@ export const NAV_PAGES = [
     { to: "/features", label: "Features" },
     { to: "/solutions", label: "For Businesses" },
     { to: "/how-it-works", label: "How it works" },
+    { to: "/pricing", label: "Pricing" },
     { to: "/about", label: "About" },
 ];
 
@@ -105,7 +106,7 @@ export const STEPS = [
     {
         art: ServicesArt,
         title: "Create your account",
-        text: "Sign up in a minute. No card needed. Tell us your business name and what you offer.",
+        text: "Sign up in a minute, choose a plan and pay with M-Pesa. No card needed.",
     },
     {
         art: TeamArt,
