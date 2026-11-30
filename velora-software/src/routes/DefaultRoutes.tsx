@@ -38,6 +38,7 @@ const ChannelsPage = lazy(() => import("../pages/dashboard/ChannelsPage"))
 const BookingPage = lazy(() => import("../pages/public/BookingPage"))
 const ManageBooking = lazy(() => import("../pages/public/ManageBooking"))
 const CustomerBookings = lazy(() => import("../pages/public/CustomerBookings"))
+const StaffSchedule = lazy(() => import("../pages/public/StaffSchedule"))
 const CustomerResetPassword = lazy(() => import("../pages/public/CustomerResetPassword"))
 const NotFound = lazy(() => import("../pages/NotFound"))
 
@@ -68,6 +69,8 @@ function DefaultRoutes() {
       <Route path="/book/:businessRef/account" element={<CustomerBookings />} />
       <Route path="/book/:businessRef/reset-password" element={<CustomerResetPassword />} />
       <Route path="/manage/:token" element={<ManageBooking />} />
+      {/* A team member's own bookings, from the private link in their WhatsApp alerts */}
+      <Route path="/team/:token" element={<StaffSchedule />} />
 
       <Route element={<ProtectedRoute />}>
         {/* Choosing and paying for a plan comes before the workspace (backend docs/PAYMENTS.md). */}

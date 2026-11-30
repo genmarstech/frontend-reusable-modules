@@ -8,6 +8,10 @@ export interface Staff {
     staff_phone?: string;
     skills: number[];
     is_available: boolean;
+    /** WhatsApp messages to staff_phone about bookings made for them. */
+    whatsapp_alerts?: boolean;
+    /** Their private page listing only their own bookings. */
+    schedule_link?: string;
     business_category: string;
     created_at: string;
     updated_at: string;
@@ -20,6 +24,7 @@ export interface StaffFormData {
     staff_phone?: string;
     skills?: number[];
     is_available: boolean;
+    whatsapp_alerts?: boolean;
 }
 
 export interface StaffApiError {

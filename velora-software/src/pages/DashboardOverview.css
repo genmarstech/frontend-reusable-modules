@@ -359,3 +359,20 @@
 .overview-section-heading .v-link {
     white-space: nowrap;
 }
+
+/* Team member modal: their private bookings link */
+.team-link { margin: 22px 0 6px; padding-top: 18px; border-top: 1px solid #ebe8de; }
+.team-link .v-hint { margin: -4px 0 12px; }
+.team-link-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.team-link-row input {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #e0ddd2;
+    border-radius: 10px;
+    background: #f8f7f2;
+    color: #26332c;
+    font: inherit;
+    font-size: 13px;
+}
+.team-link-row .v-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }

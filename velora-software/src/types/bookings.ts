@@ -462,3 +462,30 @@ export interface PaymentsReport {
     summary: { collected: string; deposits: string; refunds: string; outstanding: string; count: number };
     payments: PaymentRow[];
 }
+
+/** A staff member's own bookings, behind their private /team/<token> link. */
+export interface StaffScheduleBooking {
+    id: number;
+    start: string;
+    end: string;
+    status: string;
+    status_label: string;
+    customer_name: string;
+    service_name: string;
+    duration_minutes: number;
+    notes: string;
+    location: string;
+    channel: string;
+}
+
+export interface StaffSchedule {
+    staff_name: string;
+    business_name: string;
+    business_slug: string;
+    business_logo: string | null;
+    business_category: string;
+    timezone: string;
+    today: string;
+    whatsapp_alerts: boolean;
+    bookings: StaffScheduleBooking[];
+}
