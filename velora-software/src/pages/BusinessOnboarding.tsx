@@ -20,6 +20,7 @@ import { shrinkLogo } from "../lib/images";
 import HoursEditor from "./dashboard/HoursEditor";
 import { FormTips } from "../components/FormTips";
 import { TIPS } from "../lib/formTips";
+import { forgetSignupCategory, readSignupCategory } from "../lib/signupCategory";
 
 interface BusinessFormData {
     business_name: string;
@@ -105,7 +106,11 @@ function BusinessOnboarding() {
 
     // Business form
     const [formData, setFormData] =
-        useState<BusinessFormData>(initialBusinessForm);
+        useState<BusinessFormData>(() => {
+            // Came in through a category link like /salon: start with that category picked.
+            const fromLink = readSignupCategory();
+            return fromLink ? { ...initialBusinessForm, business_category: fromLink.code } : initialBusinessForm;
+        });
 
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState<boolean>(false);
@@ -248,6 +253,7 @@ function BusinessOnboarding() {
             }
 
             setBusiness(createdBusiness);
+            forgetSignupCategory();
             setStep(2);
 
         } catch (err: unknown) {

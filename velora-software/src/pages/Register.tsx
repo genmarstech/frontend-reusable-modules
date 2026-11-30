@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -28,6 +28,9 @@ import { RegisterUser } from "../lib/api/auth";
 import { googleStartUrl } from "../lib/api/google";
 import { GoogleButton, OrDivider } from "../components/GoogleButton";
 import { useAuth } from "../context/auth-context";
+import { isCategorySlug } from "../lib/categoryLinks";
+import { rememberSignupCategory } from "../lib/signupCategory";
+import { CATEGORY_PAGES } from "./marketing/categories";
 
 // VALIDATION SCHEMA
 const registerSchema = z.object({
@@ -82,6 +85,13 @@ function Register() {
   const [searchParams] = useSearchParams();
   const pickedPlan = searchParams.get("plan") || "";
   const planStep = /^(basic|standard|premium)$/.test(pickedPlan) ? `/onboarding/plan?plan=${pickedPlan}` : "/onboarding/plan";
+  // Arriving from a category link (/salon -> /register?for=salon): remember it so
+  // onboarding opens with that category picked, and greet them by their trade.
+  const pickedCategory = searchParams.get("for");
+  const category = isCategorySlug(pickedCategory) ? pickedCategory : null;
+  useEffect(() => {
+    if (category) rememberSignupCategory(category);
+  }, [category]);
 
   const {
     register,
@@ -180,7 +190,7 @@ function Register() {
 
           <div className="brand-message">
             <div className="brand-tag">
-              <span>WELCOME TO VELORA</span>
+              <span>{category ? CATEGORY_PAGES[category].eyebrow : "WELCOME TO VELORA"}</span>
             </div>
 
             <h1>

@@ -46,3 +46,9 @@ photo series. Check the linked page if you need the exact credit.
 | File | Source |
 | --- | --- |
 | `product/dashboard-overview.webp` | Screenshot of the Velora dashboard with made-up demo data (no real customers). Retake it when the dashboard changes. |
+| `categories/salon.webp` | 1200×900 | [7755528](https://www.pexels.com/photo/7755528/) | RDNE Stock project |
+| `categories/nails.webp` | 1200×900 | [7755241](https://www.pexels.com/photo/7755241/) | RDNE Stock project |
+| `categories/makeup.webp` | 1200×900 | [6954163](https://www.pexels.com/photo/6954163/) | George Milton |
+| `categories/lashes.webp` | 1200×900 | [7755531](https://www.pexels.com/photo/7755531/) | See linked page |
+| `categories/braids.webp` | 1200×900 | [28383173](https://www.pexels.com/photo/28383173/) | Adenir Figueiredo Carvalho |
+| `categories/tattoo.webp` | 1200×900 | [6593479](https://www.pexels.com/photo/6593479/) | See linked page |

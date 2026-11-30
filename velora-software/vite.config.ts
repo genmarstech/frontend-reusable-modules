@@ -2,12 +2,13 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { CATEGORY_SLUGS } from './src/lib/categoryLinks.ts'
 
 // The product version (see CHANGELOG.md), shown in the workspace sidebar and the site footer.
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }
 
 // Public pages that should appear in search results.
-const PUBLIC_PAGES = ['/', '/features', '/solutions', '/how-it-works', '/pricing', '/about', '/whats-new', '/terms', '/privacy']
+const PUBLIC_PAGES = ['/', '/features', '/solutions', '/how-it-works', '/pricing', '/about', '/whats-new', '/terms', '/privacy', ...CATEGORY_SLUGS.map((slug) => `/${slug}`)]
 
 /**
  * Fills in the site address (VITE_SITE_URL, default https://getvelora.co.ke) in index.html,

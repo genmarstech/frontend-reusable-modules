@@ -23,6 +23,7 @@ import "./styles/booking-art.css";
 import "./styles/booking-spa.css";
 import "./styles/form-tips.css";
 import "./styles/releases.css";
+import "./styles/category.css";
 import { AuthProvider } from "./context/AuthContext.tsx";
 import DefaultRoutes from "./routes/DefaultRoutes";
 import { PageLoading } from "./components/ui";
