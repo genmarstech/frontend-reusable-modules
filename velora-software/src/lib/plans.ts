@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getPlans } from "./api/billing";
-import type { Plan } from "../types/billing";
+import type { BillingSummary, Plan } from "../types/billing";
 
 /**
  * The tiers as the server had them when this was written (backend billing/plans.py).
@@ -55,4 +55,63 @@ export function localPhone(msisdn: string): string {
         return `${local.slice(0, 4)} ${local.slice(4, 7)} ${local.slice(7)}`;
     }
     return msisdn;
+}
+
+// A paid plan starts being mentioned this many days before it ends.
+const RENEW_NOTICE_DAYS = 5;
+
+const dayCount = (n: number) => (n === 1 ? "1 day" : `${n} days`);
+
+export interface PlanNotice {
+    title: string;
+    text: string;
+    action: string;
+    urgent: boolean;
+}
+
+/**
+ * What the workspace should say about the owner's plan, or null when there is nothing
+ * to say. One answer for the banner, the notifications bell and the Overview card, so
+ * they never disagree.
+ */
+export function planNotice(billing: BillingSummary | null): PlanNotice | null {
+    if (!billing?.paywall || !billing.plan) return null;
+    const plan = billing.plan.name;
+    if (billing.complimentary && billing.state === "active") {
+        const left = daysUntil(billing.paid_until);
+        return {
+            title: "Choose your Velora plan",
+            text: `You haven't picked a plan yet. Your workspace is free until ${formatDate(billing.paid_until)} (${dayCount(left)} left) on ${plan}, which fits what you run today. Choose a plan and pay to keep it open after that.`,
+            action: "Choose a plan",
+            urgent: left <= RENEW_NOTICE_DAYS,
+        };
+    }
+    if (billing.state === "trial") {
+        const left = daysUntil(billing.trial_until);
+        return {
+            title: "Your free week",
+            text: left > 0
+                ? `You're on a free week of ${plan}: ${dayCount(left)} left. Pay to keep your workspace open after ${formatDate(billing.trial_until)}.`
+                : `Your free week of ${plan} ends today. Pay to keep your workspace open.`,
+            action: "Pay now",
+            urgent: left <= 2,
+        };
+    }
+    if (billing.state === "grace") {
+        return {
+            title: "Your plan has ended",
+            text: `Your ${plan} plan ended on ${formatDate(billing.paid_until)}. Renew now; your workspace closes in a few days.`,
+            action: "Renew now",
+            urgent: true,
+        };
+    }
+    if (billing.state === "active" && daysUntil(billing.paid_until) <= RENEW_NOTICE_DAYS) {
+        return {
+            title: "Your plan ends soon",
+            text: `Your ${plan} plan ends on ${formatDate(billing.paid_until)}. Renew so nothing stops.`,
+            action: "Renew",
+            urgent: false,
+        };
+    }
+    return null;
 }

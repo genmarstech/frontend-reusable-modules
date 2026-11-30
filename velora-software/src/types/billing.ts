@@ -42,6 +42,8 @@ export interface BillingSummary {
     trial_available: boolean;
     trial_days: number;
     offer_available: boolean;
+    /** Free days on a plan picked for an owner from before the paywall: not chosen, not paid. */
+    complimentary?: boolean;
     businesses: number;
     /** The owner's own number in M-Pesa form (2547...), or "". */
     phone: string;
