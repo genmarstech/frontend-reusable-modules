@@ -1,9 +1,13 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
+// The product version (see CHANGELOG.md), shown in the workspace sidebar and the site footer.
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }
+
 // Public pages that should appear in search results.
-const PUBLIC_PAGES = ['/', '/features', '/solutions', '/how-it-works', '/about', '/terms', '/privacy']
+const PUBLIC_PAGES = ['/', '/features', '/solutions', '/how-it-works', '/pricing', '/about', '/whats-new', '/terms', '/privacy']
 
 /**
  * Fills in the site address (VITE_SITE_URL, default https://getvelora.co.ke) in index.html,
@@ -25,6 +29,7 @@ function siteUrl(url: string): Plugin {
           'Disallow: /businesses',
           'Disallow: /onboarding/',
           'Disallow: /manage/',
+          'Disallow: /email-preferences',
           '',
           `Sitemap: ${url}/sitemap.xml`,
           '',
@@ -48,5 +53,6 @@ export default defineConfig(({ mode }) => {
   const url = (env.VITE_SITE_URL || 'https://getvelora.co.ke').replace(/\/+$/, '')
   return {
     plugins: [react(), tailwindcss(), siteUrl(url)],
+    define: { __APP_VERSION__: JSON.stringify(version) },
   }
 })

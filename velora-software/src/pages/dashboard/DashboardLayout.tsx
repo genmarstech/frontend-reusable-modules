@@ -11,6 +11,7 @@ import {
     LayoutGrid,
     Link2,
     LogOut,
+    Megaphone,
     Menu,
     MessagesSquare,
     Scissors,
@@ -48,6 +49,8 @@ import { Logo } from "../../components/Brand";
 import { LostArt } from "../../components/Illustrations";
 import StatusPage from "../../components/StatusPage";
 import { usePageMeta } from "../../lib/usePageMeta";
+import { WhatsNewDialog } from "../../components/WhatsNew";
+import { APP_VERSION } from "../../lib/version";
 
 import { rememberLastBusiness } from "../../lib/lastBusiness";
 import "../DashboardOverview.css";
@@ -368,6 +371,9 @@ function DashboardLayout() {
                     <button type="button" className="v-logout" onClick={handleLogout}>
                         <LogOut size={17} aria-hidden="true" /> Log out
                     </button>
+                    <Link to="/whats-new" className="v-version" title="What’s new in Velora">
+                        Velora {APP_VERSION} · What’s new
+                    </Link>
                 </div>
             </aside>
 
@@ -398,6 +404,7 @@ function DashboardLayout() {
                         <div className="page-transition" key={pathname}>
                             <Outlet context={context} />
                         </div>
+                        <WhatsNewDialog base={`/dashboard/${encodeURIComponent(business.slug || String(business.id))}`} />
                     </Suspense>
                 </main>
             </div>
@@ -540,6 +547,9 @@ function AccountActions({
                     </Link>
                     <Link className="v-popover-link" to="/businesses" role="menuitem" onClick={() => setOpen(null)}>
                         <Users size={15} /> Switch business
+                    </Link>
+                    <Link className="v-popover-link" to="/whats-new" role="menuitem" onClick={() => setOpen(null)}>
+                        <Megaphone size={15} /> What’s new <small className="v-popover-version">{APP_VERSION}</small>
                     </Link>
                     <button type="button" className="v-popover-link" role="menuitem" onClick={onLogout}>
                         <LogOut size={15} /> Log out
