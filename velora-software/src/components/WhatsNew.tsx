@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { Modal } from "./ui";
-import { getWhatsNew, markWhatsNewSeen } from "../lib/api/releases";
+import { getWhatsNew, markWelcomed, markWhatsNewSeen } from "../lib/api/releases";
+import { WelcomeTour } from "./WelcomeTour";
 import { formatReleaseDate } from "../lib/releases";
 import type { Release } from "../types/releases";
 
@@ -13,9 +14,12 @@ let checked = false;
  * "What's new" after a major release: shown once to each owner who was here before it came out.
  * Closing it, or following one of its links, records that they have seen it (on the server,
  * so it does not come back on another phone or computer).
+ *
+ * A new owner gets the welcome tour here instead, once; finishing it counts as reading the notes.
  */
-export function WhatsNewDialog({ base }: { base: string }) {
+export function WhatsNewDialog({ base, ownerName, bookingUrl }: { base: string; ownerName: string; bookingUrl: string }) {
     const [releases, setReleases] = useState<Release[]>([]);
+    const [welcome, setWelcome] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -26,7 +30,11 @@ export function WhatsNewDialog({ base }: { base: string }) {
         const timer = setTimeout(() => {
             checked = true;
             getWhatsNew()
-                .then((data) => active && setReleases(data.releases || []))
+                .then((data) => {
+                    if (!active) return;
+                    if (data.welcome) setWelcome(true);
+                    else setReleases(data.releases || []);
+                })
                 .catch(() => undefined);
         }, 900);
         return () => {
@@ -34,6 +42,24 @@ export function WhatsNewDialog({ base }: { base: string }) {
             clearTimeout(timer);
         };
     }, []);
+
+    if (welcome) {
+        const closeTour = () => {
+            setWelcome(false);
+            markWelcomed().catch(() => undefined);
+        };
+        return (
+            <WelcomeTour
+                ownerName={ownerName}
+                bookingUrl={bookingUrl}
+                onClose={closeTour}
+                onOpenPage={(page) => {
+                    closeTour();
+                    navigate(`${base}/${page}`);
+                }}
+            />
+        );
+    }
 
     const latest = releases[0];
     if (!latest) return null;
