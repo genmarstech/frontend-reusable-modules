@@ -28,6 +28,7 @@ import { LeafSpray, RelaxArt } from "../components/Decor";
 import { BookingArt, PhoneBookingArt } from "../components/Illustrations";
 import { BookingDetailModal, NewBookingModal } from "./dashboard/BookingModals";
 import { useDashboard } from "./dashboard/dashboard-context";
+import { PlanCard } from "../components/PlanReminder";
 import { ShareLinkModal } from "./dashboard/ShareLinkModal";
 import "./DashboardOverview.css";
 
@@ -237,6 +238,8 @@ function DashboardOverview() {
             </header>
 
             {error && <div className="v-alert v-alert-error">{error}</div>}
+
+            <PlanCard payTo="../plan" />
 
             {overview?.readiness && overview.readiness.issues.length > 0 && (
                 <section className={`ov-ready ${overview.readiness.ready ? "is-partial" : "is-closed"}`} role="alert">

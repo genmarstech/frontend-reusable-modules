@@ -18,6 +18,7 @@ import {
     UserRound,
     Users,
     Wallet,
+    CalendarClock,
 } from "lucide-react";
 
 import { getBusiness, getBusinessStaff, getMyBusiness, getServices } from "../../lib/api/auth";
@@ -31,6 +32,8 @@ import {
 } from "../../lib/api/bookings";
 import { useAuth } from "../../context/auth-context";
 import { PlanReminder } from "../../components/PlanReminder";
+import { useBilling } from "../../context/billing-context";
+import { planNotice } from "../../lib/plans";
 import type { Business } from "../../types/business";
 import { CATEGORY_LABELS } from "../../types/business";
 import type { Booking, BookingPolicy } from "../../types/bookings";
@@ -390,7 +393,8 @@ function DashboardLayout() {
                 </div>
                 <main className="v-content">
                     <Suspense fallback={<Spinner label="Loading..." />}>
-                        <PlanReminder payTo="plan" />
+                        {/* Overview shows the same notice as a card of its own. */}
+                        {!pathname.endsWith("/overview") && <PlanReminder payTo="plan" />}
                         <div className="page-transition" key={pathname}>
                             <Outlet context={context} />
                         </div>
@@ -428,7 +432,9 @@ function AccountActions({
     const [open, setOpen] = useState<"bell" | "profile" | null>(null);
     const [copied, setCopied] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
-    const count = newBookings.length + failedMessages;
+    // Choosing or paying for a plan is a notification too, until it is done.
+    const plan = planNotice(useBilling().billing);
+    const count = newBookings.length + failedMessages + (plan ? 1 : 0);
 
     useEffect(() => {
         if (!open) return;
@@ -470,6 +476,15 @@ function AccountActions({
                 <div className="v-popover v-popover-wide" role="dialog" aria-label="Notifications">
                     <strong className="v-popover-title">Notifications</strong>
                     {count === 0 && <p className="v-popover-empty">You’re all caught up.</p>}
+                    {plan && (
+                        <Link to={`${base}/plan`} className={`v-popover-item ${plan.urgent ? "is-warning" : ""}`} onClick={() => setOpen(null)}>
+                            <span className="v-popover-icon"><CalendarClock size={15} /></span>
+                            <span>
+                                <b>{plan.title}</b>
+                                <small>{plan.text}</small>
+                            </span>
+                        </Link>
+                    )}
                     {newBookings.slice(0, 5).map((b) => (
                         <Link key={b.id} to={`${base}/bookings?sort=newest`} className="v-popover-item" onClick={() => setOpen(null)}>
                             <Avatar name={b.customer_name} size={30} />

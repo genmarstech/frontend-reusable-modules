@@ -727,3 +727,59 @@
     color: var(--plan-muted);
     font-weight: 600;
 }
+
+/* ---------- The plan card on Overview ---------- */
+
+.plan-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 22px;
+    padding: 18px 22px;
+    border: 1px solid #d9e2d6;
+    border-radius: 20px;
+    background: var(--plan-mist);
+    color: var(--plan-green-deep);
+}
+
+.plan-overview-card.is-urgent {
+    border-color: #ecc9bd;
+    background: #fbf0ea;
+    color: #7a3b25;
+}
+
+.plan-overview-icon {
+    display: grid;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.plan-overview-card > div {
+    flex: 1;
+}
+
+.plan-overview-card strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 16px;
+}
+
+.plan-overview-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+.plan-overview-card .v-btn {
+    flex: none;
+}
+
+@media (max-width: 640px) {
+    .plan-overview-card {
+        flex-wrap: wrap;
+    }
+}
