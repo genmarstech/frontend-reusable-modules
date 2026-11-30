@@ -17,6 +17,11 @@ export const markWhatsNewSeen = async (version: string): Promise<void> => {
     await backendClient.post("releases/whats-new/", { version });
 };
 
+/** The new owner has finished or closed the welcome tour. */
+export const markWelcomed = async (): Promise<void> => {
+    await backendClient.post("releases/whats-new/", { welcomed: true });
+};
+
 const prefsUrl = (token: string) => `releases/email-preferences/${encodeURIComponent(token)}/`;
 
 export const getEmailPreferences = async (token: string): Promise<EmailPreferences> =>

@@ -194,6 +194,25 @@ export function WiltedArt(props: ArtProps) {
     );
 }
 
+/** An M-Pesa prompt on a phone, with a receipt slipping out beside it. */
+export function MpesaArt(props: ArtProps) {
+    return (
+        <Art {...props}>
+            <rect x="58" y="20" width="56" height="108" rx="12" fill={PAPER} />
+            <path d="M78 28h16" />
+            <rect x="66" y="46" width="40" height="40" rx="6" fill={MIST} stroke="none" />
+            <path d="M74 58h24M74 66h16" />
+            <rect x="72" y="74" width="28" height="8" rx="4" fill={INK} stroke="none" />
+            <rect x="66" y="96" width="40" height="14" rx="7" fill={SAGE} stroke="none" />
+            <path d="M126 44h36v58l-6-4-6 4-6-4-6 4-6-4-6 4V44Z" fill={SAND} />
+            <path d="M134 60h20M134 70h14" />
+            <circle cx="146" cy="86" r="7" fill={PAPER} />
+            <path d="M143 86l2 2 4-4" />
+            <Sprig x={44} y={124} />
+        </Art>
+    );
+}
+
 export function SuccessArt(props: ArtProps) {
     return (
         <Art {...props}>

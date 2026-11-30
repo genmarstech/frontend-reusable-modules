@@ -17,6 +17,8 @@ export interface Release {
 
 export interface ReleaseList {
     version: string;
+    /** Only on the owner's what's-new list: the welcome tour is still due. */
+    welcome?: boolean;
     releases: Release[];
 }
 

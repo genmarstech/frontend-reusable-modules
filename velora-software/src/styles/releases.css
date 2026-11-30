@@ -223,3 +223,150 @@
         padding: 20px 18px;
     }
 }
+
+/* ---------- Welcome tour (a new owner's first visit) ---------- */
+
+.welcome-tour {
+    display: grid;
+    gap: 18px;
+}
+
+.welcome-progress {
+    display: flex;
+    gap: 6px;
+}
+
+.welcome-progress span {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--v-border);
+    transition: background-color 0.3s ease;
+}
+
+.welcome-progress .is-done {
+    background: var(--v-sage-line);
+}
+
+.welcome-progress .is-current {
+    background: var(--v-primary);
+}
+
+.welcome-stage {
+    animation: welcome-in 0.35s ease both;
+}
+
+@keyframes welcome-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-stage {
+        animation: none;
+    }
+}
+
+.welcome-art {
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    padding: 14px 0 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--v-surface-soft), var(--v-sage-soft));
+    border: 1px solid var(--v-border-soft);
+}
+
+.welcome-art .v-illustration {
+    width: min(230px, 70%);
+}
+
+.welcome-stage h3 {
+    margin: 0 0 6px;
+    color: var(--v-ink);
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.welcome-body {
+    margin: 0;
+    color: var(--v-ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.welcome-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.welcome-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--v-sage-soft);
+    color: var(--v-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.welcome-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--v-surface-soft);
+    border: 1px dashed var(--v-sage-line);
+}
+
+.welcome-link code {
+    flex: 1 1 180px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--v-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.welcome-link .v-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    text-decoration: none;
+}
+
+.welcome-stage .whats-new-go {
+    margin-top: 14px;
+}
+
+.welcome-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--v-border-soft);
+}
+
+.welcome-actions .v-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}

@@ -404,7 +404,11 @@ function DashboardLayout() {
                         <div className="page-transition" key={pathname}>
                             <Outlet context={context} />
                         </div>
-                        <WhatsNewDialog base={`/dashboard/${encodeURIComponent(business.slug || String(business.id))}`} />
+                        <WhatsNewDialog
+                            base={`/dashboard/${encodeURIComponent(business.slug || String(business.id))}`}
+                            ownerName={user?.name || ""}
+                            bookingUrl={publicBookingUrl(business.slug || String(business.id))}
+                        />
                     </Suspense>
                 </main>
             </div>
