@@ -21,11 +21,11 @@ export const PHOTOS = {
     ) as Record<string, string>,
     /** Solutions page, one per business type. A missing one falls back to an illustration. */
     solutions: {
-        "beauty-salons": null,
+        "beauty-salons": "/images/categories/salon.webp",
         barbershops: "/images/marketing/solutions-barbershops.webp",
         "spas-and-wellness": "/images/marketing/solutions-spas.webp",
         "beauty-clinics": "/images/marketing/solutions-clinics.webp",
-        "independent-professionals": null,
+        "independent-professionals": "/images/categories/makeup.webp",
     } as Record<string, string | null>,
     /** Features page, one per feature section (by slug). */
     features: Object.fromEntries(

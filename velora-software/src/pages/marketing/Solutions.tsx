@@ -35,6 +35,9 @@ function Solutions() {
                             <div className="industry-card-body">
                                 <h2>{industry.name}</h2>
                                 <p>{industry.text}</p>
+                                <Link to={industry.link} className="industry-card-link">
+                                    Velora for {industry.name.toLowerCase()} <ArrowRight size={15} aria-hidden="true" />
+                                </Link>
                             </div>
                         </article>
                     );

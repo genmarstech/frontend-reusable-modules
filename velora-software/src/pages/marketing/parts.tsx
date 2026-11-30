@@ -46,9 +46,12 @@ export function PageIntro({
 /** The dark green "get started" band that closes every public page. */
 export function FinalCta({
     eyebrow = "YOUR NEXT CHAPTER STARTS HERE",
+    to = "/register",
     children,
 }: {
     eyebrow?: string;
+    /** Where the button goes. Category pages pass /register?for=<category>. */
+    to?: string;
     children?: ReactNode;
 }) {
     return (
@@ -63,7 +66,7 @@ export function FinalCta({
                 {children ||
                     "Let Velora keep the diary, send the reminders and tidy up the details, while you look after your clients."}
             </p>
-            <Link to="/register" className="cta-button">
+            <Link to={to} className="cta-button">
                 Get started with Velora <ArrowRight size={18} aria-hidden="true" />
             </Link>
         </section>

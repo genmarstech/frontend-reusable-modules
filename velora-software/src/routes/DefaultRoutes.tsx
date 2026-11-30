@@ -2,6 +2,7 @@ import { lazy } from "react"
 import { Navigate, Route, Routes } from "react-router"
 import ProtectedRoute from "../components/ProtectedRoutes"
 import SubscribedRoute from "../components/SubscribedRoute"
+import { CATEGORY_ALIASES, CATEGORY_SLUGS } from "../lib/categoryLinks"
 
 // Each page loads on demand, so the landing and booking pages stay light.
 const MarketingLayout = lazy(() => import("../pages/marketing/MarketingLayout"))
@@ -11,6 +12,7 @@ const Solutions = lazy(() => import("../pages/marketing/Solutions"))
 const HowItWorks = lazy(() => import("../pages/marketing/HowItWorks"))
 const About = lazy(() => import("../pages/marketing/About"))
 const Pricing = lazy(() => import("../pages/marketing/Pricing"))
+const CategoryLanding = lazy(() => import("../pages/marketing/CategoryLanding"))
 const WhatsNew = lazy(() => import("../pages/marketing/WhatsNew"))
 const EmailPreferences = lazy(() => import("../pages/EmailPreferences"))
 const Terms = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Terms })))
@@ -56,6 +58,13 @@ function DefaultRoutes() {
         <Route path="/whats-new" element={<WhatsNew />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
+        {/* Short promo links per kind of business: /salon, /spa, /tattoo ... */}
+        {CATEGORY_SLUGS.map((slug) => (
+          <Route key={slug} path={`/${slug}`} element={<CategoryLanding slug={slug} />} />
+        ))}
+        {Object.entries(CATEGORY_ALIASES).map(([alias, slug]) => (
+          <Route key={alias} path={`/${alias}`} element={<Navigate to={`/${slug}`} replace />} />
+        ))}
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />

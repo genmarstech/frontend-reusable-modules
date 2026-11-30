@@ -82,22 +82,27 @@ export const FEATURES: Feature[] = [
 export const INDUSTRIES = [
     {
         name: "Beauty salons",
+        link: "/salon",
         text: "Long colour appointments, quick trims and a full team, all on one calendar without double bookings.",
     },
     {
         name: "Barbershops",
+        link: "/barber",
         text: "Walk-ins and bookings side by side, so the queue stays fair and every chair stays busy.",
     },
     {
         name: "Spas & wellness",
+        link: "/spa",
         text: "Rooms, therapists and longer treatments booked together, with prep time built in.",
     },
     {
         name: "Beauty clinics",
+        link: "/clinic",
         text: "Deposits, intake notes and clear policies for treatments that need a little more care.",
     },
     {
         name: "Independent professionals",
+        link: "/pro",
         text: "A booking page that works while you work, and reminders that go out on their own.",
     },
 ];
