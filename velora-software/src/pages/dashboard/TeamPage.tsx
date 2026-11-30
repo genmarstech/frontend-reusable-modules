@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router";
 import { Plus } from "lucide-react";
 
 import { createStaff, deleteStaff, updateStaff } from "../../lib/api/auth";
+import { isPlanLimit } from "../../lib/api/billing";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import type { Staff } from "../../types/staff";
 import { Alert, EmptyState, Field, Modal, PageHeader, Section } from "../../components/ui";
@@ -95,6 +97,7 @@ function StaffModal({
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [error, setError] = useState("");
+    const [planLimit, setPlanLimit] = useState(false);
     const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
 
@@ -119,6 +122,7 @@ function StaffModal({
         } catch (err) {
             setErrors(fieldErrorsFrom(err));
             setError(handleApiError(err).message);
+            setPlanLimit(isPlanLimit(err));
         } finally {
             setSaving(false);
         }
@@ -138,6 +142,11 @@ function StaffModal({
         <Modal title={member ? member.staff_name : "Add team member"} onClose={onClose} wide>
             <form onSubmit={submit}>
                 <Alert>{error}</Alert>
+                {planLimit && (
+                    <p className="plan-limit-link">
+                        <Link to="/billing">See plans and upgrade</Link>
+                    </p>
+                )}
                 <Alert kind="success">{message}</Alert>
                 <div className="v-form-grid">
                     <Field label="Full name" error={errors.staff_name}>

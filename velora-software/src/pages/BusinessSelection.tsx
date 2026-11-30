@@ -1,9 +1,10 @@
 import { Link, useNavigate } from "react-router";
 import { useEffect, useMemo, useRef, useState, type SVGProps } from "react";
-import { ArrowRight, Check, ChevronDown, Info, LogOut, Palette, Plus, ScanFace, Scissors, Store } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, CreditCard, Info, LogOut, Palette, Plus, ScanFace, Scissors, Store } from "lucide-react";
 import { CATEGORY_LABELS, type Business } from "../types/business";
 import { getMyBusiness } from "../lib/api/auth";
 import { useAuth } from "../context/auth-context";
+import { useBilling } from "../context/billing-context";
 import { getLastBusiness } from "../lib/lastBusiness";
 import { artThemeFor, type ArtTheme } from "../lib/artTheme";
 import { Logo } from "../components/Brand";
@@ -128,6 +129,9 @@ function AccountMenu() {
                         <strong>{user?.name}</strong>
                         {user?.email && <small>{user.email}</small>}
                     </div>
+                    <Link to="/billing" role="menuitem">
+                        <CreditCard size={15} /> Your plan
+                    </Link>
                     <button
                         type="button"
                         role="menuitem"
@@ -146,6 +150,11 @@ function AccountMenu() {
 
 function BusinessSelection() {
     const navigate = useNavigate();
+    // At the plan's business limit, "create" leads to the plan page instead of a form
+    // the server would refuse.
+    const { billing } = useBilling();
+    const atLimit = Boolean(billing?.paywall && billing.plan && billing.businesses >= billing.plan.max_businesses);
+    const createTo = atLimit ? "/billing" : "/onboarding/business";
 
     const [businesses, setBusinesses] = useState<Business[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -207,9 +216,9 @@ function BusinessSelection() {
                     Select a <em>business.</em>
                 </h1>
                 <p>Choose the business workspace you want to manage.</p>
-                <Link to="/onboarding/business" className="bsx-create">
+                <Link to={createTo} className="bsx-create">
                     <Plus size={18} strokeWidth={2.2} aria-hidden="true" />
-                    Create New Business
+                    {atLimit ? "Upgrade to add a business" : "Create New Business"}
                 </Link>
             </header>
 
@@ -271,9 +280,13 @@ function BusinessSelection() {
 
             <aside className="bsx-hint">
                 <Info size={18} aria-hidden="true" />
-                <p>Need to add another business? You can create a new workspace anytime.</p>
-                <Link to="/onboarding/business">
-                    Create Business <ArrowRight size={15} aria-hidden="true" />
+                <p>
+                    {atLimit && billing?.plan
+                        ? `Your ${billing.plan.name} plan holds ${billing.plan.max_businesses} businesses. Upgrade to add another.`
+                        : "Need to add another business? You can create a new workspace anytime."}
+                </p>
+                <Link to={createTo}>
+                    {atLimit ? "See plans" : "Create Business"} <ArrowRight size={15} aria-hidden="true" />
                 </Link>
             </aside>
         </>
