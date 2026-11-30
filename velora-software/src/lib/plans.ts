@@ -26,6 +26,13 @@ export const POPULAR_PLAN = "standard";
 
 export const formatKes = (amount: number) => `KES ${amount.toLocaleString("en-KE")}`;
 
+export const formatDate = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+/** Whole days from now until ``iso`` (0 when it has passed). */
+export const daysUntil = (iso: string | null) =>
+    iso ? Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000)) : 0;
+
 export function usePlans(): Plan[] {
     const [plans, setPlans] = useState<Plan[]>(FALLBACK_PLANS);
     useEffect(() => {

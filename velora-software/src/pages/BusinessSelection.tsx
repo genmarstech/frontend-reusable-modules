@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, type Business } from "../types/business";
 import { getMyBusiness } from "../lib/api/auth";
 import { useAuth } from "../context/auth-context";
 import { useBilling } from "../context/billing-context";
+import { PlanReminder } from "../components/PlanReminder";
 import { getLastBusiness } from "../lib/lastBusiness";
 import { artThemeFor, type ArtTheme } from "../lib/artTheme";
 import { Logo } from "../components/Brand";
@@ -221,6 +222,8 @@ function BusinessSelection() {
                     {atLimit ? "Upgrade to add a business" : "Create New Business"}
                 </Link>
             </header>
+
+            <PlanReminder payTo="/billing" />
 
             <ul className={`bsx-grid${ordered.length === 1 ? " is-single" : ""}`}>
                 {ordered.map((business) => {

@@ -17,6 +17,7 @@ import {
     Settings,
     UserRound,
     Users,
+    Wallet,
 } from "lucide-react";
 
 import { getBusiness, getBusinessStaff, getMyBusiness, getServices } from "../../lib/api/auth";
@@ -29,6 +30,7 @@ import {
     publicBookingUrl,
 } from "../../lib/api/bookings";
 import { useAuth } from "../../context/auth-context";
+import { PlanReminder } from "../../components/PlanReminder";
 import type { Business } from "../../types/business";
 import { CATEGORY_LABELS } from "../../types/business";
 import type { Booking, BookingPolicy } from "../../types/bookings";
@@ -63,6 +65,7 @@ const NAV = [
     { to: "analytics", label: "Analytics", icon: BarChart3 },
     { to: "notifications", label: "Notifications", icon: Bell },
     { to: "settings", label: "Settings", icon: Settings },
+    { to: "plan", label: "Plan & billing", icon: Wallet },
 ] as const;
 
 const isNumericRef = (ref: string) => /^\d+$/.test(ref);
@@ -387,6 +390,7 @@ function DashboardLayout() {
                 </div>
                 <main className="v-content">
                     <Suspense fallback={<Spinner label="Loading..." />}>
+                        <PlanReminder payTo="plan" />
                         <div className="page-transition" key={pathname}>
                             <Outlet context={context} />
                         </div>

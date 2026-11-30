@@ -340,7 +340,7 @@
 }
 
 .plan-intro h1,
-.plan-result h1 {
+.plan-result h2 {
     margin: 14px 0 12px;
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(36px, 5vw, 54px);
@@ -350,7 +350,7 @@
 }
 
 .plan-intro h1 em,
-.plan-result h1 em {
+.plan-result h2 em {
     color: var(--plan-green);
     font-weight: 500;
 }
@@ -613,4 +613,117 @@
 .form-error a {
     color: #3e5948;
     text-decoration: underline;
+}
+
+.plan-result h2 {
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+.plan-pay-area {
+    scroll-margin: 40px;
+}
+
+.plan-skip {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--plan-line);
+    color: var(--plan-muted);
+    font-size: 13.5px;
+    text-align: center;
+}
+
+.plan-skip button {
+    border: 0;
+    background: none;
+    color: var(--plan-green);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.plan-skip button:disabled {
+    cursor: progress;
+    opacity: .6;
+}
+
+/* ---------- The reminder at the top of the workspace ---------- */
+
+.plan-reminder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border: 1px solid #d9e2d6;
+    border-radius: 14px;
+    background: var(--plan-mist);
+    color: var(--plan-green-deep);
+    font-size: 14.5px;
+}
+
+.plan-reminder.is-urgent {
+    border-color: #ecc9bd;
+    background: #fbf0ea;
+    color: #7a3b25;
+}
+
+.plan-reminder p {
+    flex: 1;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.plan-reminder a {
+    flex: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--plan-green);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.plan-reminder.is-urgent a {
+    background: #a1402a;
+}
+
+.bsx .plan-reminder {
+    max-width: 760px;
+    margin: 0 auto 26px;
+}
+
+@media (max-width: 560px) {
+    .plan-reminder {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Payment history on Plan & billing ---------- */
+
+.plan-history {
+    overflow-x: auto;
+}
+
+.plan-history table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.plan-history th,
+.plan-history td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--plan-line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.plan-history th {
+    color: var(--plan-muted);
+    font-weight: 600;
 }
