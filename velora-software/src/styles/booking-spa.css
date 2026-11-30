@@ -860,3 +860,11 @@
 .bkx .bk-again-item { border-color: var(--bkx-line); border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(29, 40, 34, .03); }
 .bkx .bk-again-item:hover { border-color: #c4d2c2; }
 .bkx .bk-again-item span { color: var(--bkx-green); }
+
+/* /team/<token>: a staff member's own bookings */
+.staff-sched-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 16px; }
+.staff-sched-stats div { padding: 12px 14px; border: 1px solid #e0e6db; border-radius: 14px; background: #fff; }
+.staff-sched-stats dt { color: var(--bkx-muted); font-size: 12px; }
+.staff-sched-stats dd { margin: 2px 0 0; color: var(--bkx-ink); font-family: "Playfair Display", serif; font-size: 26px; }
+.staff-sched-note { display: flex; gap: 9px; margin: 0 0 12px; color: var(--bkx-muted); font-size: 13px; line-height: 1.5; }
+.staff-sched-note svg { flex: none; margin-top: 2px; color: var(--bkx-sage-ink); }

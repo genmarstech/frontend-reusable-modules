@@ -117,6 +117,12 @@ export const updateStaff = async (
     return data;
 };
 
+/** New private "my bookings" link for a staff member; the old one stops working. */
+export const resetStaffScheduleLink = async (staffId: number): Promise<Staff> => {
+    const { data } = await backendClient.post<Staff>(`bn/staff/${staffId}/reset-schedule-link/`);
+    return data;
+};
+
 export const deleteStaff = async (staffId: number): Promise<void> => {
     await backendClient.delete(`bn/staff/${staffId}/`);
 };

@@ -1,5 +1,6 @@
 import backendClient, { API_URL } from "./axios";
 import type {
+    StaffSchedule,
     AnalyticsReport,
     AvailabilityResponse,
     Booking,
@@ -311,6 +312,9 @@ export const joinWaitlist = async (
     businessId: number,
     payload: { service: number; staff?: number | null; desired_date: string; full_name: string; email?: string; phone_number?: string }
 ) => (await backendClient.post(`bk/public/${businessId}/waitlist/`, payload)).data;
+
+export const getStaffSchedule = async (token: string) =>
+    (await backendClient.get<StaffSchedule>(`bk/public/team/${token}/`)).data;
 
 export const getManagedBooking = async (token: string) =>
     (await backendClient.get<PublicBooking>(`bk/public/manage/${token}/`)).data;
