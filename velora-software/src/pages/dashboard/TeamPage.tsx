@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { FormTips } from "../../components/FormTips";
+import { TIPS } from "../../lib/formTips";
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
 
@@ -140,6 +142,7 @@ function StaffModal({
 
     return (
         <Modal title={member ? member.staff_name : "Add team member"} onClose={onClose} wide>
+            <FormTips set={TIPS.teamMember} compact />
             <form onSubmit={submit}>
                 <Alert>{error}</Alert>
                 {planLimit && (
@@ -149,13 +152,13 @@ function StaffModal({
                 )}
                 <Alert kind="success">{message}</Alert>
                 <div className="v-form-grid">
-                    <Field label="Full name" error={errors.staff_name}>
+                    <Field label="Full name" tip="staff_name" error={errors.staff_name}>
                         <input value={form.staff_name} onChange={(e) => setForm({ ...form, staff_name: e.target.value })} required />
                     </Field>
-                    <Field label="Email" hint="New-booking alerts go here" error={errors.staff_email}>
+                    <Field label="Email" tip="staff_email" hint="New-booking alerts go here" error={errors.staff_email}>
                         <input type="email" value={form.staff_email} onChange={(e) => setForm({ ...form, staff_email: e.target.value })} required />
                     </Field>
-                    <Field label="Phone" error={errors.staff_phone}>
+                    <Field label="Phone" tip="staff_phone" error={errors.staff_phone}>
                         <input type="tel" value={form.staff_phone} onChange={(e) => setForm({ ...form, staff_phone: e.target.value })} />
                     </Field>
                     <Field label="ID number" error={errors.id_number}>
@@ -164,7 +167,7 @@ function StaffModal({
                 </div>
                 <h3 className="v-subheading">Services they perform</h3>
                 <p className="v-hint" style={{ marginTop: -6, marginBottom: 10 }}>Leave all unselected if they can do every service.</p>
-                <div className="v-chips">
+                <div className="v-chips" data-tip="skills">
                     {services.map((s) => (
                         <button type="button" key={s.id} className={`v-chip ${form.skills.includes(s.id) ? "active" : ""}`} onClick={() => toggleSkill(s.id)}>
                             {s.service_name}

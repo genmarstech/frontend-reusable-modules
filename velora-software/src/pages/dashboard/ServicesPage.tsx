@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { FormTips } from "../../components/FormTips";
+import { TIPS } from "../../lib/formTips";
 import { Plus } from "lucide-react";
 
 import { createService, deleteService, updateService } from "../../lib/api/auth";
@@ -181,16 +183,17 @@ function ServiceModal({
 
     return (
         <Modal title={service ? "Edit service" : "Add service"} onClose={onClose} wide>
+            <FormTips set={TIPS.service} compact />
             <form onSubmit={submit}>
                 <Alert>{error}</Alert>
                 <div className="v-form-grid">
-                    <Field label="Service name" error={errors.service_name}>
+                    <Field label="Service name" tip="service_name" error={errors.service_name}>
                         <input value={form.service_name} onChange={(e) => set("service_name", e.target.value)} required />
                     </Field>
-                    <Field label="Price" error={errors.price}>
+                    <Field label="Price" tip="price" error={errors.price}>
                         <input type="number" min="0" step="0.01" value={form.price} onChange={(e) => set("price", e.target.value)} required />
                     </Field>
-                    <Field label="Duration (minutes)" error={errors.duration_minutes}>
+                    <Field label="Duration (minutes)" tip="duration_minutes" error={errors.duration_minutes}>
                         <input type="number" min="5" step="5" value={form.duration_minutes} onChange={(e) => set("duration_minutes", e.target.value)} required />
                     </Field>
                     <Field label="Room or equipment" hint="Limits how many of these can run at once" error={errors.resource}>
@@ -201,13 +204,13 @@ function ServiceModal({
                             ))}
                         </select>
                     </Field>
-                    <Field label="Prep time before (minutes)" error={errors.buffer_before_minutes}>
+                    <Field label="Prep time before (minutes)" tip="buffer_before_minutes" error={errors.buffer_before_minutes}>
                         <input type="number" min="0" step="5" value={form.buffer_before_minutes} onChange={(e) => set("buffer_before_minutes", e.target.value)} />
                     </Field>
-                    <Field label="Cleanup time after (minutes)" error={errors.buffer_after_minutes}>
+                    <Field label="Cleanup time after (minutes)" tip="buffer_after_minutes" error={errors.buffer_after_minutes}>
                         <input type="number" min="0" step="5" value={form.buffer_after_minutes} onChange={(e) => set("buffer_after_minutes", e.target.value)} />
                     </Field>
-                    <Field label="Fixed deposit" hint="Leave empty to use the deposit % from Settings" error={errors.deposit_amount}>
+                    <Field label="Fixed deposit" tip="deposit_amount" hint="Leave empty to use the deposit % from Settings" error={errors.deposit_amount}>
                         <input type="number" min="0" step="0.01" value={form.deposit_amount} onChange={(e) => set("deposit_amount", e.target.value)} />
                     </Field>
                     <Field label="Visibility">
@@ -216,7 +219,7 @@ function ServiceModal({
                             Customers can book this service
                         </label>
                     </Field>
-                    <Field label="Description" full error={errors.service_description}>
+                    <Field label="Description" tip="service_description" full error={errors.service_description}>
                         <textarea value={form.service_description} onChange={(e) => set("service_description", e.target.value)} />
                     </Field>
                 </div>
