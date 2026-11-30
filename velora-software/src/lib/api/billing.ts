@@ -14,6 +14,10 @@ export const getSubscription = async (): Promise<BillingSummary> =>
 export const getQuote = async (plan: PlanCode, phone: string): Promise<Quote> =>
     (await backendClient.get<Quote>("billing/quote/", { params: { plan, phone } })).data;
 
+/** "Skip for now": the plan runs free for a few days, once per owner. */
+export const startTrial = async (plan: PlanCode): Promise<BillingSummary> =>
+    (await backendClient.post<BillingSummary>("billing/trial/", { plan })).data;
+
 export interface CheckoutPayload {
     plan: PlanCode;
     phone: string;

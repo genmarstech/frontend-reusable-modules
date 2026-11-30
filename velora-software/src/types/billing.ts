@@ -11,7 +11,7 @@ export interface Plan {
     first_month_price: number | null;
 }
 
-export type SubscriptionState = "none" | "unpaid" | "active" | "grace" | "expired";
+export type SubscriptionState = "none" | "unpaid" | "trial" | "active" | "grace" | "expired";
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled" | "expired";
 
@@ -36,6 +36,11 @@ export interface BillingSummary {
     has_access: boolean;
     plan: Plan | null;
     paid_until: string | null;
+    /** End of the free days after "Skip for now", or null. */
+    trial_until: string | null;
+    /** Whether "Skip for now" is still on offer (once per owner). */
+    trial_available: boolean;
+    trial_days: number;
     offer_available: boolean;
     businesses: number;
     /** The owner's own number in M-Pesa form (2547...), or "". */
