@@ -11,6 +11,8 @@ const Solutions = lazy(() => import("../pages/marketing/Solutions"))
 const HowItWorks = lazy(() => import("../pages/marketing/HowItWorks"))
 const About = lazy(() => import("../pages/marketing/About"))
 const Pricing = lazy(() => import("../pages/marketing/Pricing"))
+const WhatsNew = lazy(() => import("../pages/marketing/WhatsNew"))
+const EmailPreferences = lazy(() => import("../pages/EmailPreferences"))
 const Terms = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Terms })))
 const Privacy = lazy(() => import("../pages/marketing/Legal").then((m) => ({ default: m.Privacy })))
 const Login = lazy(() => import("../pages/Login"))
@@ -50,6 +52,7 @@ function DefaultRoutes() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
+        <Route path="/whats-new" element={<WhatsNew />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
       </Route>
@@ -57,6 +60,8 @@ function DefaultRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      {/* "Stop update emails" link in release announcements */}
+      <Route path="/email-preferences" element={<EmailPreferences />} />
 
       {/* Customer-facing: guests can book; customers can join a business and rebook */}
       <Route path="/book/:businessRef" element={<BookingPage />} />

@@ -22,6 +22,7 @@ import "./styles/responsive.css";
 import "./styles/booking-art.css";
 import "./styles/booking-spa.css";
 import "./styles/form-tips.css";
+import "./styles/releases.css";
 import { AuthProvider } from "./context/AuthContext.tsx";
 import DefaultRoutes from "./routes/DefaultRoutes";
 import { PageLoading } from "./components/ui";

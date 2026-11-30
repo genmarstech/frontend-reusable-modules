@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Logo } from "../../components/Brand";
 import { NAV_PAGES } from "./content";
+import { APP_VERSION } from "../../lib/version";
 
 function SiteFooter() {
     return (
@@ -20,7 +21,10 @@ function SiteFooter() {
             </nav>
             <small>
                 © {new Date().getFullYear()} Velora. All rights reserved. · <Link to="/terms">Terms</Link> ·{" "}
-                <Link to="/privacy">Privacy</Link>
+                <Link to="/privacy">Privacy</Link> ·{" "}
+                <Link to="/whats-new" title="What’s new in Velora">
+                    Version {APP_VERSION}
+                </Link>
             </small>
         </footer>
     );
