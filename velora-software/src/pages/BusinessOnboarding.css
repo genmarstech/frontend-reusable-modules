@@ -393,8 +393,8 @@
 .review-logo-placeholder {
     display: grid;
     place-items: center;
-    background: #f2edf8;
-    color: #7651a8;
+    background: #eaf0e6;
+    color: #3e5948;
     font-size: 30px;
     font-weight: 700;
 }
@@ -408,8 +408,8 @@
     display: inline-block;
     padding: 5px 11px;
     border-radius: 30px;
-    background: #f3eff8;
-    color: #7651a8;
+    background: #eef3eb;
+    color: #3e5948;
     font-size: 12px;
     font-weight: 600;
 }
@@ -448,17 +448,17 @@
 .review-notice {
     margin-top: 22px;
     padding: 17px 19px;
-    background: #f8f6fb;
+    background: #f6f8f3;
     border-radius: 10px;
 }
 
 .review-notice strong {
-    color: #49336c;
+    color: #263a29;
     font-size: 14px;
 }
 
 .review-notice p {
-    color: #6f6879;
+    color: #6f776f;
     font-size: 13px;
     line-height: 1.7;
     margin: 7px 0 0;
@@ -481,7 +481,7 @@
     border: none;
     border-radius: 8px;
     padding: 14px 20px;
-    background: #7651a8;
+    background: #3e5948;
     color: white;
     font-weight: 600;
     cursor: pointer;
@@ -491,7 +491,7 @@
 }
 
 .review-footer button:hover {
-    background: #62418f;
+    background: #324a3b;
 }
 
 .review-footer button span {
@@ -540,7 +540,7 @@
 .service-availability input {
     width: 17px;
     height: 17px;
-    accent-color: #7651a8;
+    accent-color: #3e5948;
 }
 
 .saved-services {
@@ -584,8 +584,8 @@
     border-radius: 10px;
     display: grid;
     place-items: center;
-    background: #f3eff8;
-    color: #7651a8;
+    background: #eef3eb;
+    color: #3e5948;
     font-size: 20px;
     flex-shrink: 0;
 }
@@ -647,7 +647,7 @@
 }
 
 .services-continue button {
-    background: #7651a8;
+    background: #3e5948;
     color: white;
     border: none;
     border-radius: 8px;

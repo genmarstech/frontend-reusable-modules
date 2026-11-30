@@ -1,4 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { FormTips } from "../../components/FormTips";
+import { TIPS } from "../../lib/formTips";
 import { shrinkLogo } from "../../lib/images";
 
 import { updateBusiness } from "../../lib/api/auth";
@@ -71,10 +73,11 @@ function BookingLinkSection() {
 
     return (
         <Section title="Your booking page" text="Share this link on WhatsApp, Instagram or your website. Add ?source=instagram to track where bookings come from.">
+            <FormTips set={TIPS.bookingLink} />
             <Alert kind="success">{message}</Alert>
             {editing ? (
                 <form onSubmit={save}>
-                    <Field label="Booking link" error={error} hint={SLUG_HINT}>
+                    <Field label="Booking link" tip="slug" error={error} hint={SLUG_HINT}>
                         <div className="v-slug-input">
                             <span>{prefix}</span>
                             <input
@@ -172,6 +175,7 @@ function PolicySection() {
 
     return (
         <Section title="Booking rules" text="These apply to your online booking page. You can override them from the dashboard, and overrides are logged.">
+            <FormTips set={TIPS.bookingRules} />
             <form onSubmit={submit}>
                 <Alert>{error}</Alert>
                 <Alert kind="success">{message}</Alert>
@@ -183,16 +187,16 @@ function PolicySection() {
                             {[...new Set([form.timezone, ...TIMEZONES])].map((tz) => <option key={tz}>{tz}</option>)}
                         </select>
                     </Field>
-                    <Field label="Slot interval (minutes)" hint="How often start times are offered">
+                    <Field label="Slot interval (minutes)" tip="slot_interval_minutes" hint="How often start times are offered">
                         <input type="number" min="5" step="5" value={form.slot_interval_minutes} onChange={num("slot_interval_minutes")} />
                     </Field>
-                    <Field label="Minimum notice (minutes)" hint="e.g. 60 = no bookings less than an hour ahead">
+                    <Field label="Minimum notice (minutes)" tip="min_notice_minutes" hint="e.g. 60 = no bookings less than an hour ahead">
                         <input type="number" min="0" value={form.min_notice_minutes} onChange={num("min_notice_minutes")} />
                     </Field>
-                    <Field label="Book up to (days ahead)">
+                    <Field label="Book up to (days ahead)" tip="max_advance_days">
                         <input type="number" min="1" value={form.max_advance_days} onChange={num("max_advance_days")} />
                     </Field>
-                    <Field label="Late arrival grace (minutes)">
+                    <Field label="Late arrival grace (minutes)" tip="late_arrival_grace_minutes">
                         <input type="number" min="0" value={form.late_arrival_grace_minutes} onChange={num("late_arrival_grace_minutes")} />
                     </Field>
                     <Field label="Online bookings">
@@ -205,41 +209,41 @@ function PolicySection() {
 
                 <h3 className="v-subheading">Cancellations & rescheduling</h3>
                 <div className="v-form-grid v-form-grid-3">
-                    <Field label="Cancel online up to (hours before)">
+                    <Field label="Cancel online up to (hours before)" tip="cancellation_window_hours">
                         <input type="number" min="0" value={form.cancellation_window_hours} onChange={num("cancellation_window_hours")} />
                     </Field>
-                    <Field label="Reschedule online up to (hours before)">
+                    <Field label="Reschedule online up to (hours before)" tip="reschedule_window_hours">
                         <input type="number" min="0" value={form.reschedule_window_hours} onChange={num("reschedule_window_hours")} />
                     </Field>
-                    <Field label="Max reschedules per booking">
+                    <Field label="Max reschedules per booking" tip="max_reschedules">
                         <input type="number" min="0" value={form.max_reschedules} onChange={num("max_reschedules")} />
                     </Field>
-                    <Field label="Late cancellation & no-show fee (%)" error={errors.cancellation_fee_percentage}>
+                    <Field label="Late cancellation & no-show fee (%)" tip="cancellation_fee_percentage" error={errors.cancellation_fee_percentage}>
                         <input type="number" min="0" max="100" value={form.cancellation_fee_percentage} onChange={(e) => set("cancellation_fee_percentage", e.target.value)} />
                     </Field>
                 </div>
 
                 <h3 className="v-subheading">Deposits</h3>
                 <div className="v-form-grid v-form-grid-3">
-                    <Field label="Deposit">
+                    <Field label="Deposit" tip="deposit_required">
                         <label className="v-check" style={{ paddingTop: 10 }}>
                             <input type="checkbox" checked={form.deposit_required} onChange={(e) => set("deposit_required", e.target.checked)} />
                             Require a deposit for online bookings
                         </label>
                     </Field>
-                    <Field label="Deposit (% of price)" error={errors.deposit_percentage} hint="Services can set a fixed amount instead">
+                    <Field label="Deposit (% of price)" tip="deposit_percentage" error={errors.deposit_percentage} hint="Services can set a fixed amount instead">
                         <input type="number" min="0" max="100" disabled={!form.deposit_required} value={form.deposit_percentage} onChange={(e) => set("deposit_percentage", e.target.value)} />
                     </Field>
-                    <Field label="Hold the slot for (minutes)" hint="Unpaid bookings are released after this">
+                    <Field label="Hold the slot for (minutes)" tip="hold_minutes" hint="Unpaid bookings are released after this">
                         <input type="number" min="5" disabled={!form.deposit_required} value={form.hold_minutes} onChange={num("hold_minutes")} />
                     </Field>
-                    <Field label="Refunds">
+                    <Field label="Refunds" tip="refund_deposit">
                         <label className="v-check" style={{ paddingTop: 10 }}>
                             <input type="checkbox" checked={form.refund_deposit_on_cancellation} onChange={(e) => set("refund_deposit_on_cancellation", e.target.checked)} />
                             Refund deposits on on-time cancellations
                         </label>
                     </Field>
-                    <Field label="Policy shown to customers" full>
+                    <Field label="Policy shown to customers" tip="policy_notes" full>
                         <textarea value={form.policy_notes} onChange={(e) => set("policy_notes", e.target.value)} placeholder="e.g. Please arrive 5 minutes early. Deposits are non-refundable within 24 hours." />
                     </Field>
                 </div>
@@ -253,10 +257,10 @@ function PolicySection() {
                     ))}
                 </div>
                 <div className="v-form-grid v-form-grid-3">
-                    <Field label="Reminders (hours before)" hint="Comma separated, e.g. 24, 2" error={errors.reminder_hours}>
+                    <Field label="Reminders (hours before)" tip="reminder_hours" hint="Comma separated, e.g. 24, 2" error={errors.reminder_hours}>
                         <input value={reminders} onChange={(e) => setReminders(e.target.value)} />
                     </Field>
-                    <Field label="Follow-up after visit (hours)">
+                    <Field label="Follow-up after visit (hours)" tip="follow_up_hours">
                         <input type="number" min="0" value={form.follow_up_hours} onChange={num("follow_up_hours")} />
                     </Field>
                     <Field label="Team alerts" hint="Your business email and the customer always get an email about each booking.">
@@ -265,10 +269,10 @@ function PolicySection() {
                             Also alert the staff member and your linked chats
                         </label>
                     </Field>
-                    <Field label="Quiet hours start" hint="Follow-ups wait until quiet hours end">
+                    <Field label="Quiet hours start" tip="quiet_hours" hint="Follow-ups wait until quiet hours end">
                         <input type="time" value={shortTime(form.quiet_hours_start)} onChange={(e) => set("quiet_hours_start", e.target.value || null)} />
                     </Field>
-                    <Field label="Quiet hours end">
+                    <Field label="Quiet hours end" tip="quiet_hours">
                         <input type="time" value={shortTime(form.quiet_hours_end)} onChange={(e) => set("quiet_hours_end", e.target.value || null)} />
                     </Field>
                 </div>
@@ -320,11 +324,12 @@ function ProfileSection() {
 
     return (
         <Section title="Business profile" text="What customers see on your booking page.">
+            <FormTips set={TIPS.profile} />
             <form onSubmit={submit}>
                 <Alert>{error}</Alert>
                 <Alert kind="success">{message}</Alert>
                 <div className="v-form-grid">
-                    <Field label="Business name" error={errors.business_name}>
+                    <Field label="Business name" tip="business_name" error={errors.business_name}>
                         <input value={form.business_name} onChange={(e) => setForm({ ...form, business_name: e.target.value })} required />
                     </Field>
                     <Field label="Category" error={errors.business_category}>
@@ -332,19 +337,19 @@ function ProfileSection() {
                             {Object.entries(CATEGORY_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                         </select>
                     </Field>
-                    <Field label="WhatsApp number" error={errors.whatsapp_number}>
+                    <Field label="WhatsApp number" tip="whatsapp_number" error={errors.whatsapp_number}>
                         <input type="tel" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} required />
                     </Field>
-                    <Field label="Business email" error={errors.business_email}>
+                    <Field label="Business email" tip="business_email" error={errors.business_email}>
                         <input type="email" value={form.business_email} onChange={(e) => setForm({ ...form, business_email: e.target.value })} required />
                     </Field>
                     <Field label="People providing services" error={errors.number_of_service_users}>
                         <input type="number" min="1" value={form.number_of_service_users} onChange={(e) => setForm({ ...form, number_of_service_users: e.target.value })} />
                     </Field>
-                    <Field label="Logo" error={errors.business_logo}>
+                    <Field label="Logo" tip="business_logo" error={errors.business_logo}>
                         <input type="file" accept="image/*" onChange={(e) => setLogo(e.target.files?.[0] || null)} />
                     </Field>
-                    <Field label="Description" full error={errors.business_description}>
+                    <Field label="Description" tip="business_description" full error={errors.business_description}>
                         <textarea value={form.business_description} onChange={(e) => setForm({ ...form, business_description: e.target.value })} required />
                     </Field>
                 </div>

@@ -18,6 +18,8 @@ import {
 import "./BusinessOnboarding.css";
 import { shrinkLogo } from "../lib/images";
 import HoursEditor from "./dashboard/HoursEditor";
+import { FormTips } from "../components/FormTips";
+import { TIPS } from "../lib/formTips";
 
 interface BusinessFormData {
     business_name: string;
@@ -547,7 +549,7 @@ function BusinessOnboarding() {
                 </div>
             </header>
 
-            <section className="onboarding-content">
+            <section className="onboarding-content has-tips">
                 {/* INTRODUCTION */}
                 <div className="onboarding-intro">
                     <span className="onboarding-step">
@@ -608,6 +610,15 @@ function BusinessOnboarding() {
 
                     <span>Step {step} of 4</span>
                 </div>
+
+                {/* Good-practice tips for this step (beside the form on wide screens). */}
+                <FormTips
+                    key={step}
+                    set={
+                        [TIPS.onboardingProfile, TIPS.onboardingServices, TIPS.onboardingTeam, TIPS.hours][step - 1] ??
+                        TIPS.onboardingProfile
+                    }
+                />
 
                 {/* ====================================== */}
                 {/* STEP 1: BUSINESS PROFILE */}

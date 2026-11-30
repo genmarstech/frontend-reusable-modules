@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { FormTips } from "../../components/FormTips";
+import { TIPS } from "../../lib/formTips";
 import { Trash2 } from "lucide-react";
 
 import {
@@ -26,6 +28,7 @@ function SchedulePage() {
         <div className="dashboard-overview">
             <PageHeader title="Schedule" text="Opening hours, time off, rooms and the waitlist." />
             <Section title="Opening hours" text="The default hours for everyone. Team members can have their own hours on the Team page.">
+                <FormTips set={TIPS.hours} />
                 <HoursEditor staffId={null} />
             </Section>
             <TimeOffSection />
@@ -70,9 +73,10 @@ function TimeOffSection() {
 
     return (
         <Section title="Time off & closures" text="Blocked time is removed from open slots. Existing bookings are not moved automatically.">
+            <FormTips set={TIPS.timeOff} />
             <Alert>{error}</Alert>
             <form onSubmit={submit} className="v-form-grid v-form-grid-3">
-                <Field label="Who">
+                <Field label="Who" tip="timeoff-who">
                     <select value={form.staff} onChange={(e) => setForm({ ...form, staff: e.target.value })}>
                         <option value="">Whole business (closed)</option>
                         {staff.map((m) => (
@@ -80,19 +84,19 @@ function TimeOffSection() {
                         ))}
                     </select>
                 </Field>
-                <Field label="From">
+                <Field label="From" tip="timeoff-from">
                     <div style={{ display: "flex", gap: 6 }}>
                         <input type="date" className="v-input" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value, endDate: e.target.value > form.endDate ? e.target.value : form.endDate })} />
                         <input type="time" className="v-input" value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} />
                     </div>
                 </Field>
-                <Field label="Until">
+                <Field label="Until" tip="timeoff-until">
                     <div style={{ display: "flex", gap: 6 }}>
                         <input type="date" className="v-input" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
                         <input type="time" className="v-input" value={form.end} onChange={(e) => setForm({ ...form, end: e.target.value })} />
                     </div>
                 </Field>
-                <Field label="Reason" full>
+                <Field label="Reason" full tip="timeoff-reason">
                     <input placeholder="Public holiday, training, leave..." value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />
                 </Field>
                 <div className="v-field-full" style={{ display: "flex", justifyContent: "flex-end" }}>

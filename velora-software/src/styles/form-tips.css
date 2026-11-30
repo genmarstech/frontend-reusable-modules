@@ -1,0 +1,353 @@
+/* "Good practice" tip cards beside onboarding steps and dashboard forms
+   (components/FormTips.tsx). Soft sage-to-cream card, an illustration on the
+   left, short tips on the right. The tip for the focused field lights up. */
+
+.v-tips {
+  container-type: inline-size;
+  margin: 0 0 22px;
+  animation: v-tips-in .45s ease both;
+}
+
+@keyframes v-tips-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.v-tips-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-areas:
+    "art head"
+    "art list"
+    "art more";
+  grid-template-rows: auto 1fr auto;
+  column-gap: 22px;
+  padding: 18px 22px 16px 16px;
+  border: 1px solid #e3eae0;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, #eef3eb 0%, rgba(238, 243, 235, 0) 60%),
+    linear-gradient(135deg, #f5f8f2 0%, #fbf9f3 100%);
+}
+
+.v-tips-art {
+  grid-area: art;
+  align-self: center;
+}
+
+.v-tips-head {
+  grid-area: head;
+  padding-right: 34px;
+}
+
+.v-tips-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #4f7058;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.v-tips-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+
+.v-tips-head h3 {
+  margin: 5px 0 10px;
+  color: #1f2b24;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+
+.v-tips-hide {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7f877f;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.v-tips-hide:hover,
+.v-tips-hide:focus-visible {
+  background: #fff;
+  color: #1f2b24;
+}
+
+.v-tips-list {
+  grid-area: list;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 700px) {
+  .v-tips-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+}
+
+/* Three tips sit in one row when there is room. */
+@container (min-width: 960px) {
+  .v-tips-list[data-count="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.v-tips-list li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+
+.v-tips-list strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #26332c;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.v-tips-list span {
+  display: block;
+  color: #6f776f;
+  font-size: 12.75px;
+  line-height: 1.5;
+}
+
+.v-tips-leaf {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: #3e5948;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v-tips-leaf path:first-child {
+  fill: #c9d7c6;
+  transition: fill .25s ease;
+}
+
+.v-tips-list li.is-active {
+  background: #fffefb;
+  box-shadow: 0 1px 0 #e6ece3, 0 8px 20px rgba(62, 89, 72, .08);
+}
+
+.v-tips-list li.is-active .v-tips-leaf path:first-child {
+  fill: #3e5948;
+}
+
+.v-tips-more {
+  grid-area: more;
+  display: none;
+  justify-self: start;
+  margin: 4px 0 0 36px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #3e5948;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #c4d2c2;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Folded away: a quiet link to bring the tips back. */
+.v-tips.is-hidden {
+  margin-bottom: 14px;
+  animation: none;
+}
+
+.v-tips-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px dashed #c4d2c2;
+  border-radius: 10px;
+  background: transparent;
+  color: #4f7058;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v-tips-show:hover {
+  border-style: solid;
+  background: #f3f6f1;
+}
+
+/* Compact (inside modals) and phones: small art beside the heading, one tip
+   at a time (the focused field's), the rest behind "more tips". */
+
+.v-tips.is-compact .v-tips-inner {
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-areas:
+    "art head"
+    "list list"
+    "more more";
+  grid-template-rows: auto;
+  column-gap: 14px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 16px;
+}
+
+.v-tips.is-compact .v-tips-art {
+  width: 80px;
+}
+
+.v-tips.is-compact .v-tips-head h3 {
+  margin-bottom: 2px;
+  font-size: 16.5px;
+}
+
+.v-tips.is-compact .v-tips-list {
+  grid-template-columns: 1fr;
+  margin-top: 6px;
+}
+
+.v-tips.is-compact:not(.is-open) .v-tips-list li:not(.is-shown) {
+  display: none;
+}
+
+.v-tips.is-compact .v-tips-list li.is-shown {
+  background: #fffefb;
+  box-shadow: 0 1px 0 #e6ece3;
+}
+
+.v-tips.is-compact .v-tips-more {
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .v-tips-inner {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "art head"
+      "list list"
+      "more more";
+    grid-template-rows: auto;
+    column-gap: 12px;
+    padding: 12px 12px 12px 10px;
+    border-radius: 16px;
+  }
+
+  .v-tips-head h3 {
+    margin-bottom: 2px;
+    font-size: 16.5px;
+  }
+
+  .v-tips-list {
+    grid-template-columns: 1fr;
+    margin-top: 6px;
+  }
+
+  .v-tips:not(.is-open) .v-tips-list li:not(.is-shown) {
+    display: none;
+  }
+
+  .v-tips-list li.is-shown {
+    background: #fffefb;
+    box-shadow: 0 1px 0 #e6ece3;
+  }
+
+  .v-tips-more {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-tips {
+    animation: none;
+  }
+}
+
+/* ---------- Onboarding: the tips ride beside the form on wide screens ---------- */
+
+@media (min-width: 1320px) {
+  .onboarding-content.has-tips {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 40px;
+    align-items: start;
+    width: min(1220px, 92%);
+  }
+
+  .onboarding-content.has-tips > * {
+    grid-column: 1;
+  }
+
+  .onboarding-content.has-tips > .v-tips {
+    position: sticky;
+    top: 24px;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  .onboarding-content.has-tips > .v-tips .v-tips-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "art"
+      "head"
+      "list"
+      "more";
+    padding: 20px 18px 16px;
+  }
+
+  .onboarding-content.has-tips > .v-tips .v-tips-art {
+    width: 190px;
+    margin: -4px auto 8px;
+  }
+
+  .onboarding-content.has-tips > .v-tips .v-tips-head {
+    padding: 0 8px;
+  }
+
+  .onboarding-content.has-tips > .v-tips .v-tips-list {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-content.has-tips > .v-tips.is-hidden {
+    position: static;
+  }
+}
+
+/* Plan page: the tips sit under the plan cards. */
+.plan-main > .v-tips {
+  max-width: 980px;
+  margin: 28px auto 0;
+}

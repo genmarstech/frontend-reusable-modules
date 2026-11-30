@@ -132,15 +132,18 @@ export function Field({
     children,
     full = false,
     hint,
+    tip,
 }: {
     label: string;
     error?: string;
     children: ReactNode;
     full?: boolean;
     hint?: string;
+    /** Names this field for <FormTips>, so its tip lights up on focus. */
+    tip?: string;
 }) {
     return (
-        <div className={`v-field ${full ? "v-field-full" : ""}`}>
+        <div className={`v-field ${full ? "v-field-full" : ""}`} data-tip={tip}>
             <label>
                 <span>{label}</span>
                 {children}

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { FormTips } from "../components/FormTips";
+import { TIPS } from "../lib/formTips";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft, ArrowRight, LogOut } from "lucide-react";
 import { Logo } from "../components/Brand";
@@ -192,6 +194,8 @@ function PlanPage() {
                         </button>
                     )}
                 />
+
+                <FormTips set={TIPS.plan} />
 
                 {plan && (
                     <div className="plan-pay-area" ref={payArea}>
