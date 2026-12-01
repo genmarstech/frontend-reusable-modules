@@ -27,6 +27,8 @@ import {
 } from "../../lib/api/bookings";
 import { getCustomerSession, getMyBookings, logoutCustomer, registerCustomer } from "../../lib/api/customers";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
+import { businessJsonLd } from "../../lib/seo";
+import { SITE } from "../../lib/site";
 import { formatDayLabel, formatDateTime, formatMoney, todayIn } from "../../lib/format";
 import type { PublicBooking, PublicBusiness, PublicService, Slot } from "../../types/bookings";
 import type { CustomerSession, FavouriteService } from "../../types/customers";
@@ -104,9 +106,13 @@ function BookingPage() {
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const [booking, setBooking] = useState<PublicBooking | null>(null);
+    const businessLd = useMemo(() => (business ? businessJsonLd(SITE.url, business) : undefined), [business]);
     usePageMeta(
         business ? `Book at ${business.business_name}` : "Book an appointment",
-        business ? business.business_description || `Book your next appointment at ${business.business_name} online.` : undefined
+        business
+            ? business.business_description || `Book your next appointment at ${business.business_name} online with Velora Bookings.`
+            : undefined,
+        businessLd
     );
     const [waitlisted, setWaitlisted] = useState(false);
     const [query, setQuery] = useState("");

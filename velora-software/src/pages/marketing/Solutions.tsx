@@ -2,15 +2,12 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { ClientsArt, PhoneBookingArt, ServicesArt } from "../../components/Illustrations";
 import { PHOTOS } from "../../lib/photos";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { INDUSTRIES, slugify } from "./content";
 import { FinalCta, PageIntro } from "./parts";
 
 function Solutions() {
-    usePageMeta(
-        "Solutions",
-        "Velora fits beauty salons, barbershops, spas, beauty clinics and independent professionals across Kenya."
-    );
+    usePublicPageMeta("/solutions");
 
     return (
         <>

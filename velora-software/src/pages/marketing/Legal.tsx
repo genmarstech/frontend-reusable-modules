@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SITE } from "../../lib/site";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 
 /*
  * Plain-language starting points for Velora's legal pages.
@@ -31,7 +31,7 @@ function LegalPage({ title, intro, children }: { title: string; intro: string; c
 }
 
 export function Terms() {
-    usePageMeta("Terms of Service", "The terms for using Velora, the bookings and appointments platform.");
+    usePublicPageMeta("/terms");
     return (
         <LegalPage
             title="Terms of Service"
@@ -73,7 +73,7 @@ export function Terms() {
 }
 
 export function Privacy() {
-    usePageMeta("Privacy Policy", "How Velora collects, uses and protects personal information.");
+    usePublicPageMeta("/privacy");
     return (
         <LegalPage
             title="Privacy Policy"

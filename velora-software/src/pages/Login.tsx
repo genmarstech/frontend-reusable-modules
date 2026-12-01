@@ -25,6 +25,7 @@ import { useAuth } from "../context/auth-context";
 
 import "./Login.css";
 import ProductPeek from "../components/ProductPeek";
+import { usePublicPageMeta } from "../lib/usePageMeta";
 
 // VALIDATION SCHEMA
 const loginSchema = z.object({
@@ -41,6 +42,7 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 function Login() {
+  usePublicPageMeta("/login");
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo =

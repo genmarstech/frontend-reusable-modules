@@ -5,7 +5,7 @@ import { CATEGORY_SLUGS, type CategorySlug } from "../../lib/categoryLinks";
 import { FALLBACK_PLANS, formatKes } from "../../lib/plans";
 import { SITE } from "../../lib/site";
 import { rememberSignupCategory } from "../../lib/signupCategory";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { CATEGORY_PAGES } from "./categories";
 import { STEPS } from "./content";
 import { FinalCta } from "./parts";
@@ -27,7 +27,7 @@ function duration(minutes: number) {
 function CategoryLanding({ slug }: { slug: CategorySlug }) {
     const page = CATEGORY_PAGES[slug];
     const signUp = `/register?for=${slug}`;
-    usePageMeta(page.title, `${page.intro} Sign up at ${SITE_HOST}/${slug}.`);
+    usePublicPageMeta(`/${slug}`);
 
     // Remember the category even if they sign up later from another page.
     useEffect(() => rememberSignupCategory(slug), [slug]);

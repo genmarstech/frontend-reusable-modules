@@ -21,6 +21,7 @@ import { handleApiError } from "../lib/api/handleErrors";
 
 import "./Register.css";
 import ProductPeek from "../components/ProductPeek";
+import { usePublicPageMeta } from "../lib/usePageMeta";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Logo, LogoMark } from "../components/Brand";
 import type { RegisterPayload } from "../types/register.auth";
@@ -75,6 +76,7 @@ const registerSchema = z.object({
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 
 function Register() {
+  usePublicPageMeta("/register");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState("");

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Smartphone } from "lucide-react";
 import { PlanCards } from "../../components/PlanCards";
 import { formatKes, usePlans } from "../../lib/plans";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { FinalCta, PageIntro } from "./parts";
 
 const QUESTIONS = [
@@ -29,10 +29,7 @@ const QUESTIONS = [
 ];
 
 function Pricing() {
-    usePageMeta(
-        "Pricing",
-        "Velora plans from KES 400 a month, paid by M-Pesa. New owners get their first month of Standard or Premium for KES 350.",
-    );
+    usePublicPageMeta("/pricing");
     const plans = usePlans();
     const offerPrice = plans.find((p) => p.first_month_price != null)?.first_month_price;
 

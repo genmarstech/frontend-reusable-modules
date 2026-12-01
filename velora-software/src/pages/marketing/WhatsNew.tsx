@@ -3,13 +3,13 @@ import { Link } from "react-router";
 import { Spinner } from "../../components/ui";
 import { getReleases } from "../../lib/api/releases";
 import { formatReleaseDate, KIND_LABELS } from "../../lib/releases";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { APP_VERSION } from "../../lib/version";
 import type { Release } from "../../types/releases";
 
 /** Every Velora release, newest first. Notes come from the API (backend releases/catalog.py). */
 function WhatsNew() {
-    usePageMeta("What’s new", "Every Velora update for salons, spas, barbershops and beauty professionals, newest first.");
+    usePublicPageMeta("/whats-new");
     const [releases, setReleases] = useState<Release[] | null>(null);
     const [failed, setFailed] = useState(false);
 
