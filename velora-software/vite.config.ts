@@ -50,15 +50,29 @@ function pageHtml(html: string, url: string, path: string) {
  * After the build it also writes one HTML file per public page (features.html, salon.html ...)
  * with that page's own title, description and canonical link, so Google, WhatsApp and Facebook
  * see the right "Velora Bookings" text without running JavaScript. Every other address
- * (booking links, dashboard) gets _shell.html, the same app with no canonical link of its own;
- * vercel.json serves it. The pages themselves read the same list (src/lib/seo.ts).
+ * (booking links, dashboard, mistyped links) gets app.html, the same app with no canonical link
+ * of its own, so the app shows the right page or its own Velora 404. vercel.json maps each public
+ * page to its file and everything else to app.html; the build checks the two lists match.
+ * 404.html is a copy of app.html, so even an address Vercel cannot route opens the app, never
+ * Vercel's plain "404 NOT_FOUND" page. The pages themselves read the same list (src/lib/seo.ts).
  */
+function checkVercelRewrites(root: string) {
+  const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')) as {
+    rewrites: { source: string; destination: string }[]
+  }
+  for (const path of PUBLIC_PAGES.filter((p) => p !== '/')) {
+    const ok = vercel.rewrites.some((r) => r.source === path && r.destination === `${path}.html`)
+    if (!ok) throw new Error(`vercel.json needs { "source": "${path}", "destination": "${path}.html" } before the app.html rewrite`)
+  }
+}
+
 function siteUrl(url: string): Plugin {
   let outDir = 'dist'
   return {
     name: 'velora-site-url',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
+      checkVercelRewrites(config.root)
     },
     transformIndexHtml: (html) =>
       html
@@ -109,12 +123,11 @@ function siteUrl(url: string): Plugin {
         writeFileSync(resolve(outDir, file), pageHtml(shell, url, path))
       }
       // The app shell for every other address: no canonical link or og:url pointing at the home page.
-      writeFileSync(
-        resolve(outDir, '_shell.html'),
-        shell
-          .replace(/\s*<link rel="canonical"[^>]*>/, '')
-          .replace(/\s*<meta property="og:url"[^>]*>/, '')
-      )
+      const app = shell
+        .replace(/\s*<link rel="canonical"[^>]*>/, '')
+        .replace(/\s*<meta property="og:url"[^>]*>/, '')
+      writeFileSync(resolve(outDir, 'app.html'), app)
+      writeFileSync(resolve(outDir, '404.html'), app)
     },
   }
 }
