@@ -1,4 +1,25 @@
 {
-  "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!assets/|.*\\.[a-z0-9]+$).*)", "destination": "/_shell.html" }]
+  "rewrites": [
+    {"source": "/features", "destination": "/features.html"},
+    {"source": "/solutions", "destination": "/solutions.html"},
+    {"source": "/how-it-works", "destination": "/how-it-works.html"},
+    {"source": "/pricing", "destination": "/pricing.html"},
+    {"source": "/about", "destination": "/about.html"},
+    {"source": "/whats-new", "destination": "/whats-new.html"},
+    {"source": "/salon", "destination": "/salon.html"},
+    {"source": "/barber", "destination": "/barber.html"},
+    {"source": "/spa", "destination": "/spa.html"},
+    {"source": "/clinic", "destination": "/clinic.html"},
+    {"source": "/nails", "destination": "/nails.html"},
+    {"source": "/makeup", "destination": "/makeup.html"},
+    {"source": "/lashes", "destination": "/lashes.html"},
+    {"source": "/braids", "destination": "/braids.html"},
+    {"source": "/tattoo", "destination": "/tattoo.html"},
+    {"source": "/pro", "destination": "/pro.html"},
+    {"source": "/register", "destination": "/register.html"},
+    {"source": "/login", "destination": "/login.html"},
+    {"source": "/terms", "destination": "/terms.html"},
+    {"source": "/privacy", "destination": "/privacy.html"},
+    {"source": "/((?!assets/|.*\\.[a-z0-9]+$).*)", "destination": "/app.html"}
+  ]
 }
