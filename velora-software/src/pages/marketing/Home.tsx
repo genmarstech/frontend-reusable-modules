@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight, Banknote, Cross, Play, Scissors, ShieldCheck, Zap } from "lucide-react";
 import { BookingArt, ClientsArt, PhoneBookingArt, SuccessArt } from "../../components/Illustrations";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { PHOTOS } from "../../lib/photos";
 import { LeafSpray } from "../../components/Decor";
 import { BrushStroke, Lotus, Razor, SpaProps } from "./art";
@@ -15,7 +15,7 @@ const EXPLORE = [
 ];
 
 function Home() {
-  usePageMeta();
+  usePublicPageMeta("/");
 
   return (
     <>

@@ -61,3 +61,11 @@ Warm, plain and sure of itself, like a good receptionist.
 - Buttons say what happens: "Get started", "Log in", "Log out", "Manage your booking".
 - Errors are calm and helpful: what happened, then what to do next. Never blame the user.
 - Page titles read `Page · Velora`; in the dashboard `Page · Business · Velora`.
+
+## Name in search
+
+Many products online are called "Velora", so in search results, link previews and structured
+data we are always **Velora Bookings** (also "Bookings by Velora"). The logo and wordmark in
+the app stay "velora.". Titles end in " · Velora Bookings". Every public page's title and
+description lives in `src/lib/seo.ts`; the build writes them into each page's HTML and into
+sitemap.xml, so add new public pages there.

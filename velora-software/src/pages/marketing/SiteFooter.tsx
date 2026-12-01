@@ -20,7 +20,7 @@ function SiteFooter() {
                 <Link to="/register">Get started</Link>
             </nav>
             <small>
-                © {new Date().getFullYear()} Velora. All rights reserved. · <Link to="/terms">Terms</Link> ·{" "}
+                © {new Date().getFullYear()} Velora Bookings. All rights reserved. · <Link to="/terms">Terms</Link> ·{" "}
                 <Link to="/privacy">Privacy</Link> ·{" "}
                 <Link to="/whats-new" title="What’s new in Velora">
                     Version {APP_VERSION}

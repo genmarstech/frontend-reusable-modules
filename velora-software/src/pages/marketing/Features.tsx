@@ -1,15 +1,12 @@
 import { Check } from "lucide-react";
 import { BookingArt } from "../../components/Illustrations";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { PHOTOS } from "../../lib/photos";
 import { FEATURES, slugify } from "./content";
 import { FinalCta, PageIntro } from "./parts";
 
 function Features() {
-    usePageMeta(
-        "Features",
-        "Online booking, client records, team schedules, reminders and reports. Everything a salon, spa or barbershop needs, in one place."
-    );
+    usePublicPageMeta("/features");
 
     return (
         <>

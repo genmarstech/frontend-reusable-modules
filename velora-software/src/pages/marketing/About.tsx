@@ -1,6 +1,6 @@
 import { HeartHandshake, Leaf, MessageCircle } from "lucide-react";
 import { SuccessArt } from "../../components/Illustrations";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { PHOTOS } from "../../lib/photos";
 import { FinalCta, PageIntro } from "./parts";
 
@@ -23,7 +23,7 @@ const VALUES = [
 ];
 
 function About() {
-    usePageMeta("About", "Velora is a bookings and appointments platform made for salons, spas, barbershops and beauty professionals in Kenya.");
+    usePublicPageMeta("/about");
 
     return (
         <>

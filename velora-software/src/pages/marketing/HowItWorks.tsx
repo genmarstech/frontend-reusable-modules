@@ -1,11 +1,11 @@
 import { PhoneBookingArt } from "../../components/Illustrations";
 import { SITE } from "../../lib/site";
-import { usePageMeta } from "../../lib/usePageMeta";
+import { usePublicPageMeta } from "../../lib/usePageMeta";
 import { STEPS } from "./content";
 import { FinalCta, PageIntro } from "./parts";
 
 function HowItWorks() {
-    usePageMeta("How it works", "Create your account, set up your services and team, and share your booking link. That is all it takes.");
+    usePublicPageMeta("/how-it-works");
 
     return (
         <>
