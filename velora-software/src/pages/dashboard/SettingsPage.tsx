@@ -4,7 +4,7 @@ import { TIPS } from "../../lib/formTips";
 import { shrinkLogo } from "../../lib/images";
 
 import { updateBusiness } from "../../lib/api/auth";
-import { publicBookingUrl, updatePolicy } from "../../lib/api/bookings";
+import { mediaUrl, publicBookingUrl, updatePolicy } from "../../lib/api/bookings";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import { shortTime } from "../../lib/format";
 import { CATEGORY_LABELS } from "../../types/business";
@@ -296,6 +296,17 @@ function ProfileSection() {
         number_of_service_users: String(business.number_of_service_users ?? 1),
     });
     const [logo, setLogo] = useState<File | null>(null);
+    const [logoPreview, setLogoPreview] = useState<string | null>(null);
+    const pickLogo = (file: File | null) => {
+        setLogo(file);
+        setLogoPreview((old) => {
+            if (old) URL.revokeObjectURL(old);
+            return file ? URL.createObjectURL(file) : null;
+        });
+    };
+    // The logo on file, so owners see what they uploaded instead of an empty picker.
+    const savedLogo = mediaUrl(business.business_logo);
+    const shownLogo = logoPreview || savedLogo;
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -313,6 +324,7 @@ function ProfileSection() {
             if (logo) payload.append("business_logo", await shrinkLogo(logo));
             const updated = await updateBusiness(business.id, payload);
             setBusiness(updated);
+            pickLogo(null);
             setMessage("Profile saved.");
         } catch (err) {
             setErrors(fieldErrorsFrom(err));
@@ -347,7 +359,25 @@ function ProfileSection() {
                         <input type="number" min="1" value={form.number_of_service_users} onChange={(e) => setForm({ ...form, number_of_service_users: e.target.value })} />
                     </Field>
                     <Field label="Logo" tip="business_logo" error={errors.business_logo}>
-                        <input type="file" accept="image/*" onChange={(e) => setLogo(e.target.files?.[0] || null)} />
+                        <div className="v-logo-field">
+                            <span className={`v-logo-current${shownLogo ? " has-logo" : ""}`}>
+                                {shownLogo ? (
+                                    <img src={shownLogo} alt={logo ? "New logo, not saved yet" : "Your current logo"} />
+                                ) : (
+                                    business.business_name.charAt(0).toUpperCase()
+                                )}
+                            </span>
+                            <div>
+                                <small className="v-logo-note">
+                                    {logo
+                                        ? "New logo picked. Press Save profile to use it."
+                                        : savedLogo
+                                          ? "This is your current logo. Choose a file to replace it."
+                                          : "No logo yet. Your first letter is shown instead."}
+                                </small>
+                                <input key={savedLogo ?? "none"} type="file" accept="image/*" onChange={(e) => pickLogo(e.target.files?.[0] || null)} />
+                            </div>
+                        </div>
                     </Field>
                     <Field label="Description" tip="business_description" full error={errors.business_description}>
                         <textarea value={form.business_description} onChange={(e) => setForm({ ...form, business_description: e.target.value })} required />

@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState, type SVGProps } from "react";
 import { ArrowRight, Check, ChevronDown, CreditCard, Info, LogOut, Palette, Plus, ScanFace, Scissors, Store } from "lucide-react";
 import { CATEGORY_LABELS, type Business } from "../types/business";
 import { getMyBusiness } from "../lib/api/auth";
+import { mediaUrl } from "../lib/api/bookings";
+import { discardOnboarding, getOnboarding, type OnboardingProgress } from "../lib/api/onboarding";
 import { useAuth } from "../context/auth-context";
 import { useBilling } from "../context/billing-context";
 import { PlanReminder } from "../components/PlanReminder";
@@ -160,18 +162,31 @@ function BusinessSelection() {
     const [businesses, setBusinesses] = useState<Business[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
+    // Set-up the owner started and left (closed the tab, logged out) before finishing.
+    const [unfinished, setUnfinished] = useState<OnboardingProgress | null>(null);
 
     useEffect(() => {
         const fetchBusinesses = async (): Promise<void> => {
             try {
-                const data = await getMyBusiness();
+                const [data, progress] = await Promise.all([
+                    getMyBusiness(),
+                    // Older API versions have no progress; carry on without it.
+                    getOnboarding().catch(() => null),
+                ]);
                 const results: Business[] = Array.isArray(data) ? data : [];
                 setBusinesses(results);
 
                 // Automatically send users with no businesses to onboarding.
                 if (results.length === 0) {
                     navigate("/onboarding/business", { replace: true });
+                    return;
                 }
+                // Their only business is half set up: take them back to the step they were on.
+                if (progress?.active && progress.business && results.length === 1) {
+                    navigate("/onboarding/business", { replace: true });
+                    return;
+                }
+                if (progress?.active) setUnfinished(progress);
             } catch (err: unknown) {
                 console.error("Failed to fetch businesses:", err);
                 setError("Unable to load your businesses.");
@@ -225,6 +240,35 @@ function BusinessSelection() {
 
             <PlanReminder payTo="/billing" />
 
+            {unfinished && (
+                <aside className="bsx-resume" role="status">
+                    <p>
+                        <strong>
+                            You were setting up{" "}
+                            {unfinished.business?.business_name || unfinished.draft.business?.business_name || "a new business"}.
+                        </strong>{" "}
+                        Pick up on step {unfinished.step} of 4, where you left off.
+                    </p>
+                    <div className="bsx-resume-actions">
+                        <Link to="/onboarding/business" className="bsx-create">
+                            Continue setting up <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                        {!unfinished.business && (
+                            <button
+                                type="button"
+                                className="bsx-resume-discard"
+                                onClick={() => {
+                                    setUnfinished(null);
+                                    discardOnboarding().catch(() => undefined);
+                                }}
+                            >
+                                Discard
+                            </button>
+                        )}
+                    </div>
+                </aside>
+            )}
+
             <ul className={`bsx-grid${ordered.length === 1 ? " is-single" : ""}`}>
                 {ordered.map((business) => {
                     const theme = artThemeFor(business.business_category);
@@ -248,7 +292,7 @@ function BusinessSelection() {
                             </div>
                             <span className={`bsx-icon${business.business_logo ? " has-logo" : ""}`}>
                                 {business.business_logo ? (
-                                    <img src={business.business_logo} alt="" />
+                                    <img src={mediaUrl(business.business_logo) ?? undefined} alt="" />
                                 ) : (
                                     <CategoryIcon theme={theme} />
                                 )}
