@@ -187,6 +187,12 @@ function PolicySection() {
                             {[...new Set([form.timezone, ...TIMEZONES])].map((tz) => <option key={tz}>{tz}</option>)}
                         </select>
                     </Field>
+                    <Field label="Clock" error={errors.time_format} hint="How times show on your booking page, messages and dashboard">
+                        <select value={form.time_format || "12h"} onChange={(e) => set("time_format", e.target.value as "12h" | "24h")}>
+                            <option value="12h">12-hour (2:30 PM)</option>
+                            <option value="24h">24-hour (14:30)</option>
+                        </select>
+                    </Field>
                     <Field label="Slot interval (minutes)" tip="slot_interval_minutes" hint="How often start times are offered">
                         <input type="number" min="5" step="5" value={form.slot_interval_minutes} onChange={num("slot_interval_minutes")} />
                     </Field>

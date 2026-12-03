@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Plus, UserPlus } from "lucide-react";
 
 import { getBookings, markBookingsSeen } from "../../lib/api/bookings";
 import { handleApiError } from "../../lib/api/handleErrors";
-import { addDays, dateIn, formatDate, formatDayLabel, formatMoney, formatTime, minutesIn, timeAgo, todayIn } from "../../lib/format";
+import { addDays, dateIn, formatDate, formatDayLabel, formatMoney, formatTime, hourLabel, minutesIn, timeAgo, todayIn } from "../../lib/format";
 import type { Booking } from "../../types/bookings";
 import { Alert, EmptyState, Field, PageHeader, Section, Spinner, StatusBadge } from "../../components/ui";
 import { BookingDetailModal, NewBookingModal } from "./BookingModals";
@@ -315,7 +315,7 @@ function DayCalendar({
             <div className="v-cal-hours" style={{ height }}>
                 {Array.from({ length: endHour - startHour }, (_, i) => (
                     <span className="v-cal-hour" key={i} style={{ top: i * HOUR_HEIGHT, transform: i === 0 ? "none" : undefined }}>
-                        {String(startHour + i).padStart(2, "0")}:00
+                        {hourLabel(startHour + i)}
                     </span>
                 ))}
             </div>

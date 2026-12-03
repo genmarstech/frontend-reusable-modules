@@ -5,8 +5,25 @@ export function formatMoney(value: string | number | null | undefined): string {
     return `KES ${n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
-export function formatTime(iso: string, timeZone?: string): string {
-    return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone }).format(new Date(iso));
+/** How a business writes times: "2:30 PM" or "14:30". Velora defaults to 12-hour. */
+export type ClockFormat = "12h" | "24h";
+
+let defaultClock: ClockFormat = "12h";
+
+/** The dashboard sets this from the business's setting so every time on screen follows it. */
+export function setDefaultClock(clock: ClockFormat | string | null | undefined): void {
+    defaultClock = clock === "24h" ? "24h" : "12h";
+}
+
+export function getDefaultClock(): ClockFormat {
+    return defaultClock;
+}
+
+export function formatTime(iso: string, timeZone?: string, clock: ClockFormat = defaultClock): string {
+    if (clock === "24h") {
+        return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone }).format(new Date(iso));
+    }
+    return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone }).format(new Date(iso));
 }
 
 export function formatDate(iso: string, timeZone?: string): string {
@@ -18,8 +35,48 @@ export function formatDate(iso: string, timeZone?: string): string {
     }).format(new Date(iso));
 }
 
-export function formatDateTime(iso: string, timeZone?: string): string {
-    return `${formatDate(iso, timeZone)}, ${formatTime(iso, timeZone)}`;
+export function formatDateTime(iso: string, timeZone?: string, clock: ClockFormat = defaultClock): string {
+    return `${formatDate(iso, timeZone)}, ${formatTime(iso, timeZone, clock)}`;
+}
+
+/** An hour mark such as "9 AM" / "09:00", following the default clock. */
+export function hourLabel(hour: number, clock: ClockFormat = defaultClock): string {
+    const h = ((hour % 24) + 24) % 24;
+    if (clock === "24h") return `${String(h).padStart(2, "0")}:00`;
+    return `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+}
+
+/** Part of the day, so 7:00 in the morning is never mixed up with 7:00 at night. */
+export type DayPeriod = "morning" | "afternoon" | "evening" | "night";
+
+export const DAY_PERIODS: { key: DayPeriod; label: string; hint: string }[] = [
+    { key: "morning", label: "Morning", hint: "5 AM to noon" },
+    { key: "afternoon", label: "Afternoon", hint: "Noon to 5 PM" },
+    { key: "evening", label: "Evening", hint: "5 PM to 9 PM" },
+    { key: "night", label: "Night", hint: "9 PM to 5 AM" },
+];
+
+export function periodOfHour(hour: number): DayPeriod {
+    if (hour >= 21 || hour < 5) return "night";
+    if (hour >= 17) return "evening";
+    if (hour >= 12) return "afternoon";
+    return "morning";
+}
+
+/** The part of the day an instant falls in, on the business's clock. */
+export function dayPeriod(iso: string, timeZone?: string): DayPeriod {
+    return periodOfHour(Math.floor(minutesIn(iso, timeZone) / 60));
+}
+
+/** "Mon 7 Dec, 2:30 PM · afternoon": the full time a customer reads on links and confirmations. */
+export function formatWhen(iso: string, timeZone?: string, clock: ClockFormat = defaultClock): string {
+    return `${formatDateTime(iso, timeZone, clock)} · ${dayPeriod(iso, timeZone)}`;
+}
+
+/** "Africa/Nairobi" -> "Nairobi time". */
+export function zoneLabel(timeZone?: string): string {
+    const city = (timeZone || "Africa/Nairobi").split("/").pop() || "";
+    return `${city.replace(/_/g, " ")} time`;
 }
 
 export function formatDayLabel(isoDate: string): string {

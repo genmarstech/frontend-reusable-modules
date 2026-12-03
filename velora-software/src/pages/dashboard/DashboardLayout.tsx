@@ -45,7 +45,7 @@ import type { Staff } from "../../types/staff";
 import type { DashboardContext } from "./dashboard-context";
 import { Avatar, PageLoading, Spinner } from "../../components/ui";
 import { BudSprig } from "../../components/Decor";
-import { formatDateTime, timeAgo } from "../../lib/format";
+import { formatDateTime, setDefaultClock, timeAgo } from "../../lib/format";
 import { SUPPORT, supportTelHref } from "../../lib/support";
 import { Logo } from "../../components/Brand";
 import { LostArt } from "../../components/Illustrations";
@@ -266,6 +266,9 @@ function DashboardLayout() {
     if (!validId || !business || !policy || business.id !== id) {
         return <PageLoading label="Loading your workspace..." />;
     }
+
+    // Every time in the dashboard follows the business's 12/24-hour setting.
+    setDefaultClock(policy.time_format);
 
     const accountActions = (
         <AccountActions

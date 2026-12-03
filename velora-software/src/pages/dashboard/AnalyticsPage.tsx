@@ -3,7 +3,7 @@ import { Download, Printer } from "lucide-react";
 
 import { downloadAnalyticsCsv, getAnalytics } from "../../lib/api/bookings";
 import { handleApiError } from "../../lib/api/handleErrors";
-import { addDays, BOOKING_CHANNEL_LABELS, formatMoney, humanize, shortDate, todayIn } from "../../lib/format";
+import { addDays, BOOKING_CHANNEL_LABELS, formatMoney, hourLabel, humanize, shortDate, todayIn } from "../../lib/format";
 import type { AnalyticsReport } from "../../types/bookings";
 import { Alert, Field, PageHeader, Section, Spinner } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
@@ -193,7 +193,7 @@ function AnalyticsPage() {
                         <div className="v-two-col" style={{ marginTop: 20 }}>
                             <div>
                                 <h3 className="v-subheading">Peak hours</h3>
-                                <Bars rows={r.capacity.peak_hours.map((h) => ({ label: `${String(h.hour).padStart(2, "0")}:00`, value: h.bookings }))} />
+                                <Bars rows={r.capacity.peak_hours.map((h) => ({ label: hourLabel(h.hour), value: h.bookings }))} />
                             </div>
                             <div>
                                 <h3 className="v-subheading">Busiest days</h3>
