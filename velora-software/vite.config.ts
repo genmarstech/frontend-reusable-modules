@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { CATEGORY_SLUGS } from './src/lib/categoryLinks.ts'
+import { CATEGORY_ALIASES, CATEGORY_SLUGS } from './src/lib/categoryLinks.ts'
 import { PAGE_SEO, seoTitle, siteJsonLd } from './src/lib/seo.ts'
 
 const CATEGORY_PATHS = new Set<string>(CATEGORY_SLUGS.map((slug) => `/${slug}`))
@@ -58,7 +58,17 @@ function pageHtml(html: string, url: string, path: string) {
  */
 function checkVercelRewrites(root: string) {
   const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')) as {
+    trailingSlash?: boolean
+    redirects?: { source: string; destination: string; permanent?: boolean }[]
     rewrites: { source: string; destination: string }[]
+  }
+  // One address per page for Google: /features/ redirects to /features instead of serving a copy.
+  if (vercel.trailingSlash !== false) throw new Error('vercel.json needs "trailingSlash": false')
+  // Other spellings (/kinyozi, /mua ...) are real 308 redirects on the server, not a page that
+  // redirects with JavaScript, so Google files them as redirects and indexes only the main link.
+  for (const [alias, slug] of Object.entries(CATEGORY_ALIASES)) {
+    const ok = vercel.redirects?.some((r) => r.source === `/${alias}` && r.destination === `/${slug}` && r.permanent)
+    if (!ok) throw new Error(`vercel.json needs { "source": "/${alias}", "destination": "/${slug}", "permanent": true } in redirects`)
   }
   for (const path of PUBLIC_PAGES.filter((p) => p !== '/')) {
     const ok = vercel.rewrites.some((r) => r.source === path && r.destination === `${path}.html`)
