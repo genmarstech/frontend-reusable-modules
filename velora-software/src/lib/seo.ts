@@ -72,6 +72,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
         description:
             "Every Velora Bookings update for salons, spas, barbershops and beauty professionals, newest first.",
     },
+    "/help": {
+        title: "Get help: tutorials and support",
+        description:
+            "Watch the Velora Bookings video tutorial, follow step-by-step guides, or call and WhatsApp our team on 0795 980 484 for help with your booking page.",
+    },
     "/salon": {
         title: "Salon booking software in Kenya",
         description:

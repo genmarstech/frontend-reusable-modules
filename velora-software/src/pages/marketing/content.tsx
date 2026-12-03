@@ -14,6 +14,7 @@ export const NAV_PAGES = [
     { to: "/how-it-works", label: "How it works" },
     { to: "/pricing", label: "Pricing" },
     { to: "/about", label: "About" },
+    { to: "/help", label: "Get help" },
 ];
 
 /** "Online booking" -> "online-booking", for #anchors on the Features and Solutions pages. */
