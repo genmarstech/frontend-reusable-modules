@@ -33,6 +33,7 @@ import {
 } from "../../lib/api/bookings";
 import { useAuth } from "../../context/auth-context";
 import { PlanReminder } from "../../components/PlanReminder";
+import { EarlyAccessTag } from "../../components/EarlyAccessTag";
 import { useBilling } from "../../context/billing-context";
 import { planNotice } from "../../lib/plans";
 import type { Business } from "../../types/business";
@@ -322,6 +323,8 @@ function DashboardLayout() {
                         </small>
                     </div>
                 </Link>
+
+                <EarlyAccessTag className="v-early-access-sidebar" />
 
                 <nav className="v-nav" onClick={() => setNavOpen(false)}>
                     {NAV.map((item) =>

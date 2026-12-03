@@ -19,6 +19,10 @@ const STATUS: Record<string, string> = {
 function standing(billing: BillingSummary): string {
     const plan = billing.plan?.name || "No plan";
     switch (billing.state) {
+        case "early_access":
+            return billing.early_access_until
+                ? `Early access: every feature, nothing to pay, until ${formatDate(billing.early_access_until)}. You can choose a plan for after that.`
+                : "Early access: every feature, nothing to pay, with no end date.";
         case "trial":
             return `${plan}, free until ${formatDate(billing.trial_until)} (${daysUntil(billing.trial_until)} days left). Not paid yet.`;
         case "active":
@@ -46,6 +50,8 @@ function PlanBillingPage() {
         <>
             <PageHeader title="Plan & billing" text={standing(billing)} />
 
+            {/* Early access with no end date: there is nothing to pay or choose. */}
+            {!(billing.state === "early_access" && !billing.early_access_until) && (
             <Section title="Choose a plan" text="One plan covers all your businesses. Pay by M-Pesa; unused days carry over when you switch.">
                 <PlanCards
                     plans={plans}
@@ -66,6 +72,7 @@ function PlanBillingPage() {
                 {/* Paying refreshes the workspace's billing, so the reminder and this page update by themselves. */}
                 {plan && <PayPanel key={plan.code} plan={plan} billing={billing} onPaid={() => refreshBilling()} />}
             </Section>
+            )}
 
             {payments.length > 0 && (
                 <Section title="Payments">

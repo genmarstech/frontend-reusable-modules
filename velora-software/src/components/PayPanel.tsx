@@ -250,6 +250,7 @@ export function PayPanel({
                         ? `${formatKes(amount)} for your first month, then ${formatKes(plan.price)} a month.`
                         : `${formatKes(amount)} for 30 days.`}
                     {billing.state === "trial" && " Your paid month starts when your free days end."}
+                    {billing.state === "early_access" && " Your paid month starts when your early access ends."}
                     {paying && billing.plan?.code !== plan.code && " Your new plan starts today, with your unused days carried over."}
                     {billing.businesses > plan.max_businesses &&
                         ` You run ${billing.businesses} businesses; ${plan.name} holds ${plan.max_businesses}, so you won't be able to add more.`}

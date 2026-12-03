@@ -29,6 +29,7 @@ import { BookingArt, PhoneBookingArt } from "../components/Illustrations";
 import { BookingDetailModal, NewBookingModal } from "./dashboard/BookingModals";
 import { useDashboard } from "./dashboard/dashboard-context";
 import { PlanCard } from "../components/PlanReminder";
+import { EarlyAccessTag } from "../components/EarlyAccessTag";
 import { ShareLinkModal } from "./dashboard/ShareLinkModal";
 import "./DashboardOverview.css";
 
@@ -206,6 +207,7 @@ function DashboardOverview() {
         <div className="dashboard-overview ov">
             <header className="ov-header">
                 <div>
+                    <EarlyAccessTag />
                     <h1>
                         {greeting(timeZone)}
                         {firstName ? `, ${firstName}` : ""}! <span aria-hidden="true">👋</span>

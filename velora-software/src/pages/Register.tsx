@@ -32,6 +32,7 @@ import { useAuth } from "../context/auth-context";
 import { isCategorySlug } from "../lib/categoryLinks";
 import { rememberSignupCategory } from "../lib/signupCategory";
 import { CATEGORY_PAGES } from "./marketing/categories";
+import { pendingEarlyAccess } from "../lib/earlyAccess";
 
 // VALIDATION SCHEMA
 const registerSchema = z.object({
@@ -94,6 +95,8 @@ function Register() {
   useEffect(() => {
     if (category) rememberSignupCategory(category);
   }, [category]);
+  // Came through an early access link: say so, and skip straight past paying.
+  const [earlyAccess] = useState(() => Boolean(pendingEarlyAccess()));
 
   const {
     register,
@@ -240,6 +243,13 @@ function Register() {
               your personal Velora identity.
             </p>
           </div>
+
+          {earlyAccess && (
+            <div className="form-alert success-alert" role="note">
+              <CheckCircle2 size={18} />
+              <span><strong>Early access:</strong> sign up with this link and you won't pay anything.</span>
+            </div>
+          )}
 
           {serverError && (
             <div className="form-alert error-alert">

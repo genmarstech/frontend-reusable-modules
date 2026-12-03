@@ -77,6 +77,18 @@ export interface PlanNotice {
 export function planNotice(billing: BillingSummary | null): PlanNotice | null {
     if (!billing?.paywall || !billing.plan) return null;
     const plan = billing.plan.name;
+    if (billing.state === "early_access") {
+        // Nothing to say until it is about to end.
+        const ends = billing.early_access_until ?? null;
+        const left = ends ? daysUntil(ends) : Infinity;
+        if (left > RENEW_NOTICE_DAYS) return null;
+        return {
+            title: "Your early access ends soon",
+            text: `Your free early access ends on ${formatDate(ends)} (${dayCount(left)} left). Choose a plan to keep your workspace open after that.`,
+            action: "Choose a plan",
+            urgent: left <= 2,
+        };
+    }
     if (billing.complimentary && billing.state === "active") {
         const left = daysUntil(billing.paid_until);
         return {

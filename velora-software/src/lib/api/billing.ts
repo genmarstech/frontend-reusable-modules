@@ -1,5 +1,5 @@
 import backendClient from "./axios";
-import type { BillingSummary, Payment, PaymentWithBilling, Plan, PlanCode, Quote } from "../../types/billing";
+import type { BillingSummary, EarlyAccessInvite, Payment, PaymentWithBilling, Plan, PlanCode, Quote } from "../../types/billing";
 
 // ------------------------------------------------------------------
 // Plans and M-Pesa payments (backend app "billing", docs/PAYMENTS.md)
@@ -17,6 +17,14 @@ export const getQuote = async (plan: PlanCode, phone: string): Promise<Quote> =>
 /** "Skip for now": the plan runs free for a few days, once per owner. */
 export const startTrial = async (plan: PlanCode): Promise<BillingSummary> =>
     (await backendClient.post<BillingSummary>("billing/trial/", { plan })).data;
+
+/** Whether an early access link still works (public). */
+export const getEarlyAccessInvite = async (code: string): Promise<EarlyAccessInvite> =>
+    (await backendClient.get<EarlyAccessInvite>(`billing/early-access/${encodeURIComponent(code)}/`)).data;
+
+/** The signed-in owner joins early access with a link: every feature, nothing to pay. */
+export const claimEarlyAccess = async (code: string): Promise<BillingSummary> =>
+    (await backendClient.post<BillingSummary>("billing/early-access/claim/", { code })).data;
 
 export interface CheckoutPayload {
     plan: PlanCode;

@@ -11,7 +11,8 @@ export interface Plan {
     first_month_price: number | null;
 }
 
-export type SubscriptionState = "none" | "unpaid" | "trial" | "active" | "grace" | "expired";
+/** "early_access": given by the Velora team, every feature and nothing to pay. */
+export type SubscriptionState = "none" | "unpaid" | "trial" | "active" | "grace" | "expired" | "early_access";
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled" | "expired";
 
@@ -48,6 +49,21 @@ export interface BillingSummary {
     /** The owner's own number in M-Pesa form (2547...), or "". */
     phone: string;
     payments?: Payment[];
+    /** Early access from the Velora team: every feature, nothing to pay. */
+    early_access?: boolean;
+    /** When early access ends, or null when it has no end date. */
+    early_access_until?: string | null;
+}
+
+/** What the public page of an early access link is told about it. */
+export interface EarlyAccessInvite {
+    valid: boolean;
+    /** "ok", or why it can't be used: not_found, revoked, expired, used_up. */
+    code: string;
+    detail: string;
+    expires_at: string | null;
+    /** Days of early access each owner gets from joining, or null for no end date. */
+    access_days: number | null;
 }
 
 export interface Quote {

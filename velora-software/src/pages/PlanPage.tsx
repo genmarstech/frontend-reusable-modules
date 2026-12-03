@@ -9,6 +9,7 @@ import { PlanCards } from "../components/PlanCards";
 import { PageLoading } from "../components/ui";
 import { useAuth } from "../context/auth-context";
 import { getSubscription, startTrial } from "../lib/api/billing";
+import { claimPendingEarlyAccess } from "../lib/earlyAccess";
 import { handleApiError } from "../lib/api/handleErrors";
 import { daysUntil, formatDate, formatKes, usePlans } from "../lib/plans";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -17,6 +18,20 @@ import type { BillingSummary, PlanCode } from "../types/billing";
 const PLAN_CODES = ["basic", "standard", "premium"];
 
 function Heading({ billing }: { billing: BillingSummary }) {
+    if (billing.state === "early_access") {
+        return (
+            <>
+                <h1>
+                    Early <em>access.</em>
+                </h1>
+                <p>
+                    You have every Velora feature with nothing to pay
+                    {billing.early_access_until ? `, until ${formatDate(billing.early_access_until)}` : ""}. You can still
+                    choose a plan for when it ends.
+                </p>
+            </>
+        );
+    }
     if (billing.state === "trial") {
         const left = daysUntil(billing.trial_until);
         return (
@@ -96,9 +111,15 @@ function PlanPage() {
 
     useEffect(() => {
         let active = true;
-        getSubscription()
+        // Signed up through an early access link: nothing to choose or pay.
+        claimPendingEarlyAccess()
+            .then((claimed) => claimed || getSubscription())
             .then((data) => {
                 if (!active) return;
+                if (data.state === "early_access" && !data.businesses) {
+                    navigate("/onboarding/business", { replace: true });
+                    return;
+                }
                 setBilling(data);
                 setSelected((s) => s || (data.plan?.code ?? null));
             })
@@ -106,7 +127,7 @@ function PlanPage() {
         return () => {
             active = false;
         };
-    }, []);
+    }, [navigate]);
 
     const choose = (code: PlanCode) => {
         setSelected(code);
