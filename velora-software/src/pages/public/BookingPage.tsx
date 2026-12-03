@@ -39,6 +39,7 @@ import { Alert, Field, PageLoading } from "../../components/ui";
 import { LostArt, SuccessArt } from "../../components/Illustrations";
 import { BookingOrnament } from "../../components/CategoryArt";
 import { BookingFooter, BookingShell, BookingTrust } from "../../components/BookingShell";
+import { WorkGallery } from "../../components/WorkGallery";
 import { contactLinks, serviceLook } from "../../lib/bookingLook";
 import { artThemeFor } from "../../lib/artTheme";
 import StatusPage from "../../components/StatusPage";
@@ -451,13 +452,27 @@ function BookingPage() {
 
     const scrollToCard = () => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
+    const work = business.work || [];
+    // "Book this" under a photo: pick its service and go straight to choosing a time.
+    const bookFromPhoto = (serviceId: number) => {
+        const s = business.services.find((x) => x.id === serviceId);
+        if (!s || s.bookable === false) return;
+        continueFrom(s);
+        requestAnimationFrame(scrollToCard);
+    };
+
     return (
         <BookingShell
             business={shell}
             chip={<><CalendarDays size={15} /> Book your appointment{categoryLabel ? ` · ${categoryLabel}` : ""}</>}
             intro={business.business_description || `Book your favourite ${categoryLabel ? categoryLabel.toLowerCase() + " " : ""}service in just a few clicks.`}
             note={account && <><UserRound size={14} /> Welcome back, {account.first_name}</>}
-            links={<button type="button" onClick={() => { if (step !== "done") setStep("service"); scrollToCard(); }}>Our services</button>}
+            links={
+                <>
+                    <button type="button" onClick={() => { if (step !== "done") setStep("service"); scrollToCard(); }}>Our services</button>
+                    {work.length > 0 && <a href="#our-work">Our work</a>}
+                </>
+            }
             account={
                 <>
                     {business.chat_links?.whatsapp && (
@@ -855,6 +870,13 @@ function BookingPage() {
                         <button type="button" className="v-btn" onClick={() => continueFrom(service)}>Continue <ArrowRight size={16} /></button>
                     </div>
                 )}
+
+                <WorkGallery
+                    businessName={business.business_name}
+                    photos={work}
+                    canBook={(id) => !closed && step !== "done" && business.services.some((s) => s.id === id && s.bookable !== false)}
+                    onBook={bookFromPhoto}
+                />
 
                 <BookingTrust businessName={business.business_name} changeHours={business.policy.cancellation_window_hours} />
                 <BookingFooter business={shell} />

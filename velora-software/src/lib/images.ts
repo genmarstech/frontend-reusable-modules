@@ -22,14 +22,27 @@ function loadImage(file: File): Promise<HTMLImageElement> {
     });
 }
 
-export async function shrinkLogo(file: File): Promise<File> {
+export function shrinkLogo(file: File): Promise<File> {
+    return shrinkImage(file, LOGO_MAX_SIDE, KEEP_AS_IS_BYTES, true);
+}
+
+/**
+ * Work photos are shown up to full screen, so they keep more pixels than a logo. Always
+ * re-encoded (when the browser can), which also drops the camera's location data; the
+ * server re-encodes again as a backstop.
+ */
+export function shrinkPhoto(file: File): Promise<File> {
+    return shrinkImage(file, 2000, 0, false);
+}
+
+async function shrinkImage(file: File, maxSide: number, keepBytes: number, allowAlpha: boolean): Promise<File> {
     if (file.type === "image/svg+xml" || file.type === "image/gif") return file;
     try {
         const img = await loadImage(file);
         const longest = Math.max(img.naturalWidth, img.naturalHeight);
-        if (longest <= LOGO_MAX_SIDE && file.size <= KEEP_AS_IS_BYTES) return file;
+        if (longest <= maxSide && file.size <= keepBytes) return file;
 
-        const scale = Math.min(1, LOGO_MAX_SIDE / longest);
+        const scale = Math.min(1, maxSide / longest);
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
         canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -39,14 +52,20 @@ export async function shrinkLogo(file: File): Promise<File> {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         // PNG and WebP may be transparent; photos become JPEG.
-        const keepAlpha = file.type === "image/png" || file.type === "image/webp";
+        const keepAlpha = allowAlpha && (file.type === "image/png" || file.type === "image/webp");
         const type = keepAlpha ? "image/png" : "image/jpeg";
+        if (!keepAlpha) {
+            // Transparent areas become white, not black, in a JPEG.
+            ctx.globalCompositeOperation = "destination-over";
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         const blob = await new Promise<Blob | null>((resolve) =>
             canvas.toBlob(resolve, type, 0.85)
         );
         if (!blob || blob.size >= file.size) return file;
 
-        const stem = file.name.replace(/\.[^.]+$/, "") || "logo";
+        const stem = file.name.replace(/\.[^.]+$/, "") || "photo";
         return new File([blob], `${stem}.${keepAlpha ? "png" : "jpg"}`, { type });
     } catch {
         return file;

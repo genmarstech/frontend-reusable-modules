@@ -7,6 +7,7 @@ import {
     MessagesArt,
     MpesaArt,
     PhoneBookingArt,
+    ProfileTipArt,
     ServicesArt,
     SuccessArt,
     TeamArt,
@@ -74,6 +75,15 @@ function steps(firstName: string): Step[] {
             art: <InsightsArt />,
             page: "analytics",
             action: "View analytics",
+        },
+        {
+            eyebrow: "Our work",
+            title: "Show customers what you do",
+            body: "Post photos of your best work on the Our work page. They appear on your booking page, and a photo linked to a service gets its own Book this button.",
+            points: ["Newest first, in the order you choose", "Link a photo to a service", "Hide a photo any time"],
+            art: <ProfileTipArt />,
+            page: "work",
+            action: "Add your work",
         },
         {
             eyebrow: "Tips as you go",

@@ -31,6 +31,7 @@ const DashboardLayout = lazy(() => import("../pages/dashboard/DashboardLayout"))
 const BookingsPage = lazy(() => import("../pages/dashboard/BookingsPage"))
 const CustomersPage = lazy(() => import("../pages/dashboard/CustomersPage"))
 const ServicesPage = lazy(() => import("../pages/dashboard/ServicesPage"))
+const WorkPage = lazy(() => import("../pages/dashboard/WorkPage"))
 const TeamPage = lazy(() => import("../pages/dashboard/TeamPage"))
 const SchedulePage = lazy(() => import("../pages/dashboard/SchedulePage"))
 const NotificationsPage = lazy(() => import("../pages/dashboard/NotificationsPage"))
@@ -103,6 +104,7 @@ function DefaultRoutes() {
           <Route path="bookings" element={<BookingsPage />} />
           <Route path="customers" element={<CustomersPage />} />
           <Route path="services" element={<ServicesPage />} />
+          <Route path="work" element={<WorkPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="schedule" element={<SchedulePage />} />
           <Route path="channels" element={<ChannelsPage />} />

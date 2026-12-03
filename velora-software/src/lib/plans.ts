@@ -9,9 +9,9 @@ import type { BillingSummary, Plan } from "../types/billing";
  * the server.
  */
 export const FALLBACK_PLANS: Plan[] = [
-    { code: "basic", name: "Basic", price: 400, max_businesses: 2, max_staff_per_business: 5, first_month_price: null },
-    { code: "standard", name: "Standard", price: 750, max_businesses: 5, max_staff_per_business: 15, first_month_price: 350 },
-    { code: "premium", name: "Premium", price: 1000, max_businesses: 10, max_staff_per_business: 30, first_month_price: 350 },
+    { code: "basic", name: "Basic", price: 400, max_businesses: 2, max_staff_per_business: 5, first_month_price: null, max_work_photos_per_business: 30 },
+    { code: "standard", name: "Standard", price: 750, max_businesses: 5, max_staff_per_business: 15, first_month_price: 350, max_work_photos_per_business: 60 },
+    { code: "premium", name: "Premium", price: 1000, max_businesses: 10, max_staff_per_business: 30, first_month_price: 350, max_work_photos_per_business: 120 },
 ];
 
 /** One line on who each plan suits, from the pricing doc. */
