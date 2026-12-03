@@ -9,6 +9,7 @@ import {
     CreditCard,
     ExternalLink,
     LayoutGrid,
+    LifeBuoy,
     Link2,
     LogOut,
     Megaphone,
@@ -45,7 +46,7 @@ import type { DashboardContext } from "./dashboard-context";
 import { Avatar, PageLoading, Spinner } from "../../components/ui";
 import { BudSprig } from "../../components/Decor";
 import { formatDateTime, timeAgo } from "../../lib/format";
-import { SITE } from "../../lib/site";
+import { SUPPORT, supportTelHref } from "../../lib/support";
 import { Logo } from "../../components/Brand";
 import { LostArt } from "../../components/Illustrations";
 import StatusPage from "../../components/StatusPage";
@@ -355,21 +356,16 @@ function DashboardLayout() {
                     <div className="v-help-card">
                         <BudSprig />
                         <strong>Need help?</strong>
-                        {SITE.contactEmail ? (
-                            <>
-                                <p>Our support team is here for you.</p>
-                                <a className="v-btn v-btn-pill v-btn-small" href={`mailto:${SITE.contactEmail}`}>
-                                    Contact support
-                                </a>
-                            </>
-                        ) : (
-                            <>
-                                <p>See how Velora fits your day, step by step.</p>
-                                <Link className="v-btn v-btn-pill v-btn-small" to="/how-it-works">
-                                    How it works
-                                </Link>
-                            </>
-                        )}
+                        <p>
+                            Call or WhatsApp us on{" "}
+                            <a className="v-help-phone" href={supportTelHref}>
+                                {SUPPORT.phoneDisplay}
+                            </a>
+                            , or watch the tutorials.
+                        </p>
+                        <Link className="v-btn v-btn-pill v-btn-small" to="/help">
+                            Get help
+                        </Link>
                     </div>
                     <button type="button" className="v-logout" onClick={handleLogout}>
                         <LogOut size={17} aria-hidden="true" /> Log out
@@ -554,6 +550,9 @@ function AccountActions({
                     </Link>
                     <Link className="v-popover-link" to="/businesses" role="menuitem" onClick={() => setOpen(null)}>
                         <Users size={15} /> Switch business
+                    </Link>
+                    <Link className="v-popover-link" to="/help" role="menuitem" onClick={() => setOpen(null)}>
+                        <LifeBuoy size={15} /> Get help
                     </Link>
                     <Link className="v-popover-link" to="/whats-new" role="menuitem" onClick={() => setOpen(null)}>
                         <Megaphone size={15} /> What’s new <small className="v-popover-version">{APP_VERSION}</small>

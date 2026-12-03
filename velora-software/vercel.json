@@ -30,6 +30,7 @@
     {"source": "/pricing", "destination": "/pricing.html"},
     {"source": "/about", "destination": "/about.html"},
     {"source": "/whats-new", "destination": "/whats-new.html"},
+    {"source": "/help", "destination": "/help.html"},
     {"source": "/salon", "destination": "/salon.html"},
     {"source": "/barber", "destination": "/barber.html"},
     {"source": "/spa", "destination": "/spa.html"},
