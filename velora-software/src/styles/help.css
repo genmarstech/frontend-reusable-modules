@@ -1,0 +1,334 @@
+/* Get help page (/help): contact cards, tutorial videos and quick guides.
+   Uses the public-site tokens from marketing-refresh.css. */
+
+.help-intro {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 60px;
+  text-align: left;
+}
+
+.help-intro .page-intro-text p {
+  margin: 0;
+}
+
+.help-contact {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+
+.help-contact-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--velora-border);
+  border-radius: 22px;
+  background: var(--velora-card);
+  box-shadow: var(--velora-shadow);
+  color: var(--velora-dark);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.help-contact-card:hover,
+.help-contact-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #cfd8cb;
+  box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 18px 40px rgba(29, 40, 34, .1);
+}
+
+.help-contact-card > svg {
+  color: var(--velora-green);
+}
+
+.help-contact-card small {
+  display: block;
+  color: #7a8178;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.help-contact-card strong {
+  display: block;
+  margin-top: 2px;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.help-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--velora-green-dark);
+  color: #f7f4ee;
+}
+
+.help-contact-icon.is-whatsapp {
+  background: #e7efe4;
+  color: var(--velora-green-dark);
+}
+
+.help-contact-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.help-contact-link {
+  justify-self: center;
+  color: var(--velora-green-dark);
+  font-size: 14px;
+}
+
+/* ---------- Tutorials ---------- */
+
+.help-section {
+  scroll-margin-top: 100px;
+}
+
+.help-tutorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 36px;
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px;
+  border: 1px solid var(--velora-border);
+  border-radius: 28px;
+  background: var(--velora-card);
+  box-shadow: var(--velora-shadow);
+}
+
+.help-video-frame {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #3e5948;
+  aspect-ratio: 16 / 9;
+}
+
+.help-tutorial.is-tall .help-video-frame {
+  aspect-ratio: 9 / 16;
+  max-height: 78vh;
+  margin: 0 auto;
+}
+
+.help-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #3e5948;
+}
+
+.help-tutorial-text {
+  padding: 8px 8px 8px 0;
+}
+
+.help-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--velora-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.help-tutorial-text h3 {
+  margin: 10px 0 8px;
+  color: var(--velora-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.help-tutorial-text > p {
+  margin: 0 0 18px;
+  color: #6f766e;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.help-chapters {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-chapters button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #3c4740;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-chapters button:hover,
+.help-chapters button:focus-visible {
+  background: #f1efe7;
+}
+
+.help-chapters button.is-current {
+  background: #e7efe4;
+  color: var(--velora-green-dark);
+  font-weight: 600;
+}
+
+.help-chapters time {
+  flex: none;
+  width: 34px;
+  color: var(--velora-green);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- Guides ---------- */
+
+.help-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.help-guide {
+  border: 1px solid var(--velora-border);
+  border-radius: 20px;
+  background: var(--velora-card);
+  box-shadow: var(--velora-shadow);
+}
+
+.help-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  color: var(--velora-dark);
+  font-size: 16px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.help-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-guide summary svg {
+  flex: none;
+  color: var(--velora-green);
+  transition: transform .2s ease;
+}
+
+.help-guide[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.help-guide ol {
+  margin: 0;
+  padding: 0 24px 22px 44px;
+  color: #5f665e;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.help-guide li + li {
+  margin-top: 6px;
+}
+
+.help-guide li::marker {
+  color: var(--velora-green);
+  font-weight: 600;
+}
+
+.help-more {
+  max-width: 1240px;
+  margin: 28px auto 0;
+  color: #6f766e;
+  font-size: 15px;
+  text-align: center;
+}
+
+.help-more a {
+  color: var(--velora-green-dark);
+  font-weight: 600;
+}
+
+/* Dashboard sidebar help card: the phone number is tappable. */
+.v-help-phone {
+  color: var(--v-ink, #26332c);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .help-intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .help-tutorial {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .help-tutorial-text {
+    padding: 0 6px 6px;
+  }
+
+  .help-guides {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .help-contact-card {
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .help-contact-card strong {
+    font-size: 22px;
+  }
+
+  .help-tutorial {
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  .help-tutorial-text h3 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-contact-card,
+  .help-guide summary svg {
+    transition: none;
+  }
+}
