@@ -16,10 +16,11 @@ import {
     type BookingAction,
 } from "../../lib/api/bookings";
 import { handleApiError, fieldErrorsFrom } from "../../lib/api/handleErrors";
-import { formatDateTime, formatMoney, formatTime, todayIn, messageStatus, CHANNEL_LABELS, RECIPIENT_LABELS } from "../../lib/format";
+import { formatDateTime, formatMoney, formatTime, getDefaultClock, todayIn, messageStatus, CHANNEL_LABELS, RECIPIENT_LABELS } from "../../lib/format";
 import type { Booking, BookingEvent, Customer, NotificationLog, Slot } from "../../types/bookings";
 import { Alert, Field, Modal, StatusBadge, Spinner } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
+import SlotGroups from "../../components/SlotPicker";
 
 // ------------------------------------------------------------------
 // Slot picker
@@ -85,18 +86,13 @@ export function SlotPicker({
             ) : slots.length === 0 ? (
                 <p className="v-muted">No open times on this day. Try another date.</p>
             ) : (
-                <div className="v-slots">
-                    {slots.map((slot) => (
-                        <button
-                            type="button"
-                            key={slot.start}
-                            className={`v-slot ${value === slot.start ? "active" : ""}`}
-                            onClick={() => onChange(slot.start, slot.staff_ids)}
-                        >
-                            {slot.label}
-                        </button>
-                    ))}
-                </div>
+                <SlotGroups
+                    slots={slots}
+                    selected={value}
+                    onPick={(slot) => onChange(slot.start, slot.staff_ids)}
+                    timeZone={timeZone}
+                    clock={getDefaultClock()}
+                />
             )}
         </div>
     );

@@ -29,7 +29,9 @@ import { getCustomerSession, getMyBookings, logoutCustomer, registerCustomer } f
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import { businessJsonLd } from "../../lib/seo";
 import { SITE } from "../../lib/site";
-import { formatDayLabel, formatDateTime, formatMoney, todayIn } from "../../lib/format";
+import { formatDayLabel, formatMoney, formatWhen, todayIn, zoneLabel } from "../../lib/format";
+import SlotPicker, { ClockToggle } from "../../components/SlotPicker";
+import { useClock } from "../../lib/useClock";
 import type { PublicBooking, PublicBusiness, PublicService, Slot } from "../../types/bookings";
 import type { CustomerSession, FavouriteService } from "../../types/customers";
 import { CustomerAuthForm, type AuthMode } from "./CustomerAuth";
@@ -205,6 +207,7 @@ function BookingPage() {
     }, [business, businessRef, location.search, navigate]);
 
     const timeZone = business?.policy.timezone || "Africa/Nairobi";
+    const [clock, setClock] = useClock(business?.policy.time_format);
 
     const staffForService = useMemo(
         () => (business && service ? business.staff.filter((m) => !m.service_ids.length || m.service_ids.includes(service.id)) : []),
@@ -613,7 +616,10 @@ function BookingPage() {
                             {step === "time" && service && (
                                 <>
                                     <h2 className="bkx-title">Pick a date &amp; time</h2>
-                                    <p className="bkx-sub">{service.service_name}{staffName ? ` with ${staffName}` : ""} · times shown in {timeZone.replace("_", " ")}</p>
+                                    <p className="bkx-sub bkx-sub-clock">
+                                        <span>{service.service_name}{staffName ? ` with ${staffName}` : ""} · times are {business.business_name}'s local time ({zoneLabel(timeZone)})</span>
+                                        <ClockToggle clock={clock} onChange={setClock} />
+                                    </p>
                                     {days === null ? (
                                         <div className="v-loading"><Loader2 size={18} className="v-spin" /> Finding open days...</div>
                                     ) : (
@@ -664,13 +670,7 @@ function BookingPage() {
                                                     </div>
                                                 )
                                             ) : (
-                                                <div className="v-slots">
-                                                    {slots.map((s) => (
-                                                        <button key={s.start} type="button" className={`v-slot ${slot?.start === s.start ? "active" : ""}`} onClick={() => chooseSlot(s)}>
-                                                            {s.label}
-                                                        </button>
-                                                    ))}
-                                                </div>
+                                                <SlotPicker slots={slots} selected={slot?.start} onPick={chooseSlot} timeZone={timeZone} clock={clock} />
                                             )}
                                         </>
                                     )}
@@ -764,7 +764,7 @@ function BookingPage() {
                                     </p>
                                     <dl className="bk-summary" style={{ textAlign: "left" }}>
                                         <div><dt>Service</dt><dd>{booking.service_name}</dd></div>
-                                        <div><dt>When</dt><dd>{formatDateTime(booking.start, timeZone)}</dd></div>
+                                        <div><dt>When</dt><dd>{formatWhen(booking.start, timeZone, clock)}</dd></div>
                                         <div><dt>With</dt><dd>{booking.staff_name || "Our team"}</dd></div>
                                         <div><dt>Price</dt><dd>{formatMoney(booking.price)}</dd></div>
                                     </dl>
@@ -809,7 +809,7 @@ function BookingPage() {
                                 <dl className="bkx-sum-rows">
                                     <div>
                                         <dt>When?</dt>
-                                        <dd className={slot ? "" : "is-muted"}><CalendarDays size={16} /> {slot ? formatDateTime(slot.start, timeZone) : "Select date & time"}</dd>
+                                        <dd className={slot ? "" : "is-muted"}><CalendarDays size={16} /> {slot ? formatWhen(slot.start, timeZone, clock) : "Select date & time"}</dd>
                                     </div>
                                     {business.staff.length > 1 && (
                                         <div>

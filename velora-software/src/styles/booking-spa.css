@@ -868,3 +868,8 @@
 .staff-sched-stats dd { margin: 2px 0 0; color: var(--bkx-ink); font-family: "Playfair Display", serif; font-size: 26px; }
 .staff-sched-note { display: flex; gap: 9px; margin: 0 0 12px; color: var(--bkx-muted); font-size: 13px; line-height: 1.5; }
 .staff-sched-note svg { flex: none; margin-top: 2px; color: var(--bkx-sage-ink); }
+
+/* Open times grouped by part of the day, plus the 12/24-hour switch */
+.bkx .bkx-sub-clock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.bkx .v-slot-groups { gap: 18px; }
+.bkx .v-slot-group-title { color: var(--bkx-green, #26332c); }
