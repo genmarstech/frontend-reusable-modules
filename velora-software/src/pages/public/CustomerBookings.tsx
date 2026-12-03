@@ -5,7 +5,7 @@ import { ArrowRight, CalendarDays, History, LogOut, Phone, RotateCcw } from "luc
 import { getPublicBusiness, mediaUrl } from "../../lib/api/bookings";
 import { getCustomerSession, getMyBookings, joinBusiness, logoutCustomer } from "../../lib/api/customers";
 import { handleApiError } from "../../lib/api/handleErrors";
-import { formatDateTime, formatMoney } from "../../lib/format";
+import { formatMoney, formatWhen } from "../../lib/format";
 import type { PublicBusiness } from "../../types/bookings";
 import type { CustomerBooking, CustomerBookings as Bookings, CustomerSession } from "../../types/customers";
 import { Alert, EmptyState, PageLoading, StatusBadge } from "../../components/ui";
@@ -107,7 +107,7 @@ function CustomerBookings() {
                 <span className={`bkx-svc-icon tone-${look.tone}`}><Icon size={20} strokeWidth={1.6} /></span>
                 <div className="bkx-visit-text">
                     <strong>{b.service_name}</strong>
-                    <small><CalendarDays size={13} /> {formatDateTime(b.start, timeZone)}</small>
+                    <small><CalendarDays size={13} /> {formatWhen(b.start, timeZone, business.policy.time_format)}</small>
                     <small>{b.staff_name ? `with ${b.staff_name} · ` : ""}{formatMoney(b.price)}</small>
                 </div>
                 <div className="bkx-visit-side">

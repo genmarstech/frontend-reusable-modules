@@ -53,6 +53,7 @@ function StaffSchedule() {
     };
 
     const timeZone = data?.timezone || "Africa/Nairobi";
+    const clock = data?.time_format === "24h" ? "24h" : "12h";
     const groups = useMemo(() => {
         const byDay = new Map<string, StaffScheduleBooking[]>();
         for (const b of data?.bookings || []) {
@@ -134,9 +135,9 @@ function StaffSchedule() {
                                                 <li key={b.id} className={`bkx-visit ${done ? "is-past" : ""}`}>
                                                     <span className={`bkx-svc-icon tone-${look.tone}`}><Icon size={20} strokeWidth={1.6} /></span>
                                                     <div className="bkx-visit-text">
-                                                        <strong>{formatTime(b.start, timeZone)} · {b.service_name}</strong>
+                                                        <strong>{formatTime(b.start, timeZone, clock)} · {b.service_name}</strong>
                                                         <small>{b.customer_name}</small>
-                                                        <small><Clock size={13} /> {b.duration_minutes} min, until {formatTime(b.end, timeZone)}</small>
+                                                        <small><Clock size={13} /> {b.duration_minutes} min, until {formatTime(b.end, timeZone, clock)}</small>
                                                         {b.location && <small><MapPin size={13} /> {b.location}</small>}
                                                         {b.notes && <small><NotebookPen size={13} /> {b.notes}</small>}
                                                     </div>

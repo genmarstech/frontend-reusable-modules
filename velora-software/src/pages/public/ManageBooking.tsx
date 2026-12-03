@@ -27,7 +27,9 @@ import {
     updateManagedPreferences,
 } from "../../lib/api/bookings";
 import { handleApiError } from "../../lib/api/handleErrors";
-import { formatDateTime, formatDayLabel, formatMoney, formatTime, todayIn } from "../../lib/format";
+import { formatDateTime, formatDayLabel, formatMoney, formatTime, formatWhen, dayPeriod, todayIn, zoneLabel } from "../../lib/format";
+import SlotPicker, { ClockToggle } from "../../components/SlotPicker";
+import { useClock } from "../../lib/useClock";
 import type { PublicBooking, PublicBusiness, Slot } from "../../types/bookings";
 import { Alert, Field, PageLoading, StatusBadge } from "../../components/ui";
 import { BookingFooter, BookingShell } from "../../components/BookingShell";
@@ -53,6 +55,7 @@ function ManageBooking() {
 
     const [date, setDate] = useState("");
     const [slots, setSlots] = useState<Slot[] | null>(null);
+    const [clock, setClock] = useClock(booking?.policy?.time_format);
     const [newSlot, setNewSlot] = useState<Slot | null>(null);
     const [reason, setReason] = useState("");
     const [prefs, setPrefs] = useState<Record<string, boolean> | null>(null);
@@ -160,7 +163,7 @@ function ManageBooking() {
               ? "Thanks for visiting"
               : booking.status === "no_show"
                 ? "This booking was missed"
-                : `See you on ${new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date(booking.start))}`;
+                : `See you on ${new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date(booking.start))} at ${formatTime(booking.start, tz, clock)}`;
 
     return (
         <BookingShell
@@ -187,7 +190,7 @@ function ManageBooking() {
                         {booking.status === "held" && (
                             <Alert kind="info">
                                 Your slot is on hold until{" "}
-                                {booking.hold_expires_at ? formatTime(booking.hold_expires_at, tz) : "the deposit arrives"}. Pay the deposit of{" "}
+                                {booking.hold_expires_at ? formatTime(booking.hold_expires_at, tz, clock) : "the deposit arrives"}. Pay the deposit of{" "}
                                 {formatMoney(booking.deposit_amount)} to confirm it.
                             </Alert>
                         )}
@@ -200,7 +203,7 @@ function ManageBooking() {
                                 <p className="bkx-sub">
                                     {isOver
                                         ? `${booking.service_name} at ${booking.business_name}. Book again any time.`
-                                        : `${booking.service_name} at ${booking.business_name}, ${formatDateTime(booking.start, tz)}.`}
+                                        : `${booking.service_name} at ${booking.business_name}, ${formatWhen(booking.start, tz, clock)}.`}
                                 </p>
                                 {!isOver && (
                                     <div className="bkx-services bkx-actions-grid">
@@ -243,7 +246,10 @@ function ManageBooking() {
 
                         {mode === "reschedule" && (
                             <>
-                                <p className="bkx-sub">Times shown in {(tz || "Africa/Nairobi").replace("_", " ")}. Your current time stays booked until you move it.</p>
+                                <p className="bkx-sub bkx-sub-clock">
+                                    <span>Times are {booking.business_name}'s local time ({zoneLabel(tz)}). Your current time stays booked until you move it.</span>
+                                    <ClockToggle clock={clock} onChange={setClock} />
+                                </p>
                                 {days === null ? (
                                     <div className="v-loading"><Loader2 size={18} className="v-spin" /> Finding open days...</div>
                                 ) : (
@@ -269,11 +275,7 @@ function ManageBooking() {
                                         ) : slots.length === 0 ? (
                                             <p className="bkx-empty">No open times on this day. Try another day.</p>
                                         ) : (
-                                            <div className="v-slots">
-                                                {slots.map((s) => (
-                                                    <button key={s.start} type="button" className={`v-slot ${newSlot?.start === s.start ? "active" : ""}`} onClick={() => setNewSlot(s)}>{s.label}</button>
-                                                ))}
-                                            </div>
+                                            <SlotPicker slots={slots} selected={newSlot?.start} onPick={setNewSlot} timeZone={tz} clock={clock} />
                                         )}
                                     </>
                                 )}
@@ -285,7 +287,7 @@ function ManageBooking() {
                                         disabled={!newSlot || busy}
                                         onClick={() => newSlot && run(() => rescheduleManagedBooking(token, newSlot.start, booking.staff_id), "Your booking has been moved.")}
                                     >
-                                        {newSlot ? `Move to ${formatDayLabel(date)}, ${formatTime(newSlot.start, tz)}` : "Pick a time"}
+                                        {newSlot ? `Move to ${formatDayLabel(date)}, ${formatTime(newSlot.start, tz, clock)}` : "Pick a time"}
                                     </button>
                                 </div>
                             </>
@@ -294,7 +296,7 @@ function ManageBooking() {
                         {mode === "cancel" && (
                             <>
                                 <p className="bkx-sub">
-                                    Your {booking.service_name} on {formatDateTime(booking.start, tz)} will be cancelled and the time freed up.
+                                    Your {booking.service_name} on {formatWhen(booking.start, tz, clock)} will be cancelled and the time freed up.
                                     {Number(booking.cancellation_fee) > 0 && ` A fee of ${formatMoney(booking.cancellation_fee)} applies.`}
                                 </p>
                                 <div className="v-form-grid">
@@ -365,9 +367,9 @@ function ManageBooking() {
                         <dl className="bkx-sum-rows">
                             <div>
                                 <dt>When?</dt>
-                                <dd className={mode === "reschedule" && newSlot ? "is-struck" : ""}><CalendarDays size={16} /> {formatDateTime(booking.start, tz)} – {formatTime(booking.end, tz)}</dd>
+                                <dd className={mode === "reschedule" && newSlot ? "is-struck" : ""}><CalendarDays size={16} /> {formatDateTime(booking.start, tz, clock)} – {formatTime(booking.end, tz, clock)} · {dayPeriod(booking.start, tz)}</dd>
                                 {mode === "reschedule" && newSlot && (
-                                    <dd className="is-new"><ArrowRight size={16} /> {formatDayLabel(date)}, {formatTime(newSlot.start, tz)}</dd>
+                                    <dd className="is-new"><ArrowRight size={16} /> {formatDayLabel(date)}, {formatTime(newSlot.start, tz, clock)} · {dayPeriod(newSlot.start, tz)}</dd>
                                 )}
                             </div>
                             <div>

@@ -80,13 +80,17 @@ export interface BookingEvent {
 export interface Slot {
     start: string;
     end: string;
+    /** Already in the business's clock format, e.g. "2:30 PM" or "14:30". */
     label: string;
+    /** "morning" | "afternoon" | "evening" | "night", on the business's clock. */
+    period?: string;
     staff_ids: number[];
 }
 
 export interface AvailabilityResponse {
     date: string;
     timezone: string;
+    time_format?: "12h" | "24h";
     slots: Slot[];
 }
 
@@ -116,6 +120,8 @@ export interface Customer {
 export interface BookingPolicy {
     business: number;
     timezone: string;
+    /** How times are written for customers and in the dashboard. */
+    time_format: "12h" | "24h";
     slot_interval_minutes: number;
     min_notice_minutes: number;
     max_advance_days: number;
@@ -328,6 +334,7 @@ export interface PublicBusiness {
     chat_links?: { whatsapp?: string };
     policy: {
         timezone: string;
+        time_format?: "12h" | "24h";
         max_advance_days: number;
         min_notice_minutes: number;
         cancellation_window_hours: number;
@@ -371,6 +378,7 @@ export interface PublicBooking {
         reschedule_window_hours: number;
         max_reschedules: number;
         timezone: string;
+        time_format?: "12h" | "24h";
         policy_notes: string;
     };
 }
@@ -485,6 +493,7 @@ export interface StaffSchedule {
     business_logo: string | null;
     business_category: string;
     timezone: string;
+    time_format?: "12h" | "24h";
     today: string;
     whatsapp_alerts: boolean;
     bookings: StaffScheduleBooking[];
