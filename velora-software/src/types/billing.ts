@@ -9,6 +9,8 @@ export interface Plan {
     max_staff_per_business: number;
     /** KES for a new owner's first month, or null when the plan has no offer. */
     first_month_price: number | null;
+    /** Photos each business can show in "Our work" (older servers leave it out). */
+    max_work_photos_per_business?: number;
 }
 
 /** "early_access": given by the Velora team, every feature and nothing to pay. */

@@ -1,3 +1,4 @@
+import type { PublicWorkPhoto } from "./work";
 export type BookingStatus =
     | "pending"
     | "held"
@@ -326,6 +327,8 @@ export interface PublicBusiness {
     accepting_bookings?: boolean;
     /** Book in a chat app instead: {"whatsapp": "https://wa.me/..."} when the business is on it. */
     chat_links?: { whatsapp?: string };
+    /** "Our work": photos the business chose to show, in their order. */
+    work?: PublicWorkPhoto[];
     policy: {
         timezone: string;
         max_advance_days: number;

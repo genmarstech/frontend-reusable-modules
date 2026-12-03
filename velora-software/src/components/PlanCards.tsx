@@ -16,7 +16,9 @@ const EVERY_PLAN = [
 
 function planLimits(plan: Plan): string[] {
     const businesses = plan.max_businesses === 1 ? "1 business" : `Up to ${plan.max_businesses} businesses`;
-    return [businesses, `Up to ${plan.max_staff_per_business} team members per business`];
+    const lines = [businesses, `Up to ${plan.max_staff_per_business} team members per business`];
+    if (plan.max_work_photos_per_business) lines.push(`${plan.max_work_photos_per_business} work photos on each booking page`);
+    return lines;
 }
 
 /**
