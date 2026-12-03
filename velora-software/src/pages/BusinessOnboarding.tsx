@@ -13,7 +13,18 @@ import {
     createBusiness,
     createService,
     createStaff,
+    getBusinessStaff,
+    getServices,
 } from "../lib/api/auth";
+import {
+    dataUrlToFile,
+    discardOnboarding,
+    fileToDataUrl,
+    finishOnboarding as markOnboardingFinished,
+    getOnboarding,
+    saveOnboarding,
+    type OnboardingDraft,
+} from "../lib/api/onboarding";
 
 import "./BusinessOnboarding.css";
 import { shrinkLogo } from "../lib/images";
@@ -85,7 +96,6 @@ function getApiErrors(data: unknown): FieldErrors {
     return errors;
 }
 
-
 function newRequestId(): string {
     if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
         return crypto.randomUUID();
@@ -146,6 +156,118 @@ function BusinessOnboarding() {
 
     const displayName = user?.name || "User";
 
+    // --------------------------------------------------
+    // PICK UP WHERE THEY LEFT OFF
+    // --------------------------------------------------
+    // The step, the business and anything typed but not yet saved are kept on the
+    // server as they go, so closing the tab, logging out or switching devices
+    // brings them back here, on the same step, with the boxes filled in.
+
+    const [restoring, setRestoring] = useState<boolean>(true);
+    const [resumed, setResumed] = useState<boolean>(false);
+    // The picked logo, shrunk, as a data URL: kept in the draft until the business exists.
+    const [logoDataUrl, setLogoDataUrl] = useState<string>("");
+    const finished = useRef<boolean>(false);
+    const saveTimer = useRef<number | undefined>(undefined);
+
+    useEffect(() => {
+        if (!user) return;
+        let active = true;
+        (async () => {
+            try {
+                const progress = await getOnboarding();
+                if (!active || !progress.active) return;
+                const draft = progress.draft || {};
+                const saved = draft.business;
+                if (saved) {
+                    const { logo, logo_name, creation_request_id, ...fields } = saved;
+                    setFormData((prev) => ({ ...prev, ...fields, business_logo: prev.business_logo }));
+                    if (creation_request_id) creationRequestId.current = creation_request_id;
+                    if (logo) {
+                        try {
+                            const file = await dataUrlToFile(logo, logo_name || "logo.jpg");
+                            if (!active) return;
+                            setFormData((prev) => ({ ...prev, business_logo: file }));
+                            setLogoPreview(URL.createObjectURL(file));
+                            setLogoDataUrl(logo);
+                        } catch {
+                            // An unreadable saved logo: they can pick it again.
+                        }
+                    }
+                }
+                if (draft.service) setServiceForm({ ...initialServiceForm, ...draft.service } as ServiceFormData);
+                if (draft.staff) setStaffForm({ ...initialStaffForm, ...draft.staff } as StaffFormData);
+                if (progress.business) {
+                    const [savedServices, savedStaff] = await Promise.all([
+                        getServices(progress.business.id).catch(() => [] as Service[]),
+                        getBusinessStaff(progress.business.id).catch(() => [] as Staff[]),
+                    ]);
+                    if (!active) return;
+                    setBusiness(progress.business);
+                    setServices(savedServices);
+                    setStaff(savedStaff);
+                    setStep(progress.step);
+                }
+                setResumed(true);
+            } catch (err) {
+                // No saved progress (or an older server): start fresh.
+                console.warn("Could not load set-up progress:", err);
+            } finally {
+                if (active) setRestoring(false);
+            }
+        })();
+        return () => {
+            active = false;
+        };
+    }, [user]);
+
+    useEffect(() => {
+        if (restoring || finished.current || !user) return;
+        const { business_logo: _file, ...businessFields } = formData;
+        void _file;
+        const typedProfile = Object.entries(businessFields).some(
+            ([k, v]) => v !== initialBusinessForm[k as keyof BusinessFormData]
+        ) || Boolean(logoDataUrl);
+        // Nothing typed yet on a fresh start: no need to remember anything.
+        if (step === 1 && !business && !typedProfile) return;
+
+        const draft: OnboardingDraft = {};
+        if (!business) {
+            draft.business = {
+                ...businessFields,
+                creation_request_id: creationRequestId.current,
+                ...(logoDataUrl
+                    ? { logo: logoDataUrl, logo_name: formData.business_logo?.name || "logo.jpg" }
+                    : {}),
+            };
+        }
+        if (serviceForm.service_name || serviceForm.service_description || serviceForm.price) {
+            draft.service = { ...serviceForm };
+        }
+        if (staffForm.staff_name || staffForm.staff_email || staffForm.id_number) {
+            draft.staff = { ...staffForm };
+        }
+
+        window.clearTimeout(saveTimer.current);
+        saveTimer.current = window.setTimeout(() => {
+            if (finished.current) return;
+            saveOnboarding({ step, business: business?.id ?? null, draft }).catch((err) =>
+                console.warn("Could not save set-up progress:", err)
+            );
+        }, 700);
+        return () => window.clearTimeout(saveTimer.current);
+    }, [restoring, user, step, business, formData, logoDataUrl, serviceForm, staffForm]);
+
+    const startOver = () => {
+        window.clearTimeout(saveTimer.current);
+        discardOnboarding().catch(() => undefined);
+        creationRequestId.current = newRequestId();
+        setFormData(initialBusinessForm);
+        setLogoPreview(null);
+        setLogoDataUrl("");
+        setResumed(false);
+    };
+
     useEffect(() => {
         return () => {
             if (logoPreview) {
@@ -199,6 +321,14 @@ function BusinessOnboarding() {
         }));
 
         setLogoPreview(URL.createObjectURL(file));
+
+        // Keep a small copy in the saved draft, so the logo is still there if the
+        // tab closes before "Create business".
+        setLogoDataUrl("");
+        shrinkLogo(file)
+            .then(fileToDataUrl)
+            .then((url) => setLogoDataUrl(url.length < 400_000 ? url : ""))
+            .catch(() => setLogoDataUrl(""));
 
         setFieldErrors((prev) => ({
             ...prev,
@@ -506,8 +636,13 @@ function BusinessOnboarding() {
         setStep(4);
     };
 
-    const finishOnboarding = () => {
+    const finishOnboarding = async () => {
         if (!business?.id) return;
+        finished.current = true;
+        window.clearTimeout(saveTimer.current);
+        await markOnboardingFinished().catch((err) =>
+            console.warn("Could not mark set-up as finished:", err)
+        );
         navigate(`/dashboard/${business.slug || business.id}/overview`, { replace: true });
     };
 
@@ -515,7 +650,7 @@ function BusinessOnboarding() {
     // AUTHENTICATION CHECKS
     // --------------------------------------------------
 
-    if (loading) {
+    if (loading || (user && restoring)) {
         return (
             <div className="onboarding-loading">
                 <div className="onboarding-spinner" />
@@ -601,6 +736,22 @@ function BusinessOnboarding() {
                             ? `Add the people who will help run ${business?.business_name}. You can also add more staff later from your dashboard.`
                             : `Customers can only book when you are open. Check the days and times below and save them to open your booking link.`}
                     </p>
+
+                    {resumed && (
+                        <div className="onboarding-resumed" role="status">
+                            <p>
+                                <strong>Welcome back.</strong>{" "}
+                                {step === 1
+                                    ? "We kept what you typed, so you can carry on."
+                                    : `${business?.business_name ?? "Your business"} is saved. Carry on from step ${step}.`}
+                            </p>
+                            {step === 1 && (
+                                <button type="button" onClick={startOver}>
+                                    Start over
+                                </button>
+                            )}
+                        </div>
+                    )}
                 </div>
 
                 {/* PROGRESS */}
