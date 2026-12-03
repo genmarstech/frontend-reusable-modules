@@ -3,6 +3,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "../context/auth-context";
 import { BillingContext } from "../context/billing-context";
 import { getSubscription } from "../lib/api/billing";
+import { claimPendingEarlyAccess } from "../lib/earlyAccess";
 import { handleApiError } from "../lib/api/handleErrors";
 import type { BillingSummary } from "../types/billing";
 import { PageLoading } from "./ui";
@@ -31,7 +32,9 @@ function SubscribedRoute() {
     useEffect(() => {
         if (!userId) return;
         let active = true;
-        getSubscription()
+        // An early access link opened before logging in is used here, before the plan check.
+        claimPendingEarlyAccess()
+            .then((claimed) => claimed || getSubscription())
             .then((data) => active && setBilling(data))
             .catch((err) => active && setFailed(handleApiError(err).message));
         return () => {

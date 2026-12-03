@@ -13,6 +13,7 @@ const HowItWorks = lazy(() => import("../pages/marketing/HowItWorks"))
 const About = lazy(() => import("../pages/marketing/About"))
 const Pricing = lazy(() => import("../pages/marketing/Pricing"))
 const CategoryLanding = lazy(() => import("../pages/marketing/CategoryLanding"))
+const EarlyAccess = lazy(() => import("../pages/marketing/EarlyAccess"))
 const Help = lazy(() => import("../pages/marketing/Help"))
 const WhatsNew = lazy(() => import("../pages/marketing/WhatsNew"))
 const EmailPreferences = lazy(() => import("../pages/EmailPreferences"))
@@ -57,6 +58,8 @@ function DefaultRoutes() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
         <Route path="/whats-new" element={<WhatsNew />} />
+        {/* Sign-up links from the Velora team: every feature, nothing to pay */}
+        <Route path="/early-access/:code" element={<EarlyAccess />} />
         <Route path="/help" element={<Help />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />

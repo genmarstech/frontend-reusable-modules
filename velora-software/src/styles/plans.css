@@ -783,3 +783,31 @@
         flex-wrap: wrap;
     }
 }
+
+/* "Early access" in the workspace: the house eyebrow (hairline rule, small caps), no pill. */
+.v-early-access {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: var(--v-primary, #627c69);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    cursor: default;
+}
+
+.v-early-access::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.v-early-access-sidebar {
+    margin: -6px 10px 12px;
+}
