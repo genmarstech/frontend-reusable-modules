@@ -25,7 +25,7 @@ export const CATEGORY_SLUGS = [
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 
-/** Other spellings people may type. Each redirects to its main link. */
+/** Other spellings people may type. Each redirects to its main link (a 308 in vercel.json; the build checks it). */
 export const CATEGORY_ALIASES: Record<string, CategorySlug> = {
     salons: "salon",
     hair: "salon",

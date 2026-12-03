@@ -1,4 +1,28 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    {"source": "/salons", "destination": "/salon", "permanent": true},
+    {"source": "/hair", "destination": "/salon", "permanent": true},
+    {"source": "/barbers", "destination": "/barber", "permanent": true},
+    {"source": "/barbershop", "destination": "/barber", "permanent": true},
+    {"source": "/kinyozi", "destination": "/barber", "permanent": true},
+    {"source": "/spas", "destination": "/spa", "permanent": true},
+    {"source": "/wellness", "destination": "/spa", "permanent": true},
+    {"source": "/beauty-clinic", "destination": "/clinic", "permanent": true},
+    {"source": "/skin", "destination": "/clinic", "permanent": true},
+    {"source": "/aesthetics", "destination": "/clinic", "permanent": true},
+    {"source": "/nail", "destination": "/nails", "permanent": true},
+    {"source": "/make-up", "destination": "/makeup", "permanent": true},
+    {"source": "/mua", "destination": "/makeup", "permanent": true},
+    {"source": "/lash", "destination": "/lashes", "permanent": true},
+    {"source": "/braiding", "destination": "/braids", "permanent": true},
+    {"source": "/braider", "destination": "/braids", "permanent": true},
+    {"source": "/tattoos", "destination": "/tattoo", "permanent": true},
+    {"source": "/ink", "destination": "/tattoo", "permanent": true},
+    {"source": "/freelance", "destination": "/pro", "permanent": true},
+    {"source": "/freelancer", "destination": "/pro", "permanent": true},
+    {"source": "/solo", "destination": "/pro", "permanent": true}
+  ],
   "rewrites": [
     {"source": "/features", "destination": "/features.html"},
     {"source": "/solutions", "destination": "/solutions.html"},
