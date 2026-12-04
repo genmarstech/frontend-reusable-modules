@@ -59,6 +59,7 @@ import { rememberLastBusiness } from "../../lib/lastBusiness";
 import "../DashboardOverview.css";
 import "../../styles/dashboard.css";
 import "../../styles/dashboard-refresh.css";
+import { copyText } from "../../lib/dialogs";
 
 const NAV = [
     { to: "overview", label: "Overview", icon: LayoutGrid },
@@ -239,13 +240,7 @@ function DashboardLayout() {
 
     const copyBookingLink = useCallback(async () => {
         const url = publicBookingUrl(business?.slug || String(id));
-        try {
-            await navigator.clipboard.writeText(url);
-            return true;
-        } catch {
-            window.prompt("Copy your booking link", url);
-            return false;
-        }
+        return copyText(url, "Copy your booking link");
     }, [business?.slug, id]);
 
     const notFound = refError || (isNumericRef(businessRef) && !validId);

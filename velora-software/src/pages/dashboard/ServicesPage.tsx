@@ -9,6 +9,7 @@ import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import { formatMoney } from "../../lib/format";
 import type { Resource } from "../../types/bookings";
 import type { Service } from "../../types/services";
+import { confirmDialog, toast } from "../../lib/dialogs";
 import { Alert, EmptyState, Field, Modal, PageHeader, Section } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
 import { ServicesArt } from "../../components/Illustrations";
@@ -172,9 +173,18 @@ function ServiceModal({
     };
 
     const remove = async () => {
-        if (!service || !window.confirm(`Delete ${service.service_name}? Services with bookings cannot be deleted; hide them instead.`)) return;
+        if (!service) return;
+        const ok = await confirmDialog({
+            title: `Delete ${service.service_name}?`,
+            message: "Services that already have bookings cannot be deleted. Untick \"Customers can book this service\" to hide it instead.",
+            confirmLabel: "Delete service",
+            cancelLabel: "Keep it",
+            tone: "danger",
+        });
+        if (!ok) return;
         try {
             await deleteService(service.id);
+            toast(`${service.service_name} deleted.`);
             onSaved();
         } catch (err) {
             setError(handleApiError(err).message);

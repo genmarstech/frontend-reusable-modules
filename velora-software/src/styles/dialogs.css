@@ -1,0 +1,189 @@
+/* Velora confirm / copy dialogs and toasts (src/components/dialogs.tsx).
+   They replace the browser's own confirm, alert and prompt boxes. */
+
+.v-btn-danger-solid {
+    border-color: var(--v-danger);
+    background: var(--v-danger);
+    color: #fff;
+}
+
+.v-btn-danger-solid:hover {
+    border-color: #9a3d30;
+    background: #9a3d30;
+}
+
+.v-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90; /* above .v-modal-backdrop (60), so it can sit on top of an open form */
+    display: grid;
+    place-items: center;
+    padding: 20px 16px;
+    background: rgba(32, 43, 38, 0.42);
+    backdrop-filter: blur(2px);
+    animation: v-dialog-fade 0.16s ease-out;
+}
+
+.v-dialog {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--v-border-soft);
+    border-radius: 20px;
+    padding: 26px 26px 22px;
+    background: var(--v-surface-soft);
+    box-shadow: 0 28px 70px rgba(32, 43, 38, 0.24);
+    font-family: "DM Sans", sans-serif;
+    color: var(--v-ink);
+    text-align: center;
+    animation: v-dialog-rise 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.v-dialog:focus { outline: none; }
+
+.v-dialog-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--v-sage-soft);
+    color: var(--v-primary);
+    box-shadow: 0 0 0 6px rgba(237, 242, 236, 0.55);
+}
+
+.v-dialog-icon svg { width: 24px; height: 24px; }
+
+.v-dialog-danger .v-dialog-icon {
+    background: var(--v-danger-soft);
+    color: var(--v-danger);
+    box-shadow: 0 0 0 6px rgba(251, 236, 234, 0.55);
+}
+
+.v-dialog h2 {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.v-dialog-body {
+    margin-top: 8px;
+    color: var(--v-ink-soft);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.v-dialog-body p { margin: 0; }
+
+.v-dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.v-dialog-actions .v-btn { flex: 1 1 0; justify-content: center; max-width: 180px; }
+
+.v-dialog-copy {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    text-align: left;
+}
+
+.v-dialog-copy input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--v-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--v-ink);
+    font: inherit;
+    font-size: 13px;
+}
+
+.v-dialog-copy input:focus { outline: 2px solid var(--v-sage-line); outline-offset: 1px; }
+
+.v-dialog :is(a, button):focus-visible {
+    outline: 2px solid var(--v-sage);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .v-dialog-backdrop { align-items: end; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+    .v-dialog { padding: 22px 20px 18px; }
+    .v-dialog-actions { flex-direction: column-reverse; }
+    .v-dialog-actions .v-btn { max-width: none; flex: none; width: 100%; }
+    .v-dialog-copy { flex-direction: column; }
+}
+
+/* ---------- Toasts ---------- */
+
+.v-toasts {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 100;
+    display: grid;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.v-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 14px;
+    padding: 10px 10px 10px 12px;
+    background: var(--v-primary);
+    color: #f8f7f2;
+    box-shadow: 0 14px 36px rgba(32, 43, 38, 0.28);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    pointer-events: auto;
+    animation: v-dialog-rise 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.v-toast-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(248, 247, 242, 0.16);
+}
+
+.v-toast-icon svg { width: 14px; height: 14px; }
+.v-toast-error { background: var(--v-danger); }
+.v-toast-info { background: var(--v-ink); }
+
+.v-toast button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.v-toast button:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+.v-toast button svg { width: 14px; height: 14px; }
+
+@keyframes v-dialog-fade { from { opacity: 0; } }
+@keyframes v-dialog-rise { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .v-dialog-backdrop, .v-dialog, .v-toast { animation: none; }
+}
