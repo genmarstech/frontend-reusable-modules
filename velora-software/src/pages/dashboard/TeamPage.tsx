@@ -12,6 +12,7 @@ import { Alert, EmptyState, Field, Modal, PageHeader, Section } from "../../comp
 import HoursEditor from "./HoursEditor";
 import { useDashboard } from "./dashboard-context";
 import { TeamArt } from "../../components/Illustrations";
+import { confirmDialog, toast } from "../../lib/dialogs";
 
 function TeamPage() {
     const { staff, services } = useDashboard();
@@ -133,9 +134,18 @@ function StaffModal({
     };
 
     const remove = async () => {
-        if (!member || !window.confirm(`Remove ${member.staff_name} from the team? Their past bookings stay.`)) return;
+        if (!member) return;
+        const ok = await confirmDialog({
+            title: `Remove ${member.staff_name}?`,
+            message: "They come off your team and booking page. Their past bookings stay.",
+            confirmLabel: "Remove",
+            cancelLabel: "Keep them",
+            tone: "danger",
+        });
+        if (!ok) return;
         try {
             await deleteStaff(member.id);
+            toast(`${member.staff_name} removed from the team.`);
             await onSaved(true);
         } catch (err) {
             setError(handleApiError(err).message);
@@ -226,7 +236,12 @@ function ScheduleLink({ member, onChanged }: { member: Staff; onChanged: () => P
     };
 
     const reset = async () => {
-        if (!window.confirm(`Give ${member.staff_name} a new link? The old link stops working straight away.`)) return;
+        const ok = await confirmDialog({
+            title: `Give ${member.staff_name} a new link?`,
+            message: "The old link stops working straight away, so you will need to send them the new one.",
+            confirmLabel: "Make new link",
+        });
+        if (!ok) return;
         try {
             const updated = await resetStaffScheduleLink(member.id);
             setLink(updated.schedule_link || "");
