@@ -14,6 +14,7 @@ import { useDashboard } from "./dashboard-context";
 import { QrCode } from "../../components/QrCode";
 
 import "../../styles/channels.css";
+import { copyText } from "../../lib/dialogs";
 
 /**
  * Channels: let customers book, rebook and get reminders in Telegram and
@@ -190,12 +191,9 @@ function ChannelCard({
     const live = ready && stats.enabled;
 
     const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(stats.link);
+        if (await copyText(stats.link, "Copy this link")) {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
-        } catch {
-            window.prompt("Copy this link", stats.link);
         }
     };
 

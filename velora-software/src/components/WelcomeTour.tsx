@@ -12,6 +12,7 @@ import {
     SuccessArt,
     TeamArt,
 } from "./Illustrations";
+import { copyText } from "../lib/dialogs";
 
 type Step = {
     eyebrow: string;
@@ -121,12 +122,9 @@ export function WelcomeTour({
     const step = all[index];
 
     const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(bookingUrl);
+        if (await copyText(bookingUrl, "Copy your booking link")) {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
-        } catch {
-            window.prompt("Copy your booking link", bookingUrl);
         }
     };
 

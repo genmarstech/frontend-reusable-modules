@@ -4,6 +4,7 @@ import { Check, Copy, Mail, MessageCircle, MessageSquare, Share2 } from "lucide-
 import { publicBookingUrl } from "../../lib/api/bookings";
 import { getChannelSettings } from "../../lib/api/channels";
 import { Modal } from "../../components/ui";
+import { copyText } from "../../lib/dialogs";
 
 export interface ShareProgress {
     value: number;
@@ -52,12 +53,9 @@ export function ShareLinkModal({
 
     const copy = async (what: "link" | "message" | "chat") => {
         const value = what === "link" ? url : what === "chat" ? chatLink : text;
-        try {
-            await navigator.clipboard.writeText(value);
+        if (await copyText(value, what === "message" ? "Copy this message" : "Copy this link")) {
             setCopied(what);
             setTimeout(() => setCopied(""), 2000);
-        } catch {
-            window.prompt("Copy this", value);
         }
     };
 

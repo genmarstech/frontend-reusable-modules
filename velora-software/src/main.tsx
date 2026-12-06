@@ -26,11 +26,13 @@ import "./styles/releases.css";
 import "./styles/category.css";
 import "./styles/help.css";
 import "./styles/work.css";
+import "./styles/dialogs.css";
 import { AuthProvider } from "./context/AuthContext.tsx";
 import DefaultRoutes from "./routes/DefaultRoutes";
 import { PageLoading } from "./components/ui";
 import { RouteErrorBoundary } from "./components/ErrorBoundary";
 import ScrollManager from "./components/ScrollManager";
+import DialogHost from "./components/DialogHost";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
@@ -43,6 +45,7 @@ createRoot(document.getElementById("root")!).render(
                     </Suspense>
                 </RouteErrorBoundary>
             </AuthProvider>
+            <DialogHost />
         </BrowserRouter>
     </StrictMode>
 );

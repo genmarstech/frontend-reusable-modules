@@ -11,6 +11,7 @@ import { Alert, EmptyState, Field, Modal, PageHeader, Section, Spinner } from ".
 import { ProfileTipArt } from "../../components/Illustrations";
 import { useDashboard } from "./dashboard-context";
 import "../../styles/work.css";
+import { confirmDialog, toast } from "../../lib/dialogs";
 
 const CAPTION_MAX = 160;
 
@@ -285,9 +286,17 @@ function WorkModal({
     };
 
     const remove = async () => {
-        if (!window.confirm("Delete this photo? It comes off your booking page straight away.")) return;
+        const ok = await confirmDialog({
+            title: "Delete this photo?",
+            message: "It comes off your booking page straight away.",
+            confirmLabel: "Delete photo",
+            cancelLabel: "Keep it",
+            tone: "danger",
+        });
+        if (!ok) return;
         try {
             await deleteWorkPhoto(photo.id);
+            toast("Photo deleted.");
             onDeleted(photo.id);
         } catch (err) {
             setError(handleApiError(err).message);
