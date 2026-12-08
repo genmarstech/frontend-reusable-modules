@@ -22,6 +22,19 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/*
+ * Phones and tablets: iPhone Safari zooms the whole page in when a field under 16px gets focus,
+ * and in a single-page app that zoom stays on the next screens. That is how the welcome tour
+ * opened half off the screen after sign-up. 16px fields never trigger it.
+ */
+@media (hover: none) and (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
 a {
     color: inherit;
     text-decoration: none;

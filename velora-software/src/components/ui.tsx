@@ -4,6 +4,7 @@ import { useOutletContext } from "react-router";
 import { X, Loader2 } from "lucide-react";
 import { STATUS_LABELS } from "../lib/format";
 import { LogoMark } from "./Brand";
+import { resetPageZoom } from "../lib/zoom";
 
 export function StatusBadge({ status }: { status: string }) {
     return <span className={`v-status v-status-${status}`}>{STATUS_LABELS[status] || status}</span>;
@@ -36,6 +37,7 @@ export function Modal({
         const previouslyFocused = document.activeElement as HTMLElement | null;
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        resetPageZoom();
 
         // Move focus into the dialog: the first field if there is one, otherwise the dialog itself.
         const firstField = dialog?.querySelector<HTMLElement>(
