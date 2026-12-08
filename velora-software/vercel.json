@@ -45,6 +45,11 @@
     {"source": "/login", "destination": "/login.html"},
     {"source": "/terms", "destination": "/terms.html"},
     {"source": "/privacy", "destination": "/privacy.html"},
+    {
+      "source": "/book/:slug",
+      "has": [{"type": "header", "key": "user-agent", "value": ".*(facebookexternalhit|Facebot|meta-externalagent|WhatsApp/|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|SkypeUriPreview|Pinterestbot|redditbot|Applebot|Googlebot|bingbot|DuckDuckBot|YandexBot|Embedly|iframely).*"}],
+      "destination": "/api/book-preview?slug=:slug"
+    },
     {"source": "/((?!assets/|.*\\.[a-z0-9]+$).*)", "destination": "/app.html"}
   ]
 }
