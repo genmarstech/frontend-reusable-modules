@@ -101,6 +101,7 @@ function siteUrl(url: string): Plugin {
           'Disallow: /onboarding/',
           'Disallow: /billing',
           'Disallow: /admin',
+          'Disallow: /brand-kit/',
           'Disallow: /support',
           'Disallow: /manage/',
           'Disallow: /team/',
