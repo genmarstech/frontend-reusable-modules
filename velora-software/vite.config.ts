@@ -100,6 +100,8 @@ function siteUrl(url: string): Plugin {
           'Disallow: /businesses',
           'Disallow: /onboarding/',
           'Disallow: /billing',
+          'Disallow: /admin',
+          'Disallow: /support',
           'Disallow: /manage/',
           'Disallow: /team/',
           'Disallow: /reset-password',

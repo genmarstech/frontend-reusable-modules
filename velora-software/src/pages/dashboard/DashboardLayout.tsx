@@ -60,6 +60,8 @@ import "../DashboardOverview.css";
 import "../../styles/dashboard.css";
 import "../../styles/dashboard-refresh.css";
 import { copyText } from "../../lib/dialogs";
+import { unreadSupport } from "../../lib/api/ops";
+import { setErrorContext } from "../../lib/errorReporting";
 
 const NAV = [
     { to: "overview", label: "Overview", icon: LayoutGrid },
@@ -77,6 +79,7 @@ const NAV = [
     { to: "notifications", label: "Notifications", icon: Bell },
     { to: "settings", label: "Settings", icon: Settings },
     { to: "plan", label: "Plan & billing", icon: Wallet },
+    { to: "support", label: "Support", icon: LifeBuoy },
 ] as const;
 
 const isNumericRef = (ref: string) => /^\d+$/.test(ref);
@@ -117,7 +120,28 @@ function DashboardLayout() {
     const [navOpen, setNavOpen] = useState(false);
     const [newBookings, setNewBookings] = useState<Booking[]>([]);
     const [failedMessages, setFailedMessages] = useState(0);
+    const [supportReplies, setSupportReplies] = useState(0);
     const { pathname } = useLocation();
+
+    // Errors hit in here are filed under this business in the admin console.
+    useEffect(() => {
+        setErrorContext({ business: id ?? undefined });
+        return () => setErrorContext({ business: undefined });
+    }, [id]);
+
+    // Badge on "Support": replies from the Velora team not read yet.
+    useEffect(() => {
+        let active = true;
+        const check = () => unreadSupport().then((r) => active && setSupportReplies(r.unread)).catch(() => undefined);
+        check();
+        const timer = setInterval(check, 120_000);
+        window.addEventListener("velora:support-changed", check);
+        return () => {
+            active = false;
+            clearInterval(timer);
+            window.removeEventListener("velora:support-changed", check);
+        };
+    }, []);
 
     // Which of this account's businesses the slug in the URL points to.
     const needsLookup = !numericRef && business?.slug !== businessRef && resolved.ref !== businessRef;
@@ -342,6 +366,11 @@ function DashboardLayout() {
                                         {newBookings.length > 99 ? "99+" : newBookings.length}
                                     </span>
                                 )}
+                                {item.to === "support" && supportReplies > 0 && (
+                                    <span className="v-nav-badge" aria-label={`${supportReplies} new replies`}>
+                                        {supportReplies}
+                                    </span>
+                                )}
                                 {item.to === "notifications" && failedMessages > 0 && (
                                     <span className="v-nav-badge" aria-label={`${failedMessages} failed`}>
                                         {failedMessages > 99 ? "99+" : failedMessages}
@@ -440,6 +469,7 @@ function AccountActions({
     onLogout: () => void;
 }) {
     const [open, setOpen] = useState<"bell" | "profile" | null>(null);
+    const isStaff = Boolean(useAuth().user?.is_staff);
     const [copied, setCopied] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
     // Choosing or paying for a plan is a notification too, until it is done.
@@ -554,6 +584,14 @@ function AccountActions({
                     <Link className="v-popover-link" to="/help" role="menuitem" onClick={() => setOpen(null)}>
                         <LifeBuoy size={15} /> Get help
                     </Link>
+                    <Link className="v-popover-link" to={`${base}/support`} role="menuitem" onClick={() => setOpen(null)}>
+                        <MessagesSquare size={15} /> Support tickets
+                    </Link>
+                    {isStaff && (
+                        <Link className="v-popover-link" to="/admin" role="menuitem" onClick={() => setOpen(null)}>
+                            <LayoutGrid size={15} /> Velora admin
+                        </Link>
+                    )}
                     <Link className="v-popover-link" to="/whats-new" role="menuitem" onClick={() => setOpen(null)}>
                         <Megaphone size={15} /> What’s new <small className="v-popover-version">{APP_VERSION}</small>
                     </Link>

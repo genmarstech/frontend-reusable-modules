@@ -45,6 +45,24 @@ const ManageBooking = lazy(() => import("../pages/public/ManageBooking"))
 const CustomerBookings = lazy(() => import("../pages/public/CustomerBookings"))
 const StaffSchedule = lazy(() => import("../pages/public/StaffSchedule"))
 const CustomerResetPassword = lazy(() => import("../pages/public/CustomerResetPassword"))
+const SupportPage = lazy(() => import("../pages/dashboard/SupportPage"))
+const SupportRedirect = lazy(() => import("../pages/SupportRedirect"))
+// Admin console for the Velora team (staff accounts only; the server checks too)
+const AdminLayout = lazy(() => import("../pages/admin/AdminLayout"))
+const AdminOverview = lazy(() => import("../pages/admin/AdminOverview"))
+const AdminFlags = lazy(() => import("../pages/admin/AdminOverview").then((m) => ({ default: m.FlagsPage })))
+const AdminErrors = lazy(() => import("../pages/admin/AdminErrors").then((m) => ({ default: m.AdminErrors })))
+const AdminErrorDetail = lazy(() => import("../pages/admin/AdminErrors").then((m) => ({ default: m.AdminErrorDetail })))
+const AdminActivity = lazy(() => import("../pages/admin/AdminActivity"))
+const AdminTickets = lazy(() => import("../pages/admin/AdminTickets").then((m) => ({ default: m.AdminTickets })))
+const AdminTicketDetail = lazy(() => import("../pages/admin/AdminTickets").then((m) => ({ default: m.AdminTicketDetail })))
+const AdminBusinesses = lazy(() => import("../pages/admin/AdminBusinesses").then((m) => ({ default: m.AdminBusinesses })))
+const AdminBusinessDetail = lazy(() => import("../pages/admin/AdminBusinesses").then((m) => ({ default: m.AdminBusinessDetail })))
+const AdminUsers = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({ default: m.AdminUsers })))
+const AdminUserDetail = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({ default: m.AdminUserDetail })))
+const AdminPayments = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminPayments })))
+const AdminMessages = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminMessages })))
+const AdminEarlyAccess = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminEarlyAccess })))
 const NotFound = lazy(() => import("../pages/NotFound"))
 
 function DefaultRoutes() {
@@ -91,6 +109,28 @@ function DefaultRoutes() {
         {/* Choosing and paying for a plan comes before the workspace (backend docs/PAYMENTS.md). */}
         <Route path="/onboarding/plan" element={<PlanPage />} />
         <Route path="/billing" element={<PlanPage />} />
+        {/* Support tickets: opens the Support page in the owner's dashboard (links in emails) */}
+        <Route path="/support" element={<SupportRedirect />} />
+        <Route path="/support/:ticketId" element={<SupportRedirect />} />
+
+        {/* Admin console for the Velora team */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="overview" replace />} />
+          <Route path="overview" element={<AdminOverview />} />
+          <Route path="flags" element={<AdminFlags />} />
+          <Route path="tickets" element={<AdminTickets />} />
+          <Route path="tickets/:ticketId" element={<AdminTicketDetail />} />
+          <Route path="errors" element={<AdminErrors />} />
+          <Route path="errors/:errorId" element={<AdminErrorDetail />} />
+          <Route path="activity" element={<AdminActivity />} />
+          <Route path="messages" element={<AdminMessages />} />
+          <Route path="payments" element={<AdminPayments />} />
+          <Route path="businesses" element={<AdminBusinesses />} />
+          <Route path="businesses/:businessId" element={<AdminBusinessDetail />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="users/:userId" element={<AdminUserDetail />} />
+          <Route path="early-access" element={<AdminEarlyAccess />} />
+        </Route>
       </Route>
 
       <Route element={<SubscribedRoute />}>
@@ -113,6 +153,8 @@ function DefaultRoutes() {
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="plan" element={<PlanBillingPage />} />
+          <Route path="support" element={<SupportPage />} />
+          <Route path="support/:ticketId" element={<SupportPage />} />
         </Route>
       </Route>
 
