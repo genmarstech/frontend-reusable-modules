@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { mediaUrl } from "../lib/api/bookings";
 import type { PublicWorkPhoto } from "../types/work";
+import { resetPageZoom } from "../lib/zoom";
 
 const FIRST_ROWS = 8;
 
@@ -112,6 +113,7 @@ function Lightbox({
         const previous = document.activeElement as HTMLElement | null;
         const overflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        resetPageZoom();
         closeBtn.current?.focus();
         return () => {
             document.body.style.overflow = overflow;

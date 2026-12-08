@@ -370,3 +370,39 @@
     align-items: center;
     gap: 6px;
 }
+
+/* Phones: a smaller picture, and Back / Next stay pinned to the bottom of the screen so they
+   are always in reach while a longer step scrolls. */
+@media (max-width: 560px) {
+    .welcome-tour {
+        gap: 14px;
+    }
+
+    .welcome-art {
+        margin-bottom: 12px;
+        padding: 8px 0 2px;
+    }
+
+    .welcome-art .v-illustration {
+        width: min(170px, 55%);
+    }
+
+    .welcome-stage h3 {
+        font-size: 20px;
+    }
+
+    .welcome-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin: 0 -18px -22px;
+        padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+        background: var(--v-surface);
+        box-shadow: 0 -10px 18px -14px rgba(32, 43, 38, 0.25);
+    }
+
+    .welcome-actions .v-btn {
+        justify-content: center;
+        min-height: 44px;
+    }
+}

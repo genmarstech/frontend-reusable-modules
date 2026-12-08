@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { createPortal } from "react-dom";
 import { AlertTriangle, Check, CircleHelp, Copy, Info, X } from "lucide-react";
 import { dismissToast, getDialogState, legacyCopy, subscribe, toast, type DialogRequest, type Tone, type ToastKind } from "../lib/dialogs";
+import { resetPageZoom } from "../lib/zoom";
 
 /** Renders the Velora dialogs and toasts opened through lib/dialogs. Mount once, at the app root. */
 const FOCUSABLE =
@@ -37,6 +38,7 @@ function DialogCard({
         const previouslyFocused = document.activeElement as HTMLElement | null;
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        resetPageZoom();
         card?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
 
         // Capture phase on window runs before any open <Modal>'s own key handler, so Escape
