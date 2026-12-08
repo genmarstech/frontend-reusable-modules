@@ -78,6 +78,7 @@ backendClient.interceptors.response.use(
     },
     async (error: AxiosError<{ detail?: string; code?: string }>) => {
         const config = error.config as RetriableConfig | undefined;
+        reportApiFailure(error);
         const detail = error.response?.data?.detail || "";
         // The plan ran out while the workspace was open: every owner API answers 402.
         // Go to the plan page rather than leave the owner looking at error messages.
@@ -98,5 +99,24 @@ backendClient.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
+/** Server crashes, timeouts and unreachable API: tell the admin console (4xx are logged by the server). */
+function reportApiFailure(error: AxiosError) {
+    const status = error.response?.status;
+    if (status !== undefined && status < 500) return;
+    const api = `${(error.config?.method || "get").toUpperCase()} ${(error.config?.url || "").split("?")[0]}`;
+    // Loaded lazily so the API client stays small and has no import cycle.
+    void import("../errorReporting").then(({ reportError }) =>
+        reportError({
+            kind: status ? "api" : "network",
+            name: status ? `HTTP ${status}` : error.code || "NetworkError",
+            message: status
+                ? `${status} from ${api.replace(/\/\d+(?=\/|$)/g, "/:id")}`
+                : `${error.code === "ECONNABORTED" ? "Timed out" : "Could not reach the server"}: ${api.replace(/\/\d+(?=\/|$)/g, "/:id")}`,
+            status,
+            api,
+        })
+    );
+}
 
 export default backendClient;

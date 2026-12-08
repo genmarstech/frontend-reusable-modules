@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { WiltedArt } from "./Illustrations";
 import { LogoMark } from "./Brand";
+import { reportException } from "../lib/errorReporting";
 
 type Props = { children: ReactNode; resetKey?: string };
 type State = { error: Error | null };
@@ -26,6 +27,9 @@ class ErrorBoundary extends Component<Props, State> {
 
     componentDidCatch(error: Error, info: ErrorInfo) {
         console.error("Velora hit an error", error, info.componentStack);
+        if (!isStaleBuild(error)) {
+            reportException(error, "render", { component: (info.componentStack || "").trim().split("\n").slice(0, 6).join("\n") });
+        }
     }
 
     componentDidUpdate(previous: Props) {

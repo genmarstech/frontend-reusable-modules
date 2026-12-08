@@ -27,12 +27,17 @@ import "./styles/category.css";
 import "./styles/help.css";
 import "./styles/work.css";
 import "./styles/dialogs.css";
+import "./styles/admin.css";
 import { AuthProvider } from "./context/AuthContext.tsx";
 import DefaultRoutes from "./routes/DefaultRoutes";
 import { PageLoading } from "./components/ui";
 import { RouteErrorBoundary } from "./components/ErrorBoundary";
 import ScrollManager from "./components/ScrollManager";
 import DialogHost from "./components/DialogHost";
+import { installErrorReporting } from "./lib/errorReporting";
+
+// Errors people hit are recorded for the Velora team (admin console > Errors).
+installErrorReporting();
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>

@@ -15,6 +15,8 @@ export interface AuthUser {
     email: string;
     name: string;
     phone_number?: string;
+    /** Velora team member: can open the admin console. */
+    is_staff?: boolean;
 }
 
 export interface AuthResponse {

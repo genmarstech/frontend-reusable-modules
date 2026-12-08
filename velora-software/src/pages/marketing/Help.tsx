@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ChevronDown, MessageCircle, Phone, PlayCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle, Phone, PlayCircle, Ticket } from "lucide-react";
 import { PAGE_SEO } from "../../lib/seo";
 import { SITE } from "../../lib/site";
 import {
@@ -214,6 +214,16 @@ function Help() {
                         </span>
                         <ArrowRight size={18} aria-hidden="true" />
                     </a>
+                    <Link className="help-contact-card" to="/support">
+                        <span className="help-contact-icon" aria-hidden="true">
+                            <Ticket />
+                        </span>
+                        <span>
+                            <small>Already on Velora?</small>
+                            <strong>Open a support ticket</strong>
+                        </span>
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
                     {SITE.contactEmail && (
                         <a className="help-contact-link" href={`mailto:${SITE.contactEmail}`}>
                             Or email {SITE.contactEmail}
