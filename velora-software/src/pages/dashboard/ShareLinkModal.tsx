@@ -5,6 +5,7 @@ import { publicBookingUrl } from "../../lib/api/bookings";
 import { getChannelSettings } from "../../lib/api/channels";
 import { Modal } from "../../components/ui";
 import { copyText } from "../../lib/dialogs";
+import { SocialBioLinks } from "../../components/SocialBioLinks";
 
 export interface ShareProgress {
     value: number;
@@ -98,6 +99,8 @@ export function ShareLinkModal({
                 </button>
             </div>
 
+            <SocialBioLinks slug={slug} />
+
             {chatLink && (
                 <div className="share-chat">
                     <span>Or let them book in WhatsApp</span>
@@ -134,7 +137,7 @@ export function ShareLinkModal({
                     </button>
                 )}
             </div>
-            <p className="v-hint">Tip: put the link in your Instagram bio and WhatsApp status too.</p>
+            <p className="v-hint">Tip: post the link on your WhatsApp status too.</p>
         </Modal>
     );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { sourceLabel } from "../../lib/socialLinks";
 import { Plus } from "lucide-react";
 
 import { createCustomer, getCustomerBookings, getCustomers, updateCustomer } from "../../lib/api/bookings";
@@ -93,7 +94,7 @@ function CustomersPage() {
                                         <td data-label="Bookings" className="v-num">{c.total_bookings}</td>
                                         <td data-label="No-shows" className="v-num">{c.no_shows}</td>
                                         <td data-label="Last visit">{c.last_visit ? formatDate(c.last_visit, timeZone) : "—"}</td>
-                                        <td data-label="First booked via">{c.first_channel || "—"}</td>
+                                        <td data-label="First booked via">{c.first_channel ? sourceLabel(c.first_channel) : "—"}</td>
                                     </tr>
                                 ))}
                             </tbody>
