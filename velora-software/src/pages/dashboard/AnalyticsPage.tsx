@@ -3,6 +3,7 @@ import { Download, Printer } from "lucide-react";
 
 import { downloadAnalyticsCsv, getAnalytics } from "../../lib/api/bookings";
 import { handleApiError } from "../../lib/api/handleErrors";
+import { sourceLabel } from "../../lib/socialLinks";
 import { addDays, BOOKING_CHANNEL_LABELS, formatMoney, hourLabel, humanize, shortDate, todayIn } from "../../lib/format";
 import type { AnalyticsReport } from "../../types/bookings";
 import { Alert, Field, PageHeader, Section, Spinner } from "../../components/ui";
@@ -151,7 +152,7 @@ function AnalyticsPage() {
                             {r.funnel.by_source.length > 0 && (
                                 <>
                                     <h3 className="v-subheading">By source</h3>
-                                    <Bars rows={r.funnel.by_source.map((s) => ({ label: humanize(s.source), value: s.conversion_pct }))} format={(v) => `${v}%`} />
+                                    <Bars rows={r.funnel.by_source.map((s) => ({ label: sourceLabel(s.source), value: s.conversion_pct }))} format={(v) => `${v}%`} />
                                 </>
                             )}
                         </Section>
@@ -242,7 +243,7 @@ function AnalyticsPage() {
                             <Kpi label="Days between visits" value={r.customers.avg_days_between_visits ?? "—"} />
                         </div>
                         <h3 className="v-subheading">How customers first found you</h3>
-                        <Bars rows={r.customers.top_channels.map((c) => ({ label: BOOKING_CHANNEL_LABELS[c.channel] || humanize(c.channel), value: c.customers }))} />
+                        <Bars rows={r.customers.top_channels.map((c) => ({ label: BOOKING_CHANNEL_LABELS[c.channel] || sourceLabel(c.channel), value: c.customers }))} />
                     </Section>
                 </>
             )}

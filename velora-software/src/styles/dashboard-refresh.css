@@ -1578,3 +1578,42 @@ button.ov-slot:hover {
     font-weight: 600;
     text-decoration: none;
 }
+
+/* "Link in bio" booking links for Instagram and TikTok (share modal + settings). */
+.social-bio {
+    margin: 4px 0 18px;
+    padding: 14px 16px 4px;
+    border: 1px solid #e1e6dc;
+    border-radius: 14px;
+    background: #fbfaf6;
+}
+.social-bio-head { margin-bottom: 12px; }
+.social-bio-head strong { display: block; color: #2b3a30; font-size: 14px; }
+.social-bio-head small { color: var(--v-muted); font-size: 12.5px; }
+.social-bio-row { margin-bottom: 12px; }
+.social-bio-row .share-link { margin-bottom: 6px; }
+.social-bio-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #4b5a50;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.social-bio-label::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #627c69;
+    vertical-align: 1px;
+}
+.social-bio-instagram::before { background: #c0587e; }
+.social-bio-tiktok::before { background: #26332c; }
+.social-bio-how { margin: 0; color: var(--v-muted); font-size: 12px; line-height: 1.45; }
+.social-bio-compact { margin-top: 16px; }
+@media (max-width: 560px) {
+    .social-bio { padding: 12px 12px 2px; }
+    .social-bio .share-link .v-input { font-size: 16px; }
+}

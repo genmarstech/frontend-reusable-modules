@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { FormTips } from "../../components/FormTips";
+import { SocialBioLinks } from "../../components/SocialBioLinks";
 import { TIPS } from "../../lib/formTips";
 import { shrinkLogo } from "../../lib/images";
 
@@ -72,7 +73,7 @@ function BookingLinkSection() {
     };
 
     return (
-        <Section title="Your booking page" text="Share this link on WhatsApp, Instagram or your website. Add ?source=instagram to track where bookings come from.">
+        <Section title="Your booking page" text="Share this link on WhatsApp, Instagram, TikTok or your website. Use the Instagram and TikTok links below in your bios to see which app brings bookings.">
             <FormTips set={TIPS.bookingLink} />
             <Alert kind="success">{message}</Alert>
             {editing ? (
@@ -129,6 +130,7 @@ function BookingLinkSection() {
                     </button>
                 </div>
             )}
+            {!editing && <SocialBioLinks slug={business.slug} compact />}
         </Section>
     );
 }

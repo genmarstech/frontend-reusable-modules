@@ -62,19 +62,43 @@ function getSessionKey(): string {
     }
 }
 
-function detectSource(param: string | null): string {
-    if (param) return param.slice(0, 40);
+/**
+ * Where this visit came from: ?source= (the Instagram/TikTok bio links carry
+ * one), else the referrer. Kept for the browser tab, per business, so it
+ * survives a trip to sign in and back.
+ */
+function detectSource(param: string | null, slug: string): string {
+    const key = `velora.bk.source.${slug}`;
+    const clean = (param || "").trim().toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
+    try {
+        if (clean) {
+            sessionStorage.setItem(key, clean);
+            return clean;
+        }
+        const kept = sessionStorage.getItem(key);
+        if (kept) return kept;
+    } catch {
+        if (clean) return clean;
+    }
+    let found = "direct";
     try {
         const ref = document.referrer ? new URL(document.referrer).hostname : "";
-        if (!ref || ref === window.location.hostname) return "direct";
-        if (ref.includes("instagram")) return "instagram";
-        if (ref.includes("facebook")) return "facebook";
-        if (ref.includes("whatsapp") || ref.includes("wa.me")) return "whatsapp";
-        if (ref.includes("google")) return "google";
-        return ref.slice(0, 40);
+        if (!ref || ref === window.location.hostname) found = "direct";
+        else if (ref.includes("instagram")) found = "instagram";
+        else if (ref.includes("tiktok")) found = "tiktok";
+        else if (ref.includes("facebook") || ref === "fb.me" || ref.endsWith(".fb.com")) found = "facebook";
+        else if (ref.includes("whatsapp") || ref.includes("wa.me")) found = "whatsapp";
+        else if (ref.includes("google")) found = "google";
+        else found = ref.slice(0, 40);
     } catch {
-        return "direct";
+        found = "direct";
     }
+    try {
+        if (found !== "direct") sessionStorage.setItem(key, found);
+    } catch {
+        /* private mode: use it for this page only */
+    }
+    return found;
 }
 
 type Step = "service" | "staff" | "time" | "details" | "account" | "done";
@@ -91,7 +115,8 @@ function BookingPage() {
     const location = useLocation();
     const [searchParams] = useSearchParams();
     const sessionKey = useMemo(() => getSessionKey(), []);
-    const source = useMemo(() => detectSource(searchParams.get("source")), [searchParams]);
+    const sourceParam = searchParams.get("source") || searchParams.get("utm_source");
+    const source = useMemo(() => detectSource(sourceParam, ref), [sourceParam, ref]);
 
     const [business, setBusiness] = useState<PublicBusiness | null>(null);
     const [loadError, setLoadError] = useState("");
