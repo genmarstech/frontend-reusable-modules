@@ -11,6 +11,7 @@ import {
     LifeBuoy,
     LogOut,
     Menu,
+    Palette,
     MessageSquareWarning,
     Send,
     Users,
@@ -39,6 +40,8 @@ const NAV = [
     { to: "businesses", label: "Businesses", icon: Building2 },
     { to: "users", label: "Owners & team", icon: Users },
     { to: "early-access", label: "Early access links", icon: KeyRound },
+    { section: "Marketing" },
+    { to: "brand", label: "Brand assets", icon: Palette },
 ] as const;
 
 type Badges = { flags: number; tickets: number; errors: number };

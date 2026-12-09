@@ -62,6 +62,7 @@ const AdminUsers = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({
 const AdminUserDetail = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({ default: m.AdminUserDetail })))
 const AdminPayments = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminPayments })))
 const AdminMessages = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminMessages })))
+const AdminBrand = lazy(() => import("../pages/admin/AdminBrand"))
 const AdminEarlyAccess = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminEarlyAccess })))
 const NotFound = lazy(() => import("../pages/NotFound"))
 
@@ -130,6 +131,7 @@ function DefaultRoutes() {
           <Route path="users" element={<AdminUsers />} />
           <Route path="users/:userId" element={<AdminUserDetail />} />
           <Route path="early-access" element={<AdminEarlyAccess />} />
+          <Route path="brand" element={<AdminBrand />} />
         </Route>
       </Route>
 

@@ -69,3 +69,15 @@ data we are always **Velora Bookings** (also "Bookings by Velora"). The logo and
 the app stay "velora.". Titles end in " · Velora Bookings". Every public page's title and
 description lives in `src/lib/seo.ts`; the build writes them into each page's HTML and into
 sitemap.xml, so add new public pages there.
+
+## Brand kit for the team
+
+Staff can view, preview and download every brand asset in the admin console under
+**Marketing > Brand assets** (`/admin/brand`): logos and icons, colours and fonts with copy buttons,
+social profile pictures and banners per platform, the social post kit with captions, and the explainer
+videos. The list lives in `src/pages/admin/brandKit.ts`. The files are static in `public/brand-kit/`
+(the videos are the compressed copies in `public/videos/`); they are public once posted anyway, and
+robots.txt keeps `/brand-kit/` out of search. Originals and the scripts that remake them are in the
+project files (`velora-social-profiles/`, `velora-social/`, `velora-whatsapp/`, `velora-video/`).
+Post images are JPEG copies of the PNG originals; profile pictures for Instagram, TikTok, Facebook and X
+are one file saved under each platform's name.
