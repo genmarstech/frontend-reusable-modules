@@ -13,6 +13,8 @@ import { confirmDialog, toast } from "../../lib/dialogs";
 import { Alert, EmptyState, Field, Modal, PageHeader, Section } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
 import { ServicesArt } from "../../components/Illustrations";
+import { StarterServices } from "../../components/StarterServices";
+import { businessTypeFor, clientWord, type StarterService } from "../../lib/businessTypes";
 
 function ServicesPage() {
     const { business, services, reloadServices, policy } = useDashboard();
@@ -33,11 +35,33 @@ function ServicesPage() {
         }
     };
 
+    // Suggested services for their trade that they don't have yet (none for "Other").
+    const type = businessTypeFor(business);
+    const have = new Set(services.map((s) => s.service_name.trim().toLowerCase()));
+    const suggestionsLeft = type.id === "other" ? 0 : type.services.filter((s) => !have.has(s.name.toLowerCase())).length;
+    const addStarter = async (starter: StarterService) => {
+        try {
+            await createService({
+                business: business.id,
+                service_name: starter.name,
+                service_description: starter.description,
+                price: String(starter.price),
+                duration_minutes: starter.minutes,
+                is_available: true,
+            });
+            await reloadServices();
+            toast(`${starter.name} added. Edit it any time to change the price or time.`);
+        } catch (err) {
+            setError(handleApiError(err).message);
+            throw err;
+        }
+    };
+
     return (
         <div className="dashboard-overview">
             <PageHeader
                 title="Services"
-                text="What customers can book, how long it takes and what it costs."
+                text={`What ${clientWord(business)} can book, how long it takes and what it costs.`}
                 actions={
                     <button className="v-btn" onClick={() => setEditing("new")}>
                         <Plus /> Add service
@@ -99,6 +123,14 @@ function ServicesPage() {
                     </div>
                 )}
             </Section>
+            {suggestionsLeft > 0 && (
+                <StarterServices
+                    type={type}
+                    label={business.business_type_label || type.label}
+                    existing={services.map((s) => s.service_name)}
+                    onAdd={addStarter}
+                />
+            )}
             {editing && (
                 <ServiceModal
                     service={editing === "new" ? null : editing}

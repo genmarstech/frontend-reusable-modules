@@ -232,6 +232,37 @@ function AdminOverview() {
                 </Section>
             </div>
 
+            {(data.stats.businesses_by_type?.length ?? 0) > 0 && (
+                <div className="adm-grid-2">
+                    <Section title="Business types" text="What owners picked when they set up">
+                        <ul className="adm-bars">
+                            {data.stats.businesses_by_type!.map((t) => (
+                                <li key={t.type || "none"}>
+                                    <span>{t.label}</span>
+                                    <span className="adm-bar"><i style={{ width: `${(t.n / data.stats.businesses_by_type![0].n) * 100}%` }} /></span>
+                                    <b>{t.n}</b>
+                                </li>
+                            ))}
+                        </ul>
+                    </Section>
+                    <Section title="Typed under Other" text="Trades to consider adding to the list">
+                        {(data.stats.other_types?.length ?? 0) === 0 ? (
+                            <p className="adm-muted">Nobody has picked Other yet.</p>
+                        ) : (
+                            <ul className="adm-bars">
+                                {data.stats.other_types!.map((t) => (
+                                    <li key={t.text}>
+                                        <span>{t.text}</span>
+                                        <span className="adm-bar"><i style={{ width: `${(t.n / data.stats.other_types![0].n) * 100}%` }} /></span>
+                                        <b>{t.n}</b>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </Section>
+                </div>
+            )}
+
             <Section title="Latest activity" actions={<Link to="activity" className="v-link">Full activity log</Link>}>
                 <ActivityList rows={data.activity} compact />
             </Section>

@@ -40,6 +40,7 @@ import { useBilling } from "../../context/billing-context";
 import { planNotice } from "../../lib/plans";
 import type { Business } from "../../types/business";
 import { CATEGORY_LABELS } from "../../types/business";
+import { clientWord } from "../../lib/businessTypes";
 import type { Booking, BookingPolicy } from "../../types/bookings";
 import type { Service } from "../../types/services";
 import type { Staff } from "../../types/staff";
@@ -180,7 +181,14 @@ function DashboardLayout() {
     const section = pathname.split("/")[3] || "overview";
     const sectionLabel = NAV.find((item) => "to" in item && item.to === section);
     usePageMeta(
-        [sectionLabel && "label" in sectionLabel ? sectionLabel.label : "Dashboard", business?.business_name]
+        [
+            section === "customers" && business
+                ? clientWord(business, { capital: true })
+                : sectionLabel && "label" in sectionLabel
+                  ? sectionLabel.label
+                  : "Dashboard",
+            business?.business_name,
+        ]
             .filter(Boolean)
             .join(" · ")
     );
@@ -343,7 +351,7 @@ function DashboardLayout() {
                     <div className="v-business-switch-text">
                         <strong>{business.business_name}</strong>
                         <small>
-                            {CATEGORY_LABELS[business.business_category] || business.business_category_label} · Switch
+                            {business.business_type_label || CATEGORY_LABELS[business.business_category] || business.business_category_label} · Switch
                             <ChevronDown size={12} aria-hidden="true" />
                         </small>
                     </div>
@@ -360,7 +368,7 @@ function DashboardLayout() {
                         ) : (
                             <NavLink key={item.to} to={item.to}>
                                 <item.icon />
-                                {item.label}
+                                {item.to === "customers" ? clientWord(business, { capital: true }) : item.label}
                                 {item.to === "bookings" && newBookings.length > 0 && (
                                     <span className="v-nav-badge" aria-label={`${newBookings.length} new`}>
                                         {newBookings.length > 99 ? "99+" : newBookings.length}

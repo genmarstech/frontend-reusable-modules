@@ -138,6 +138,8 @@ export interface BusinessRow {
     slug: string;
     category: string;
     category_label: string;
+    /** "Tattoo & piercing", or the owner's own words for "Other" (newer servers). */
+    type_label?: string;
     owner: Person;
     email: string;
     whatsapp: string;
@@ -256,6 +258,10 @@ export interface PlatformStats {
     bookings_by_status: Record<string, number>;
     bookings_by_channel: Record<string, number>;
     businesses_by_category: { category: string; n: number }[];
+    /** What owners picked at "What do you do?" (newer servers). */
+    businesses_by_type?: { type: string; label: string; n: number }[];
+    /** What owners typed under "Other", most common first. */
+    other_types?: { text: string; n: number }[];
     messages_by_channel: { channel: string; sent: number; failed: number; other: number }[];
     series: Record<"signups" | "businesses" | "bookings" | "payments" | "errors", Series[]>;
     top_businesses: { id: number; name: string; slug: string; bookings: number }[];

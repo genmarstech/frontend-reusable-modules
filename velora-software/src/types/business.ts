@@ -6,6 +6,12 @@ export interface Business {
     business_description: string;
     business_category: string;
     business_category_label?: string;
+    /** The trade picked at "What do you do?" (src/lib/businessTypes.ts). Blank on older businesses. */
+    business_type?: string;
+    /** Their own words when the type is "other". */
+    business_type_other?: string;
+    /** "Tattoo & piercing", or the owner's own words for "Other". */
+    business_type_label?: string;
     whatsapp_number: string;
     business_email: string;
     business_logo: string | null;
@@ -22,4 +28,5 @@ export const CATEGORY_LABELS: Record<string, string> = {
     SP: "Spa",
     BCC: "Beauty Clinic",
     SPC: "Beauty Professional",
+    OTH: "Other services",
 };

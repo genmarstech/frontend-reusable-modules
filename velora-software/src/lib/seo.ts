@@ -219,6 +219,17 @@ const BUSINESS_TYPE: Record<string, string> = {
     SPC: "HealthAndBeautyBusiness",
 };
 
+/** A closer schema.org type for some trades (src/lib/businessTypes.ts); others use the category's. */
+const TRADE_TYPE: Record<string, string> = {
+    nails: "NailSalon",
+    tattoo: "TattooParlor",
+    fitness: "ExerciseGym",
+    photography: "ProfessionalService",
+    tutoring: "EducationalOrganization",
+    carwash: "AutoWash",
+    clinic: "MedicalClinic",
+};
+
 /** Structured data for a business's public booking page (/book/<slug>): who they are and what they offer. */
 export function businessJsonLd(
     siteUrl: string,
@@ -227,6 +238,7 @@ export function businessJsonLd(
         business_name: string;
         business_description: string;
         business_category: string;
+        business_type?: string;
         business_logo: string | null;
         services: { service_name: string; service_description: string | null; price: string }[];
     }
@@ -234,7 +246,7 @@ export function businessJsonLd(
     const url = `${siteUrl}/book/${business.slug}`;
     return {
         "@context": "https://schema.org",
-        "@type": BUSINESS_TYPE[business.business_category] || "LocalBusiness",
+        "@type": TRADE_TYPE[business.business_type || ""] || BUSINESS_TYPE[business.business_category] || "LocalBusiness",
         "@id": `${url}#business`,
         name: business.business_name,
         url,
