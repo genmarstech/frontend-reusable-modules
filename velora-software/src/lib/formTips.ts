@@ -25,6 +25,11 @@ export interface TipSet {
 
 const profile: Tip[] = [
     {
+        title: "Pick the closest trade",
+        text: "It sets your starter services and wording. Every trade gets the same features, and you can change it any time.",
+        fields: ["business_type", "business_type_other"],
+    },
+    {
         title: "Use the name on your signboard",
         text: "Returning clients should recognise you at a glance, on your booking page and in their emails.",
         fields: ["business_name"],

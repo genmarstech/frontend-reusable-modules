@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router";
 import { useEffect, useMemo, useRef, useState, type SVGProps } from "react";
-import { ArrowRight, Check, ChevronDown, CreditCard, Info, LogOut, Palette, Plus, ScanFace, Scissors, Store } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, ChevronDown, CreditCard, Info, LogOut, Palette, Plus, ScanFace, Scissors, Store } from "lucide-react";
 import { CATEGORY_LABELS, type Business } from "../types/business";
 import { getMyBusiness } from "../lib/api/auth";
 import { mediaUrl } from "../lib/api/bookings";
@@ -24,6 +24,7 @@ const COVERS: Record<ArtTheme, { src: string; position: string }> = {
     spa: { src: "/images/marketing/solutions-spas.webp", position: "50% 55%" },
     clinic: { src: "/images/marketing/solutions-clinics.webp", position: "50% 30%" },
     barber: { src: "/images/marketing/solutions-barbershops.webp", position: "50% 45%" },
+    general: { src: "/images/marketing/features-reminders-insights.webp", position: "50% 30%" },
 };
 
 /** A lotus, drawn in currentColor, for spa cards and the divider. */
@@ -55,6 +56,7 @@ function CategoryIcon({ theme }: { theme: ArtTheme }) {
         case "barber": return <Razor width={25} height={25} />;
         case "clinic": return <ScanFace size={24} strokeWidth={1.6} />;
         case "beauty": return <Palette size={24} strokeWidth={1.6} />;
+        case "general": return <CalendarDays size={24} strokeWidth={1.6} />;
         default: return <Scissors size={24} strokeWidth={1.6} />;
     }
 }
@@ -274,6 +276,7 @@ function BusinessSelection() {
                     const theme = artThemeFor(business.business_category);
                     const cover = COVERS[theme];
                     const label =
+                        business.business_type_label ||
                         CATEGORY_LABELS[business.business_category] ||
                         business.business_category_label ||
                         business.business_category;

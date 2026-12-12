@@ -461,7 +461,8 @@ function BookingPage() {
         whatsappNumber: business.whatsapp_number,
         email: business.business_email,
     };
-    const categoryLabel = CATEGORY_LABELS[business.business_category] || business.business_category_label || "";
+    const categoryLabel =
+        business.business_type_label || CATEGORY_LABELS[business.business_category] || business.business_category_label || "";
     const whatsappLink = contactLinks(shell).whatsapp;
     const closed = business.services.length === 0 || business.accepting_bookings === false;
     const q = query.trim().toLowerCase();

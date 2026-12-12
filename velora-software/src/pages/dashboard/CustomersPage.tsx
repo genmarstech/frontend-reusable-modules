@@ -10,6 +10,7 @@ import { Alert, EmptyState, Field, Modal, PageHeader, Section, Spinner } from ".
 import { BookingRow } from "./BookingsPage";
 import { BookingDetailModal } from "./BookingModals";
 import { useDashboard } from "./dashboard-context";
+import { clientWord } from "../../lib/businessTypes";
 import { ClientsArt } from "../../components/Illustrations";
 
 const EMPTY = {
@@ -48,7 +49,7 @@ function CustomersPage() {
     return (
         <div className="dashboard-overview">
             <PageHeader
-                title="Customers"
+                title={clientWord(business, { capital: true })}
                 text="Everyone who has booked with you, with their history and contact preferences."
                 actions={
                     <button className="v-btn" onClick={() => setEditing("new")}>

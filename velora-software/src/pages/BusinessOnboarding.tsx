@@ -8,7 +8,7 @@ import { useAuth } from "../context/auth-context";
 import { isPlanLimit } from "../lib/api/billing";
 import type { Staff, StaffFormData } from "../types/staff";
 import type { Service, ServicePayload } from "../types/services";
-import { CATEGORY_LABELS, type Business } from "../types/business";
+import type { Business } from "../types/business";
 import {
     createBusiness,
     createService,
@@ -32,11 +32,17 @@ import HoursEditor from "./dashboard/HoursEditor";
 import { FormTips } from "../components/FormTips";
 import { TIPS } from "../lib/formTips";
 import { forgetSignupCategory, readSignupCategory } from "../lib/signupCategory";
+import { BusinessTypePicker } from "../components/BusinessTypePicker";
+import { StarterServices } from "../components/StarterServices";
+import { businessTypeById, businessTypeFor, clientWord, type StarterService } from "../lib/businessTypes";
 
 interface BusinessFormData {
     business_name: string;
     business_description: string;
     business_category: string;
+    /** "What do you do?" (src/lib/businessTypes.ts). Picking it sets the category on the server. */
+    business_type: string;
+    business_type_other: string;
     whatsapp_number: string;
     business_email: string;
     number_of_service_users: string;
@@ -57,6 +63,8 @@ const initialBusinessForm: BusinessFormData = {
     business_name: "",
     business_description: "",
     business_category: "",
+    business_type: "",
+    business_type_other: "",
     whatsapp_number: "",
     business_email: "",
     number_of_service_users: "1",
@@ -119,7 +127,9 @@ function BusinessOnboarding() {
         useState<BusinessFormData>(() => {
             // Came in through a category link like /salon: start with that category picked.
             const fromLink = readSignupCategory();
-            return fromLink ? { ...initialBusinessForm, business_category: fromLink.code } : initialBusinessForm;
+            return fromLink
+                ? { ...initialBusinessForm, business_category: fromLink.code, business_type: fromLink.type || "" }
+                : initialBusinessForm;
         });
 
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
@@ -354,7 +364,18 @@ function BusinessOnboarding() {
             "business_description",
             formData.business_description
         );
-        payload.append("business_category", formData.business_category);
+        if (!formData.business_type) {
+            setSubmitting(false);
+            setFieldErrors({ business_type: "Pick what your business does." });
+            setError("Pick what your business does, at the top of the form.");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        payload.append("business_type", formData.business_type);
+        payload.append(
+            "business_type_other",
+            formData.business_type === "other" ? formData.business_type_other.trim() : ""
+        );
         payload.append("whatsapp_number", formData.whatsapp_number);
         payload.append("business_email", formData.business_email);
         payload.append(
@@ -521,6 +542,43 @@ function BusinessOnboarding() {
         } finally {
             setServiceSubmitting(false);
         }
+    };
+
+    // Starter services for their trade: "Add" saves one as it is, "Edit first" fills the form.
+    const addStarterService = async (starter: StarterService): Promise<void> => {
+        if (!business?.id) return;
+        setServiceError("");
+        try {
+            const created = await createService({
+                business: business.id,
+                service_name: starter.name,
+                service_description: starter.description,
+                price: String(starter.price),
+                duration_minutes: starter.minutes,
+                is_available: true,
+            });
+            setServices((prev) => [...prev, created]);
+        } catch (err) {
+            const data = axios.isAxiosError(err) ? (err.response?.data as Record<string, unknown> | undefined) : undefined;
+            setServiceError(
+                typeof data?.detail === "string"
+                    ? data.detail
+                    : `Could not add ${starter.name}. Try "Edit first" and save it from the form.`
+            );
+            throw err;
+        }
+    };
+
+    const editStarterService = (starter: StarterService): void => {
+        setServiceForm({
+            service_name: starter.name,
+            service_description: starter.description,
+            price: String(starter.price),
+            duration_minutes: starter.minutes,
+            is_available: true,
+        });
+        setServiceFieldErrors({});
+        window.requestAnimationFrame(() => document.getElementById("service_name")?.focus());
     };
 
     const handleContinueToStepThree = (): void => {
@@ -731,7 +789,7 @@ function BusinessOnboarding() {
                         {step === 1
                             ? `Welcome, ${displayName}. Tell us about your business so we can create your Velora workspace.`
                             : step === 2
-                            ? `Add the services that ${business?.business_name} offers to its customers.`
+                            ? `Add the services that ${business?.business_name} offers to its ${clientWord(business)}.`
                             : step === 3
                             ? `Add the people who will help run ${business?.business_name}. You can also add more staff later from your dashboard.`
                             : `Customers can only book when you are open. Check the days and times below and save them to open your booking link.`}
@@ -772,8 +830,17 @@ function BusinessOnboarding() {
                 <FormTips
                     key={step}
                     set={
-                        [TIPS.onboardingProfile, TIPS.onboardingServices, TIPS.onboardingTeam, TIPS.hours][step - 1] ??
-                        TIPS.onboardingProfile
+                        [
+                            TIPS.onboardingProfile,
+                            business
+                                ? {
+                                      ...TIPS.onboardingServices,
+                                      tips: [...businessTypeFor(business).tips, ...TIPS.onboardingServices.tips],
+                                  }
+                                : TIPS.onboardingServices,
+                            TIPS.onboardingTeam,
+                            TIPS.hours,
+                        ][step - 1] ?? TIPS.onboardingProfile
                     }
                 />
 
@@ -809,6 +876,27 @@ function BusinessOnboarding() {
                         )}
 
                         <div className="form-grid">
+                            <div className="form-field full-width" data-tip="business_type">
+                                <span className="form-label" id="business_type_label">
+                                    What do you do? *
+                                </span>
+                                <BusinessTypePicker
+                                    value={formData.business_type}
+                                    other={formData.business_type_other}
+                                    onChange={(type) => {
+                                        setFormData((prev) => ({ ...prev, business_type: type }));
+                                        setFieldErrors((prev) => ({ ...prev, business_type: "", business_category: "" }));
+                                        setError("");
+                                    }}
+                                    onOtherChange={(text) => {
+                                        setFormData((prev) => ({ ...prev, business_type_other: text }));
+                                        setFieldErrors((prev) => ({ ...prev, business_type_other: "" }));
+                                    }}
+                                    error={fieldErrors.business_type || fieldErrors.business_category}
+                                    otherError={fieldErrors.business_type_other}
+                                />
+                            </div>
+
                             <div className="form-field full-width">
                                 <label htmlFor="business_name">
                                     Business name *
@@ -818,7 +906,7 @@ function BusinessOnboarding() {
                                     id="business_name"
                                     name="business_name"
                                     type="text"
-                                    placeholder="e.g. Glow Beauty Studio"
+                                    placeholder={businessTypeById(formData.business_type)?.example ?? "e.g. Glow Beauty Studio"}
                                     value={formData.business_name}
                                     onChange={handleChange}
                                     required
@@ -848,41 +936,6 @@ function BusinessOnboarding() {
                                 {fieldErrors.business_description && (
                                     <small className="field-error">
                                         {fieldErrors.business_description}
-                                    </small>
-                                )}
-                            </div>
-
-                            <div className="form-field">
-                                <label htmlFor="business_category">
-                                    Business category *
-                                </label>
-
-                                <select
-                                    id="business_category"
-                                    name="business_category"
-                                    value={formData.business_category}
-                                    onChange={handleChange}
-                                    required
-                                >
-                                    <option value="">
-                                        Select your category
-                                    </option>
-
-                                    {Object.entries(CATEGORY_LABELS).map(
-                                        ([value, label]) => (
-                                            <option
-                                                key={value}
-                                                value={value}
-                                            >
-                                                {label}
-                                            </option>
-                                        )
-                                    )}
-                                </select>
-
-                                {fieldErrors.business_category && (
-                                    <small className="field-error">
-                                        {fieldErrors.business_category}
                                     </small>
                                 )}
                             </div>
@@ -1023,7 +1076,7 @@ function BusinessOnboarding() {
                                 <p>
                                     What services does{" "}
                                     {business.business_name} offer?
-                                    Add your first service to get started.
+                                    Start from the suggestions, or add your own below.
                                 </p>
                             </div>
                         </div>
@@ -1033,6 +1086,14 @@ function BusinessOnboarding() {
                                 {serviceError}
                             </div>
                         )}
+
+                        <StarterServices
+                            type={businessTypeFor(business)}
+                            label={business.business_type_label || businessTypeFor(business).label}
+                            existing={services.map((s) => s.service_name)}
+                            onAdd={addStarterService}
+                            onEdit={editStarterService}
+                        />
 
                         <form
                             className="business-form service-form"
@@ -1048,7 +1109,7 @@ function BusinessOnboarding() {
                                         id="service_name"
                                         name="service_name"
                                         type="text"
-                                        placeholder="e.g. Hair Styling"
+                                        placeholder={`e.g. ${businessTypeFor(business).services[0]?.name ?? "Hair Styling"}`}
                                         value={serviceForm.service_name}
                                         onChange={handleServiceChange}
                                         required

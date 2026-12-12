@@ -8,7 +8,7 @@
  */
 
 /** Business category codes, as the backend stores them (business/models.py). */
-export type CategoryCode = "SC" | "BSC" | "SP" | "BCC" | "SPC";
+export type CategoryCode = "SC" | "BSC" | "SP" | "BCC" | "SPC" | "OTH";
 
 export const CATEGORY_SLUGS = [
     "salon",
@@ -62,6 +62,24 @@ export const CATEGORY_CODE: Record<CategorySlug, CategoryCode> = {
     braids: "SPC",
     tattoo: "SPC",
     pro: "SPC",
+};
+
+/**
+ * The trade each link preselects at "What do you do?" (ids from src/lib/businessTypes.ts,
+ * kept as plain strings so this file stays import-free). /pro covers several trades, so
+ * the owner picks.
+ */
+export const CATEGORY_TYPE: Record<CategorySlug, string | null> = {
+    salon: "salon",
+    barber: "barber",
+    spa: "spa",
+    clinic: "skin",
+    nails: "nails",
+    makeup: "makeup",
+    lashes: "lashes",
+    braids: "braids",
+    tattoo: "tattoo",
+    pro: null,
 };
 
 export const isCategorySlug = (value: string | null | undefined): value is CategorySlug =>

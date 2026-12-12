@@ -8,7 +8,8 @@ import { updateBusiness } from "../../lib/api/auth";
 import { mediaUrl, publicBookingUrl, updatePolicy } from "../../lib/api/bookings";
 import { fieldErrorsFrom, handleApiError } from "../../lib/api/handleErrors";
 import { shortTime } from "../../lib/format";
-import { CATEGORY_LABELS } from "../../types/business";
+import { BusinessTypePicker } from "../../components/BusinessTypePicker";
+import { businessTypeFor } from "../../lib/businessTypes";
 import type { BookingPolicy, NotifyChannel } from "../../types/bookings";
 import { Alert, Field, PageHeader, Section } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
@@ -298,7 +299,9 @@ function ProfileSection() {
     const [form, setForm] = useState({
         business_name: business.business_name,
         business_description: business.business_description,
-        business_category: business.business_category,
+        // Older businesses have no type yet: start from the one their category implies.
+        business_type: business.business_type || (business.business_category === "SPC" ? "" : businessTypeFor(business).id),
+        business_type_other: business.business_type_other || "",
         whatsapp_number: business.whatsapp_number,
         business_email: business.business_email,
         number_of_service_users: String(business.number_of_service_users ?? 1),
@@ -327,7 +330,11 @@ function ProfileSection() {
         setError("");
         setMessage("");
         const payload = new FormData();
-        Object.entries(form).forEach(([k, v]) => payload.append(k, v));
+        Object.entries(form).forEach(([k, v]) => {
+            // Leave the type out until one is picked, so older businesses keep their category.
+            if (k === "business_type" && !v) return;
+            payload.append(k, k === "business_type_other" && form.business_type !== "other" ? "" : v);
+        });
         try {
             if (logo) payload.append("business_logo", await shrinkLogo(logo));
             const updated = await updateBusiness(business.id, payload);
@@ -352,10 +359,14 @@ function ProfileSection() {
                     <Field label="Business name" tip="business_name" error={errors.business_name}>
                         <input value={form.business_name} onChange={(e) => setForm({ ...form, business_name: e.target.value })} required />
                     </Field>
-                    <Field label="Category" error={errors.business_category}>
-                        <select value={form.business_category} onChange={(e) => setForm({ ...form, business_category: e.target.value })}>
-                            {Object.entries(CATEGORY_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                        </select>
+                    <Field label="What you do" tip="business_type" hint="Sets your starter services and wording" error={errors.business_type || errors.business_type_other}>
+                        <BusinessTypePicker
+                            variant="select"
+                            value={form.business_type}
+                            other={form.business_type_other}
+                            onChange={(type) => setForm({ ...form, business_type: type })}
+                            onOtherChange={(text) => setForm({ ...form, business_type_other: text })}
+                        />
                     </Field>
                     <Field label="WhatsApp number" tip="whatsapp_number" error={errors.whatsapp_number}>
                         <input type="tel" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} required />

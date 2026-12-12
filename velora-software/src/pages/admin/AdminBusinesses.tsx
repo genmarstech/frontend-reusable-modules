@@ -56,7 +56,7 @@ export function AdminBusinesses() {
                                                     <span className="adm-biz-logo">{b.logo ? <img src={mediaUrl(b.logo) || ""} alt="" /> : b.name.charAt(0)}</span>
                                                     <span>
                                                         <b>{b.name}</b>
-                                                        <small>{b.category_label.replace(" Category", "")} · /book/{b.slug}</small>
+                                                        <small>{b.type_label || b.category_label.replace(" Category", "")} · /book/{b.slug}</small>
                                                     </span>
                                                 </Link>
                                             </td>
@@ -129,7 +129,7 @@ export function AdminBusinessDetail() {
             <Link to="/admin/businesses" className="adm-back"><ArrowLeft size={15} aria-hidden="true" /> All businesses</Link>
             <PageHeader
                 title={b.name}
-                text={`${b.category_label.replace(" Category", "")} · joined ${exact(b.created_at)}`}
+                text={`${b.type_label || b.category_label.replace(" Category", "")} · joined ${exact(b.created_at)}`}
                 actions={
                     <div className="adm-actions">
                         <a className="v-btn v-btn-ghost v-btn-small" href={publicBookingUrl(b.slug)} target="_blank" rel="noreferrer">

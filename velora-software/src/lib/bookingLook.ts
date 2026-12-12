@@ -33,6 +33,12 @@ const HERO: Record<ArtTheme, { src: string; phone: string; position: string }> =
     beauty: photo("spa", "60% 40%"),
     clinic: photo("clinic", "50% 40%"),
     barber: photo("barber", "70% 40%"),
+    // Trades beyond beauty: someone booking on their phone, which fits any of them.
+    general: {
+        src: "/images/marketing/features-online-booking.webp",
+        phone: "/images/marketing/features-online-booking.webp",
+        position: "50% 35%",
+    },
 };
 
 export function heroPhotoFor(theme: ArtTheme) {

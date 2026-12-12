@@ -324,6 +324,9 @@ export interface PublicBusiness {
     business_description: string;
     business_category: string;
     business_category_label: string;
+    /** "Tattoo & piercing", or the owner's own words for "Other" (newer servers). */
+    business_type?: string;
+    business_type_label?: string;
     business_logo: string | null;
     whatsapp_number: string;
     business_email: string;

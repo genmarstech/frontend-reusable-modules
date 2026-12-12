@@ -1,4 +1,4 @@
-import { CATEGORY_CODE, isCategorySlug, type CategoryCode, type CategorySlug } from "./categoryLinks";
+import { CATEGORY_CODE, CATEGORY_TYPE, isCategorySlug, type CategoryCode, type CategorySlug } from "./categoryLinks";
 
 /**
  * Remembers which category page (/salon, /tattoo ...) someone came from, so the
@@ -17,11 +17,12 @@ export function rememberSignupCategory(slug: CategorySlug) {
     }
 }
 
-export function readSignupCategory(): { slug: CategorySlug; code: CategoryCode } | null {
+export function readSignupCategory(): { slug: CategorySlug; code: CategoryCode; type: string | null } | null {
     try {
         const saved = JSON.parse(localStorage.getItem(KEY) || "null");
         if (!saved || !isCategorySlug(saved.slug) || Date.now() - Number(saved.at) > MAX_AGE_MS) return null;
-        return { slug: saved.slug, code: CATEGORY_CODE[saved.slug as CategorySlug] };
+        const slug = saved.slug as CategorySlug;
+        return { slug, code: CATEGORY_CODE[slug], type: CATEGORY_TYPE[slug] };
     } catch {
         return null;
     }

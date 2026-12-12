@@ -176,6 +176,13 @@ const MOTIFS: Record<string, (fill: string) => ReactNode> = {
             <path d="M17 21c1-3 4-5 7-5" />
         </>
     ),
+    // General: trades beyond beauty (fitness, photography, tutoring, car wash, clinics)
+    calendar: (f) => (
+        <>
+            <rect x="9" y="12" width="30" height="27" rx="4" fill={f} />
+            <path d="M9 20h30M17 8v8M31 8v8M16 27h4M22 27h4M28 27h4M16 33h4M22 33h4" />
+        </>
+    ),
     // Shared
     sparkle: (f) => <path d="M24 6c1.4 11 4 14.6 15 16-11 1.4-13.6 4-15 15-1.4-11-4-13.6-15-15 11-1.4 13.6-5 15-16Z" fill={f} />,
 };
@@ -185,6 +192,7 @@ const THEME_MOTIFS: Record<ArtTheme, { hero: string; side: [string, string, stri
     barber: { hero: "scissors", side: ["pole", "razor", "comb"], set: ["scissors", "pole", "razor", "comb", "brushShave"] },
     salon: { hero: "dryer", side: ["mirror", "scissors", "curl"], set: ["dryer", "comb", "mirror", "curl", "roundBrush"] },
     clinic: { hero: "dropper", side: ["jar", "drop", "leaf"], set: ["dropper", "jar", "drop", "leaf", "sparkle"] },
+    general: { hero: "calendar", side: ["leaf", "stones", "drop"], set: ["calendar", "leaf", "stones", "drop", "sparkle"] },
     beauty: { hero: "polish", side: ["lipstick", "makeupBrush", "compact"], set: ["polish", "lipstick", "makeupBrush", "compact", "sparkle"] },
 };
 

@@ -1,0 +1,187 @@
+/* "What do you do?" picker and starter services (BusinessTypePicker, StarterServices).
+   Colours come from the theme variables where they exist, with the current palette as fallback. */
+
+.btp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 10px;
+}
+
+.btp-option {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 64px;
+    padding: 11px 12px;
+    border: 1px solid var(--v-border, #e5e5dd);
+    border-radius: 12px;
+    background: var(--v-surface, #fff);
+    color: var(--v-ink, #292e28);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.btp-option:hover { border-color: #c9d0c3; }
+
+.btp-option:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(130, 151, 123, .22);
+}
+
+.btp-option.is-picked {
+    border-color: var(--v-primary, #3e5948);
+    background: #f2f5ef;
+    box-shadow: inset 0 0 0 1px var(--v-primary, #3e5948);
+}
+
+.btp-option.is-other { border-style: dashed; }
+.btp-option.is-other.is-picked { border-style: solid; }
+
+.btp-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #eef1ea;
+    color: var(--v-primary, #3e5948);
+}
+
+.btp-option.is-picked .btp-icon {
+    background: var(--v-primary, #3e5948);
+    color: #fff;
+}
+
+.btp-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.btp-text strong { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.btp-text small { font-size: 12px; color: var(--v-muted, #7f877f); line-height: 1.3; }
+
+.btp-other {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btp-other label { font-size: 13px; font-weight: 600; }
+
+.btp-other input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid var(--v-border, #e5e5dd);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-size: 16px;
+}
+
+/* ---------- Starter services ---------- */
+
+.starter {
+    margin: 0 0 22px;
+    padding: 18px;
+    border: 1px solid var(--v-border, #e5e5dd);
+    border-radius: 14px;
+    background: #fafbf8;
+}
+
+.starter-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.starter-head h3 { margin: 0 0 4px; font-size: 15px; }
+.starter-head p { margin: 0; font-size: 13px; color: var(--v-muted, #7f877f); }
+
+.starter-all {
+    flex: none;
+    padding: 9px 14px;
+    border: 1px solid var(--v-primary, #3e5948);
+    border-radius: 999px;
+    background: var(--v-primary, #3e5948);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.starter-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.starter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--v-border, #ebe8de);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.starter-item.is-added { opacity: .7; }
+.starter-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.starter-info strong { font-size: 13.5px; font-weight: 600; }
+.starter-info small { font-size: 12px; color: var(--v-muted, #7f877f); }
+
+.starter-actions { display: flex; gap: 6px; flex: none; }
+
+.starter-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.starter-add {
+    border: 1px solid var(--v-primary, #3e5948);
+    background: #fff;
+    color: var(--v-primary, #3e5948);
+}
+
+.starter-edit {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--v-muted, #6b736b);
+}
+
+.starter-actions button:disabled, .starter-all:disabled { opacity: .55; cursor: default; }
+
+.starter-added {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--v-sage, #4f7058);
+}
+
+@media (max-width: 560px) {
+    .btp-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btp-option { min-height: 58px; padding: 9px; gap: 8px; }
+    .btp-icon { width: 32px; height: 32px; }
+    .btp-text small { display: none; }
+    .starter { padding: 14px; }
+    .starter-head { flex-direction: column; }
+    .starter-item { flex-wrap: wrap; }
+}
+
+.form-field .form-label { font-size: 13px; font-weight: 600; }
