@@ -32,8 +32,8 @@
 }
 
 .ch-alerts .ch-icon { width: 34px; height: 34px; }
-.ch-icon-telegram { background: #e8f0ec; }
-.ch-icon-whatsapp { background: #eaf0e1; }
+.ch-icon-telegram { background: #f2e6e9; }
+.ch-icon-whatsapp { background: #e3f2e8; }
 
 .ch-status {
     display: inline-flex;
@@ -99,7 +99,7 @@
     height: 20px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 1px 3px rgba(31, 43, 36, 0.2);
+    box-shadow: 0 1px 3px rgba(19, 55, 42, 0.2);
     transition: transform 0.15s;
 }
 

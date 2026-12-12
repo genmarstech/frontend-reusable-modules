@@ -59,8 +59,8 @@ export function SpaProps() {
             <path d="M26 214h318" stroke="#ddd5c6" strokeWidth="2" />
             <path d="M40 232c40-6 70 4 110-2M210 244c30-4 60 2 100-4" stroke="#e2dacb" strokeWidth="2" fill="none" />
             {/* eucalyptus sprig */}
-            <g fill="#8fa88f">
-                <path d="M86 214C84 160 92 112 110 70" stroke="#6f8a72" strokeWidth="2.5" fill="none" />
+            <g fill="#d2658d">
+                <path d="M86 214C84 160 92 112 110 70" stroke="#c1386a" strokeWidth="2.5" fill="none" />
                 {[
                     [104, 86, -30],
                     [94, 112, 25],
@@ -78,10 +78,10 @@ export function SpaProps() {
             <path d="M149 98V80h-26" stroke="#c9a46a" strokeWidth="7" strokeLinecap="round" fill="none" />
             <rect x="130" y="150" width="38" height="30" rx="4" fill="#fbf8f2" />
             {/* rolled towel */}
-            <rect x="182" y="150" width="150" height="64" rx="32" fill="#56705b" />
-            <ellipse cx="300" cy="182" rx="32" ry="32" fill="#4a6350" />
-            <path d="M300 160c10 0 18 10 18 22s-8 22-18 22-14-8-14-16 6-14 12-14" stroke="#3c5242" strokeWidth="4" fill="none" />
-            <path d="M200 158v48M216 154v56M232 152v60M248 152v60M264 154v56" stroke="#4d6752" strokeWidth="3" opacity=".6" />
+            <rect x="182" y="150" width="150" height="64" rx="32" fill="#a62046" />
+            <ellipse cx="300" cy="182" rx="32" ry="32" fill="#911c3d" />
+            <path d="M300 160c10 0 18 10 18 22s-8 22-18 22-14-8-14-16 6-14 12-14" stroke="#771732" strokeWidth="4" fill="none" />
+            <path d="M200 158v48M216 154v56M232 152v60M248 152v60M264 154v56" stroke="#971d3f" strokeWidth="3" opacity=".6" />
         </svg>
     );
 }

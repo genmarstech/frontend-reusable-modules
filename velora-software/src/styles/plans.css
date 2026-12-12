@@ -6,15 +6,15 @@
 ========================================= */
 
 :root {
-    --plan-ink: #1f2a24;
-    --plan-green: #3e5948;
-    --plan-green-deep: #2f4638;
-    --plan-sage: #627c69;
+    --plan-ink: #143529;
+    --plan-green: #8a1538;
+    --plan-green-deep: #1a5b43;
+    --plan-sage: #a3264f;
     --plan-muted: #6f766f;
     --plan-cream: #f8f5ee;
     --plan-card: #fffdf8;
     --plan-line: #e7e2d6;
-    --plan-mist: #edf2ec;
+    --plan-mist: #f9e6eb;
 }
 
 /* ---------- Cards ---------- */
@@ -37,19 +37,19 @@
     border: 1px solid var(--plan-line);
     border-radius: 22px;
     background: var(--plan-card);
-    box-shadow: 0 1px 2px rgba(29, 40, 34, .03), 0 14px 34px rgba(29, 40, 34, .06);
+    box-shadow: 0 1px 2px rgba(18, 51, 39, .03), 0 14px 34px rgba(18, 51, 39, .06);
     color: var(--plan-ink);
     transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
 .plan-card.is-popular {
-    border-color: #c9d6c7;
-    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 22px 44px rgba(62, 89, 72, .14);
+    border-color: #dbc2c8;
+    box-shadow: 0 1px 2px rgba(18, 51, 39, .04), 0 22px 44px rgba(127, 24, 53, .14);
 }
 
 .plan-card.is-selected {
     border-color: var(--plan-green);
-    box-shadow: 0 0 0 2px var(--plan-green), 0 22px 44px rgba(62, 89, 72, .16);
+    box-shadow: 0 0 0 2px var(--plan-green), 0 22px 44px rgba(127, 24, 53, .16);
 }
 
 .plan-badge {
@@ -132,7 +132,7 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    color: #3c4740;
+    color: #47403c;
 }
 
 .plan-features li.is-limit {
@@ -189,7 +189,7 @@
 }
 
 .plan-button:focus-visible {
-    outline: 3px solid #a8bea9;
+    outline: 3px solid #f3b6c9;
     outline-offset: 2px;
 }
 
@@ -197,7 +197,7 @@
     max-width: 720px;
     margin: 0 auto 38px;
     padding: 14px 22px;
-    border: 1px dashed #b8c9b6;
+    border: 1px dashed #cfb0b8;
     border-radius: 999px;
     background: var(--plan-mist);
     color: var(--plan-green-deep);
@@ -256,7 +256,7 @@
 
 .pricing-faq dd {
     margin: 0;
-    color: #4f5a53;
+    color: #5a534f;
     line-height: 1.55;
 }
 
@@ -357,7 +357,7 @@
 
 .plan-intro > p {
     margin: 0 auto 24px;
-    color: #4f5a53;
+    color: #5a534f;
     font-size: 16.5px;
     line-height: 1.55;
 }
@@ -404,7 +404,7 @@
     border: 1px solid var(--plan-line);
     border-radius: 22px;
     background: var(--plan-card);
-    box-shadow: 0 14px 34px rgba(29, 40, 34, .07);
+    box-shadow: 0 14px 34px rgba(18, 51, 39, .07);
     scroll-margin: 40px;
 }
 
@@ -417,7 +417,7 @@
 
 .plan-pay p {
     margin: 0;
-    color: #4f5a53;
+    color: #5a534f;
     line-height: 1.5;
 }
 
@@ -443,7 +443,7 @@
 
 .plan-field input:focus {
     border-color: var(--plan-green);
-    outline: 3px solid rgba(98, 124, 105, .2);
+    outline: 3px solid rgba(186, 36, 78, .2);
 }
 
 .plan-notice {
@@ -474,7 +474,7 @@
     border: 1px solid var(--plan-line);
     border-radius: 26px;
     background: var(--plan-card);
-    box-shadow: 0 14px 34px rgba(29, 40, 34, .07);
+    box-shadow: 0 14px 34px rgba(18, 51, 39, .07);
     text-align: center;
 }
 
@@ -484,7 +484,7 @@
 
 .plan-result p {
     margin: 0 0 18px;
-    color: #4f5a53;
+    color: #5a534f;
     line-height: 1.55;
 }
 
@@ -528,8 +528,8 @@
 }
 
 @keyframes plan-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(98, 124, 105, .25); }
-    50% { box-shadow: 0 0 0 14px rgba(98, 124, 105, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(186, 36, 78, .25); }
+    50% { box-shadow: 0 0 0 14px rgba(186, 36, 78, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -611,7 +611,7 @@
 
 .plan-limit-link a,
 .form-error a {
-    color: #3e5948;
+    color: #8a1538;
     text-decoration: underline;
 }
 
@@ -659,7 +659,7 @@
     gap: 12px;
     margin: 0 0 20px;
     padding: 12px 16px;
-    border: 1px solid #d9e2d6;
+    border: 1px solid #e6d2d7;
     border-radius: 14px;
     background: var(--plan-mist);
     color: var(--plan-green-deep);
@@ -736,7 +736,7 @@
     gap: 16px;
     margin: 0 0 22px;
     padding: 18px 22px;
-    border: 1px solid #d9e2d6;
+    border: 1px solid #e6d2d7;
     border-radius: 20px;
     background: var(--plan-mist);
     color: var(--plan-green-deep);
@@ -790,7 +790,7 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 6px;
-    color: var(--v-primary, #627c69);
+    color: var(--v-primary, #a3264f);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.18em;

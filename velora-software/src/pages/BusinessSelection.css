@@ -5,10 +5,10 @@
 ========================================= */
 
 .bsx {
-    --bsx-ink: #1f2a24;
-    --bsx-green: #3e5948;
-    --bsx-green-deep: #2f4638;
-    --bsx-sage: #627c69;
+    --bsx-ink: #143529;
+    --bsx-green: #8a1538;
+    --bsx-green-deep: #1a5b43;
+    --bsx-sage: #a3264f;
     --bsx-muted: #6f766f;
     --bsx-cream: #f8f5ee;
     --bsx-card: #fffdf8;
@@ -136,7 +136,7 @@
 }
 
 .bsx-links a {
-    color: #2c3830;
+    color: #204437;
     font-size: 15px;
     text-decoration: none;
     transition: color .15s;
@@ -164,7 +164,7 @@
     height: 40px;
     border-radius: 50%;
     background: var(--bsx-green);
-    color: #f8f7f2;
+    color: #fbf5ee;
     font-size: 16px;
     font-weight: 600;
 }
@@ -180,7 +180,7 @@
     border: 1px solid var(--bsx-line);
     border-radius: 16px;
     background: #fffefb;
-    box-shadow: 0 18px 40px rgba(29, 40, 34, .12);
+    box-shadow: 0 18px 40px rgba(18, 51, 39, .12);
 }
 
 .bsx-menu-user {
@@ -204,7 +204,7 @@
     border: 0;
     border-radius: 10px;
     background: none;
-    color: #2c3830;
+    color: #204437;
     font: inherit;
     font-size: 14px;
     cursor: pointer;
@@ -246,7 +246,7 @@
     content: "";
     width: 28px;
     height: 1px;
-    background: #b9c4b5;
+    background: #c8b1b6;
 }
 
 .bsx-intro h1 {
@@ -284,7 +284,7 @@
     font-size: 16.5px;
     font-weight: 500;
     text-decoration: none;
-    box-shadow: 0 10px 24px rgba(47, 70, 56, .22);
+    box-shadow: 0 10px 24px rgba(26, 91, 67, .22);
     cursor: pointer;
     transition: background .15s, transform .15s, box-shadow .15s;
 }
@@ -292,7 +292,7 @@
 .bsx-create:hover {
     background: var(--bsx-green-deep);
     transform: translateY(-1px);
-    box-shadow: 0 14px 28px rgba(47, 70, 56, .26);
+    box-shadow: 0 14px 28px rgba(26, 91, 67, .26);
 }
 
 /* ---------- Business cards ---------- */
@@ -316,18 +316,18 @@
     border: 1px solid var(--bsx-line);
     border-radius: 22px;
     background: var(--bsx-card);
-    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 18px 40px rgba(29, 40, 34, .07);
+    box-shadow: 0 1px 2px rgba(18, 51, 39, .04), 0 18px 40px rgba(18, 51, 39, .07);
     text-align: center;
     transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 
 .bsx-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 24px 48px rgba(29, 40, 34, .11);
+    box-shadow: 0 1px 2px rgba(18, 51, 39, .04), 0 24px 48px rgba(18, 51, 39, .11);
 }
 
 .bsx-card.is-default {
-    border: 1.5px solid #6f8b74;
+    border: 1.5px solid #c2386b;
 }
 
 .bsx-cover {
@@ -355,7 +355,7 @@
     gap: 6px;
     padding: 6px 12px 6px 7px;
     border-radius: 999px;
-    background: rgba(47, 70, 56, .9);
+    background: rgba(26, 91, 67, .9);
     color: #fbfaf5;
     font-size: 13px;
     font-weight: 500;
@@ -380,7 +380,7 @@
     border: 3px solid var(--bsx-card);
     border-radius: 50%;
     background: #f1eee5;
-    color: #2f3a33;
+    color: #244539;
     position: relative;
     z-index: 1;
 }
@@ -439,11 +439,11 @@
 
 .bsx-card.is-default .bsx-open {
     border-color: transparent;
-    background: #e7eadc;
+    background: #eed8dd;
 }
 
-.bsx-card:hover .bsx-open { border-color: #b9c4b5; background: #f2f3ea; }
-.bsx-card.is-default:hover .bsx-open { background: #dde2d0; }
+.bsx-card:hover .bsx-open { border-color: #c8b1b6; background: #f6e7eb; }
+.bsx-card.is-default:hover .bsx-open { background: #e7cbd2; }
 
 .bsx-open:focus-visible { outline: 2px solid var(--bsx-sage); outline-offset: 2px; }
 
@@ -456,13 +456,13 @@
     gap: 14px;
     margin: 44px auto 22px;
     max-width: 560px;
-    color: #5b6f5f;
+    color: #6f625b;
 }
 
 .bsx-divider span {
     flex: 1;
     height: 1px;
-    background: linear-gradient(to var(--dir, right), transparent, #c9cec2);
+    background: linear-gradient(to var(--dir, right), transparent, #d2bec3);
 }
 
 .bsx-divider span:last-child { --dir: left; }
@@ -477,7 +477,7 @@
     border: 1px solid var(--bsx-line);
     border-radius: 999px;
     background: rgba(243, 240, 231, .85);
-    color: #3a443d;
+    color: #304e43;
 }
 
 .bsx-hint > svg { flex: none; color: #4a3f2f; }
@@ -517,7 +517,7 @@
 .bsx-spinner {
     width: 30px;
     height: 30px;
-    border: 3px solid #dfe3d8;
+    border: 3px solid #e6d5d9;
     border-top-color: var(--bsx-green);
     border-radius: 50%;
     animation: bsx-spin .8s linear infinite;
@@ -585,7 +585,7 @@
     border: 1px solid var(--bsx-line);
     border-radius: 22px;
     background: rgba(251, 250, 245, .92);
-    color: #3a443d;
+    color: #304e43;
 }
 
 .bsx-resume p { flex: 1; margin: 0; font-size: 15px; line-height: 1.5; }
@@ -596,7 +596,7 @@
 .bsx-resume-discard {
     border: 0;
     background: none;
-    color: #5c6a60;
+    color: #6a615c;
     font: inherit;
     font-size: 14.5px;
     text-decoration: underline;

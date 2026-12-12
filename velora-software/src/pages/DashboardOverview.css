@@ -1,8 +1,8 @@
 .dashboard-overview {
     min-height: 100vh;
     padding: 32px;
-    background: #f8f7f2;
-    color: #26332c;
+    background: #fbf5ee;
+    color: #194032;
     font-family: "DM Sans", sans-serif;
 }
 
@@ -19,7 +19,7 @@
     font-family: "Playfair Display", serif;
     font-size: 32px;
     font-weight: 600;
-    color: #26332c;
+    color: #194032;
 }
 
 .dashboard-overview-header p {
@@ -48,7 +48,7 @@
 }
 
 .overview-stat-card:hover {
-    box-shadow: 0 8px 24px rgba(38, 51, 44, 0.06);
+    box-shadow: 0 8px 24px rgba(25, 64, 50, 0.06);
 }
 
 .overview-stat-icon {
@@ -59,8 +59,8 @@
     height: 52px;
     flex-shrink: 0;
     border-radius: 14px;
-    background: #edf2ec;
-    color: #55745e;
+    background: #f9e6eb;
+    color: #8a1538;
 }
 
 .overview-stat-icon svg {
@@ -79,7 +79,7 @@
     font-family: "Playfair Display", serif;
     font-size: 30px;
     font-weight: 600;
-    color: #26332c;
+    color: #194032;
 }
 
 /* General sections */
@@ -104,7 +104,7 @@
     font-family: "Playfair Display", serif;
     font-size: 23px;
     font-weight: 600;
-    color: #26332c;
+    color: #194032;
 }
 
 .overview-section-heading p {
@@ -116,8 +116,8 @@
 .overview-section-heading > span {
     padding: 8px 13px;
     border-radius: 30px;
-    background: #edf2ec;
-    color: #55745e;
+    background: #f9e6eb;
+    color: #8a1538;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
@@ -143,7 +143,7 @@
 }
 
 .service-card:hover {
-    border-color: #bdcdbf;
+    border-color: #ebc3ce;
     transform: translateY(-2px);
 }
 
@@ -155,8 +155,8 @@
     height: 40px;
     flex-shrink: 0;
     border-radius: 11px;
-    background: #edf2ec;
-    color: #55745e;
+    background: #f9e6eb;
+    color: #8a1538;
 }
 
 .service-details {
@@ -165,7 +165,7 @@
 
 .service-details h3 {
     margin: 2px 0 7px;
-    color: #35443a;
+    color: #265342;
     font-size: 14px;
     font-weight: 600;
 }
@@ -196,7 +196,7 @@
 }
 
 .staff-card:hover {
-    border-color: #bdcdbf;
+    border-color: #ebc3ce;
 }
 
 .staff-avatar {
@@ -207,8 +207,8 @@
     height: 46px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #e7eee5;
-    color: #49634e;
+    background: #f1e2e6;
+    color: #901c3d;
     font-family: "Playfair Display", serif;
     font-size: 19px;
     font-weight: 600;
@@ -221,7 +221,7 @@
 
 .staff-details h3 {
     margin: 0 0 5px;
-    color: #35443a;
+    color: #265342;
     font-size: 14px;
     font-weight: 600;
 }
@@ -242,8 +242,8 @@
 }
 
 .staff-status.available {
-    background: #e9f3e9;
-    color: #4d8056;
+    background: #e3f2e8;
+    color: #0e6b3e;
 }
 
 .staff-status.unavailable {
@@ -259,10 +259,10 @@
     justify-content: center;
     padding: 42px 20px;
     text-align: center;
-    border: 1px dashed #dfe4dc;
+    border: 1px dashed #e6dadd;
     border-radius: 13px;
     background: #fdfdfa;
-    color: #829184;
+    color: #918782;
 }
 
 .overview-empty-state > span {
@@ -271,12 +271,12 @@
 
 .overview-empty-state svg {
     margin-bottom: 14px;
-    color: #78917b;
+    color: #c84173;
 }
 
 .overview-empty-state h3 {
     margin: 0 0 7px;
-    color: #35443a;
+    color: #265342;
     font-size: 15px;
 }
 
@@ -370,8 +370,8 @@
     padding: 9px 12px;
     border: 1px solid #e0ddd2;
     border-radius: 10px;
-    background: #f8f7f2;
-    color: #26332c;
+    background: #fbf5ee;
+    color: #194032;
     font: inherit;
     font-size: 13px;
 }

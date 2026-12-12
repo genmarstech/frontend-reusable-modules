@@ -22,7 +22,7 @@ const K = "/brand-kit";
 export const LOGOS: Asset[] = [
     { label: "Logo, ink", file: `${K}/logo/velora-logo-ink.png`, size: "883 × 272", use: "Mark + wordmark on light backgrounds. Transparent." },
     { label: "Logo, cream", file: `${K}/logo/velora-logo-cream.png`, size: "883 × 272", use: "For deep green or photo backgrounds. Transparent.", dark: true },
-    { label: "Mark (vector)", file: "/favicon.svg", size: "Vector", use: "The leaf mark on its green tile. Scales to any size.", download: "velora-mark.svg" },
+    { label: "Mark (vector)", file: "/favicon.svg", size: "Vector", use: "The leaf mark on its maroon tile. Scales to any size.", download: "velora-mark.svg" },
     { label: "Mark, large", file: `${K}/logo/velora-mark-1024.png`, size: "1024 × 1024", use: "Rounded tile with transparent corners, for print and slides." },
     { label: "Email logo", file: "/brand/email-logo.png", size: "264 × 64", use: "Top of every Velora email. The backend links to this file." },
     { label: "Link preview", file: "/og-image.png", size: "1200 × 630", use: "What WhatsApp, Facebook, X and LinkedIn show for getvelora.co.ke.", wide: true },
@@ -33,20 +33,21 @@ export const LOGOS: Asset[] = [
 ];
 
 export const COLOURS = [
-    { name: "Cream", hex: "#f8f7f2", role: "Page background", light: true },
-    { name: "Ink", hex: "#202b26", role: "Headings and text" },
-    { name: "Deep green", hex: "#3e5948", role: "Mark, buttons, CTA band" },
-    { name: "Deep green, dark", hex: "#354c3d", role: "Button hover, dark bands" },
-    { name: "Sage", hex: "#627c69", role: "Accents, italic headline half" },
-    { name: "Light sage", hex: "#a8bea9", role: "Mark leaf, accents on dark", light: true },
-    { name: "Mist", hex: "#edf2ec", role: "Soft fills", light: true },
-    { name: "Sand", hex: "#efe6d6", role: "Warm accent in illustrations", light: true },
+    { name: "Cream", hex: "#fbf5ee", role: "Page background", light: true },
+    { name: "Maroon", hex: "#8a1538", role: "Mark tile, buttons, accents, italic headline half" },
+    { name: "Maroon, dark", hex: "#6e0f2c", role: "Button hover" },
+    { name: "Deep green", hex: "#0f3d2e", role: "Headings, dark bands, footer" },
+    { name: "Green", hex: "#0e6b3e", role: "Success: confirmed, paid, enabled" },
+    { name: "Gold", hex: "#e0a030", role: "Bud in the mark, underline swoosh" },
+    { name: "Pink", hex: "#f3b6c9", role: "Mark leaf, accents on dark", light: true },
+    { name: "Blush", hex: "#f9e6eb", role: "Soft fills, active menu item", light: true },
+    { name: "Ink", hex: "#1e1a17", role: "Body text" },
 ];
 
 export const FONTS = [
     {
         name: "Playfair Display",
-        use: "Headings and the wordmark. Second half of a headline in sage italic.",
+        use: "Headings and the wordmark. Second half of a headline in maroon italic.",
         sample: "Beautifully managed.",
         italic: "Effortlessly organised.",
         css: `font-family: "Playfair Display", serif;`,

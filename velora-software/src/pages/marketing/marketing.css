@@ -108,7 +108,7 @@
   gap: 60px;
   padding: 40px;
   background: white;
-  border: 1px solid #ebede6;
+  border: 1px solid #efe4e7;
   border-radius: 12px;
 }
 
@@ -157,7 +157,7 @@
 .feature-row-text li {
   display: flex;
   gap: 10px;
-  color: #4d5a52;
+  color: #5a514d;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -253,7 +253,7 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 80px 7% 110px;
-  color: #4d5a52;
+  color: #5a514d;
   font-size: 14px;
   line-height: 1.85;
 }
@@ -295,7 +295,7 @@
 }
 
 .velora-footer > nav a {
-  color: #c2c9c1;
+  color: #c9c4c1;
   font-size: 12px;
 }
 

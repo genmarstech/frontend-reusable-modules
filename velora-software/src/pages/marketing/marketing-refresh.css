@@ -3,13 +3,13 @@
    Loaded after Home.css and marketing.css. */
 
 :root {
-  --velora-bg: #f7f4ee;
-  --velora-dark: #1d2822;
-  --velora-green: #4f7058;
-  --velora-green-dark: #3e5948;
+  --velora-bg: #fbf5ee;
+  --velora-dark: #0f3d2e;
+  --velora-green: #a01f43;
+  --velora-green-dark: #8a1538;
   --velora-border: #e9e4d8;
   --velora-card: #fffefb;
-  --velora-shadow: 0 1px 2px rgba(29, 40, 34, .03), 0 14px 34px rgba(29, 40, 34, .06);
+  --velora-shadow: 0 1px 2px rgba(18, 51, 39, .03), 0 14px 34px rgba(18, 51, 39, .06);
 }
 
 .velora-home {
@@ -20,7 +20,7 @@
 
 .velora-header.is-scrolled,
 .velora-header.is-open {
-  background: rgba(247, 244, 238, .9);
+  background: rgba(251, 245, 238, .9);
 }
 
 .velora-nav {
@@ -38,7 +38,7 @@
 
 .nav-links a,
 .nav-dropdown-toggle {
-  color: #26332c;
+  color: #194032;
   font-size: 15.5px;
   font-weight: 500;
 }
@@ -90,7 +90,7 @@
   border: 1px solid var(--velora-border);
   border-radius: 20px;
   background: var(--velora-card);
-  box-shadow: 0 24px 60px rgba(29, 40, 34, .14);
+  box-shadow: 0 24px 60px rgba(18, 51, 39, .14);
   transform: translateX(-50%);
   animation: velora-fade-in .15s ease;
 }
@@ -153,7 +153,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #ecefe6;
+  background: #f2e3e7;
   color: var(--velora-green-dark);
 }
 
@@ -186,7 +186,7 @@
 }
 
 .login-link {
-  color: #26332c;
+  color: #194032;
   font-size: 15.5px;
   font-weight: 500;
 }
@@ -254,14 +254,14 @@
   bottom: -.3em;
   width: 62%;
   height: .32em;
-  color: #8fa88f;
+  color: #d2658d;
   opacity: .9;
 }
 
 .hero2-description {
   max-width: 600px;
   margin: 34px 0 30px;
-  color: #3d4a42;
+  color: #4a413d;
   font-size: clamp(16px, 1.2vw, 19px);
   line-height: 1.6;
 }
@@ -283,12 +283,12 @@
   color: #fff;
   font-size: 17px;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(62, 89, 72, .22);
+  box-shadow: 0 10px 24px rgba(127, 24, 53, .22);
   transition: background-color .2s, transform .2s;
 }
 
 .hero2-primary:hover {
-  background: #2f463a;
+  background: #6e0f2c;
   transform: translateY(-2px);
 }
 
@@ -297,7 +297,7 @@
   align-items: center;
   gap: 14px;
   padding-bottom: 6px;
-  border-bottom: 1.5px solid #b9bdb2;
+  border-bottom: 1.5px solid #bdb6b2;
   color: var(--velora-dark);
   font-size: 17px;
   font-weight: 600;
@@ -331,7 +331,7 @@
   gap: 10px;
   padding: 0 20px;
   border-left: 1px solid #d8d4c8;
-  color: #3d4a42;
+  color: #4a413d;
   font-size: 15px;
 }
 
@@ -361,7 +361,7 @@
   width: 46%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #cfd9c4 0%, #dbe2d0 60%, rgba(219, 226, 208, 0) 72%);
+  background: radial-gradient(circle at 50% 40%, #dfbec6 0%, #e7cbd2 60%, rgba(231, 203, 210, 0) 72%);
 }
 
 .hero2-leaves {
@@ -370,7 +370,7 @@
   right: 0;
   z-index: 0;
   width: 150px;
-  color: #6f8c75;
+  color: #c3386b;
   opacity: .75;
   transform: scaleX(-1);
 }
@@ -383,9 +383,9 @@
   border-radius: 26px;
   background: linear-gradient(145deg, #ffffff, #f2efe8);
   box-shadow:
-    0 0 0 1px rgba(29, 40, 34, .06),
-    0 40px 80px rgba(29, 40, 34, .14),
-    0 12px 24px rgba(29, 40, 34, .08);
+    0 0 0 1px rgba(18, 51, 39, .06),
+    0 40px 80px rgba(18, 51, 39, .14),
+    0 12px 24px rgba(18, 51, 39, .08);
   transform: perspective(2200px) rotateY(-7deg) rotateX(2deg);
   transform-origin: left center;
 }
@@ -523,7 +523,7 @@
 }
 
 .final-cta > span {
-  color: #bdcbbb;
+  color: #d0b6bd;
 }
 
 .page-intro h1,
@@ -595,7 +595,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  background: #edf0e7;
+  background: #f3e4e8;
 }
 
 .industry-card-media img {

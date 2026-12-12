@@ -16,8 +16,8 @@ html {
 body {
     margin: 0;
     font-family: "DM Sans", sans-serif;
-    background: #f8f7f2;
-    color: #202b26;
+    background: #fbf5ee;
+    color: #15362a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -49,7 +49,7 @@ a {
     gap: 12px;
     min-height: 100vh;
     padding: 24px;
-    background: #f8f7f2;
+    background: #fbf5ee;
     color: #89918a;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
@@ -58,7 +58,7 @@ a {
 
 .app-loading h1 {
     margin: 0;
-    color: #26332c;
+    color: #194032;
     font-family: "Playfair Display", serif;
     font-size: 32px;
     font-weight: 600;
@@ -73,8 +73,8 @@ a {
 .app-spinner {
     width: 28px;
     height: 28px;
-    border: 3px solid #edf2ec;
-    border-top-color: #55745e;
+    border: 3px solid #f9e6eb;
+    border-top-color: #8a1538;
     border-radius: 50%;
     animation: app-rotate 0.8s linear infinite;
 }

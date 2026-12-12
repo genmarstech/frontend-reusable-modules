@@ -2,7 +2,7 @@
 .business-onboarding {
     min-height: 100vh;
     background: #faf9f6;
-    color: #252b25;
+    color: #1f312a;
     font-family: "DM Sans", sans-serif;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .velora-logo span {
-    color: #82977b;
+    color: #ca4878;
 }
 
 .onboarding-account {
@@ -38,8 +38,8 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #e7ede3;
-    color: #526a4d;
+    background: #f0e0e4;
+    color: #9a1d41;
     font-weight: 700;
 }
 
@@ -64,7 +64,7 @@
 }
 
 .onboarding-step {
-    color: #819477;
+    color: #c84374;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -79,7 +79,7 @@
 }
 
 .onboarding-intro h1 span {
-    color: #82977b;
+    color: #ca4878;
 }
 
 .onboarding-intro p {
@@ -99,7 +99,7 @@
 .progress-track {
     flex: 1;
     height: 5px;
-    background: #e8e9e2;
+    background: #ebe0e3;
     border-radius: 20px;
     overflow: hidden;
 }
@@ -107,7 +107,7 @@
 .progress-fill {
     width: 50%;
     height: 100%;
-    background: #82977b;
+    background: #ca4878;
     border-radius: 20px;
 }
 
@@ -170,7 +170,7 @@
     border: 1px solid #e5e5dd;
     border-radius: 7px;
     background: #fff;
-    color: #292e28;
+    color: #22342d;
     font: inherit;
     font-size: 13px;
     outline: none;
@@ -180,8 +180,8 @@
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-    border-color: #82977b;
-    box-shadow: 0 0 0 3px rgba(130, 151, 123, 0.12);
+    border-color: #ca4878;
+    box-shadow: 0 0 0 3px rgba(202, 72, 120, 0.12);
 }
 
 .form-field textarea {
@@ -192,9 +192,9 @@
     min-height: 145px;
     display: grid;
     place-items: center;
-    border: 1px dashed #c9d0c3;
+    border: 1px dashed #d4bfc4;
     border-radius: 8px;
-    background: #fafbf8;
+    background: #fcf7f8;
     cursor: pointer;
     overflow: hidden;
 }
@@ -212,8 +212,8 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #e7ede3;
-    color: #526a4d;
+    background: #f0e0e4;
+    color: #9a1d41;
     font-size: 22px;
 }
 
@@ -248,14 +248,14 @@
 }
 
 .form-footer p strong {
-    color: #4e6248;
+    color: #8f1b3c;
 }
 
 .form-footer button {
     padding: 14px 22px;
     border: none;
     border-radius: 6px;
-    background: #354b37;
+    background: #6e0f2c;
     color: #fff;
     font-weight: 600;
     font-size: 13px;
@@ -268,7 +268,7 @@
 }
 
 .form-footer button:hover {
-    background: #263a29;
+    background: #6e0f2c;
 }
 
 .onboarding-loading {
@@ -284,8 +284,8 @@
 .onboarding-spinner {
     width: 30px;
     height: 30px;
-    border: 3px solid #e5e9e1;
-    border-top-color: #82977b;
+    border: 3px solid #ebdfe2;
+    border-top-color: #ca4878;
     border-radius: 50%;
     animation: onboarding-spin 0.8s linear infinite;
 }
@@ -393,8 +393,8 @@
 .review-logo-placeholder {
     display: grid;
     place-items: center;
-    background: #eaf0e6;
-    color: #3e5948;
+    background: #f3e3e7;
+    color: #8a1538;
     font-size: 30px;
     font-weight: 700;
 }
@@ -408,8 +408,8 @@
     display: inline-block;
     padding: 5px 11px;
     border-radius: 30px;
-    background: #eef3eb;
-    color: #3e5948;
+    background: #f5e9ec;
+    color: #8a1538;
     font-size: 12px;
     font-weight: 600;
 }
@@ -448,12 +448,12 @@
 .review-notice {
     margin-top: 22px;
     padding: 17px 19px;
-    background: #f6f8f3;
+    background: #f9f2f3;
     border-radius: 10px;
 }
 
 .review-notice strong {
-    color: #263a29;
+    color: #164a37;
     font-size: 14px;
 }
 
@@ -481,7 +481,7 @@
     border: none;
     border-radius: 8px;
     padding: 14px 20px;
-    background: #3e5948;
+    background: #8a1538;
     color: white;
     font-weight: 600;
     cursor: pointer;
@@ -491,7 +491,7 @@
 }
 
 .review-footer button:hover {
-    background: #324a3b;
+    background: #6e0f2c;
 }
 
 .review-footer button span {
@@ -540,7 +540,7 @@
 .service-availability input {
     width: 17px;
     height: 17px;
-    accent-color: #3e5948;
+    accent-color: #8a1538;
 }
 
 .saved-services {
@@ -584,8 +584,8 @@
     border-radius: 10px;
     display: grid;
     place-items: center;
-    background: #eef3eb;
-    color: #3e5948;
+    background: #f5e9ec;
+    color: #8a1538;
     font-size: 20px;
     flex-shrink: 0;
 }
@@ -647,7 +647,7 @@
 }
 
 .services-continue button {
-    background: #3e5948;
+    background: #8a1538;
     color: white;
     border: none;
     border-radius: 8px;
@@ -694,20 +694,20 @@
     gap: 16px;
     margin: 22px 0 0;
     padding: 14px 18px;
-    border: 1px solid #dfe3d6;
+    border: 1px solid #e7d2d7;
     border-radius: 14px;
-    background: #f1f3ea;
-    color: #3a443d;
+    background: #f6e7eb;
+    color: #304e43;
 }
 
 .onboarding-resumed p { margin: 0; font-size: 14px; line-height: 1.5; }
-.onboarding-resumed strong { color: #26332c; }
+.onboarding-resumed strong { color: #194032; }
 
 .onboarding-resumed button {
     flex: none;
     border: 0;
     background: none;
-    color: #4f6455;
+    color: #961d3f;
     font: inherit;
     font-size: 13.5px;
     text-decoration: underline;

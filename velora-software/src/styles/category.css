@@ -29,8 +29,8 @@
   padding: 12px 18px 12px 48px;
   border: 1px solid var(--velora-border);
   border-radius: 14px;
-  background: #eef1e8;
-  color: #3d4a42;
+  background: #f4e5e9;
+  color: #4a413d;
   font-size: 14.5px;
   line-height: 1.6;
 }
@@ -151,14 +151,14 @@
   border: 1px solid var(--velora-border);
   border-bottom: none;
   border-radius: 20px 20px 0 0;
-  background: #eceee6;
+  background: #f0e4e7;
 }
 
 .cat-mock-bar > span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #cfd3c7;
+  background: #d7c3c8;
 }
 
 .cat-mock-bar code {
@@ -169,7 +169,7 @@
   padding: 5px 12px;
   border-radius: 999px;
   background: #fff;
-  color: #55635a;
+  color: #635a55;
   font-size: 12.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
