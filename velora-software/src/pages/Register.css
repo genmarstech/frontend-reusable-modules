@@ -4,7 +4,7 @@
   grid-template-columns: 0.9fr 1.1fr;
   background: #fafaf7;
   font-family: 'DM Sans', sans-serif;
-  color: #26342c;
+  color: #184233;
 }
 
 /* BRAND PANEL */
@@ -12,7 +12,7 @@
 .register-brand {
   position: relative;
   min-height: 100vh;
-  background: #354c3d;
+  background: #6e0f2c;
   color: white;
   padding: 45px 9%;
   display: flex;
@@ -61,7 +61,7 @@
 }
 
 .register-logo span {
-  color: #bdcfb9;
+  color: #d6b2bb;
 }
 
 .brand-message {
@@ -73,7 +73,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #c2d2c0;
+  color: #d7bbc2;
   font-size: 10px;
   letter-spacing: 1.8px;
   font-weight: 700;
@@ -90,14 +90,14 @@
 }
 
 .brand-message h1 em {
-  color: #c2d2bd;
+  color: #d8b7bf;
   font-weight: 500;
 }
 
 .brand-message p {
   max-width: 430px;
   font-size: 14px;
-  color: #d1d9d0;
+  color: #dccdd1;
   line-height: 2;
   margin-top: 25px;
 }
@@ -107,7 +107,7 @@
   align-items: center;
   gap: 15px;
   font-size: 11px;
-  color: #c4d0c3;
+  color: #d4bfc4;
 }
 
 .brand-decoration {
@@ -147,7 +147,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #45634e;
+  color: #8d1b3b;
   font-weight: 700;
   text-decoration: none;
 }
@@ -164,7 +164,7 @@
 }
 
 .form-eyebrow {
-  color: #718b73;
+  color: #c3396c;
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -205,9 +205,9 @@
 }
 
 .success-alert {
-  color: #3e704d;
-  background: #edf5ed;
-  border: 1px solid #d7e8d8;
+  color: #921c3d;
+  background: #f7ebee;
+  border: 1px solid #edd2d9;
 }
 
 /* INPUT FIELDS */
@@ -221,7 +221,7 @@
   font-size: 11px;
   font-weight: 700;
   margin-bottom: 9px;
-  color: #455249;
+  color: #524945;
 }
 
 .register-input {
@@ -230,15 +230,15 @@
   align-items: center;
   gap: 12px;
   padding: 0 14px;
-  border: 1px solid #e3e7df;
+  border: 1px solid #e9dde0;
   background: white;
   border-radius: 5px;
   transition: border .2s, box-shadow .2s;
 }
 
 .register-input:focus-within {
-  border-color: #718c74;
-  box-shadow: 0 0 0 3px rgba(98,124,105,.09);
+  border-color: #c4396c;
+  box-shadow: 0 0 0 3px rgba(186, 36, 78,.09);
 }
 
 .register-input.input-error {
@@ -256,7 +256,7 @@
   outline: none;
   border: none;
   background: transparent;
-  color: #28372e;
+  color: #194636;
   font-family: inherit;
   font-size: 12px;
 }
@@ -276,7 +276,7 @@
 }
 
 .password-toggle:hover {
-  color: #405c48;
+  color: #831937;
 }
 
 .field-error {
@@ -296,7 +296,7 @@
 }
 
 .register-terms a {
-  color: #45634e;
+  color: #8d1b3b;
   font-weight: 700;
   text-decoration: none;
 }
@@ -306,7 +306,7 @@
 .register-submit {
   width: 100%;
   min-height: 51px;
-  background: #405b49;
+  background: #821937;
   color: white;
   border: none;
   border-radius: 5px;
@@ -322,7 +322,7 @@
 }
 
 .register-submit:hover:not(:disabled) {
-  background: #293f32;
+  background: #6e0f2c;
   transform: translateY(-2px);
 }
 
@@ -358,7 +358,7 @@
   font-size: 10px;
   color: #a2a89f;
   padding-top: 20px;
-  border-top: 1px solid #eceee8;
+  border-top: 1px solid #f0e6e9;
 }
 
 /* RESPONSIVE */

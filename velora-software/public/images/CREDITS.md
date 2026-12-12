@@ -28,6 +28,7 @@ staff or reviews.
 | `marketing/solutions-spas.webp` | 1200×900 | [19641822](https://www.pexels.com/photo/19641822/) | Jonathan Borba |
 | `marketing/solutions-clinics.webp` | 1200×900 | [7446684](https://www.pexels.com/photo/7446684/) | Gustavo Fring |
 | `marketing/about-studio.webp` | 1200×900 | [7755458](https://www.pexels.com/photo/7755458/) | RDNE Stock project |
+| `marketing/hero-owner.webp` | 675×900 (portrait crop of the same photo) | [7755458](https://www.pexels.com/photo/7755458/) | RDNE Stock project |
 | `marketing/features-online-booking.webp` | 1200×900 | [7433215](https://www.pexels.com/photo/7433215/) | August de Richelieu |
 | `marketing/features-client-records.webp` | 1200×900 | [7697664](https://www.pexels.com/photo/7697664/) | RDNE Stock project |
 | `marketing/features-team-schedule.webp` | 1200×900 | [7697329](https://www.pexels.com/photo/7697329/) | RDNE Stock project |

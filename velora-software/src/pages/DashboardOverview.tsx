@@ -39,11 +39,12 @@ function hourIn(timeZone: string): number {
     return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone }).format(new Date()));
 }
 
-function greeting(timeZone: string): string {
+/** Swahili first, with the English underneath ("Habari za asubuhi" = good morning). */
+function greeting(timeZone: string): { sw: string; en: string } {
     const hour = hourIn(timeZone);
-    if (hour < 12) return "Good morning";
-    if (hour < 17) return "Good afternoon";
-    return "Good evening";
+    if (hour < 12) return { sw: "Habari za asubuhi", en: "Good morning" };
+    if (hour < 17) return { sw: "Habari za mchana", en: "Good afternoon" };
+    return { sw: "Habari za jioni", en: "Good evening" };
 }
 
 /** "Tue, 11 Nov 2026" for a plain YYYY-MM-DD date. */
@@ -203,18 +204,20 @@ function DashboardOverview() {
     const nextStep = setup?.steps.find((s) => !s.done);
     const goToStep = (link: string) => (link === "share" ? share() : navigate(`../${link}`));
 
+    const hello = greeting(timeZone);
+
     return (
         <div className="dashboard-overview ov">
             <header className="ov-header">
                 <div>
                     <EarlyAccessTag />
-                    <h1>
-                        {greeting(timeZone)}
-                        {firstName ? `, ${firstName}` : ""}! <span aria-hidden="true">👋</span>
+                    <h1 lang="sw">
+                        {hello.sw}
+                        {firstName ? `, ${firstName}` : ""}!
                     </h1>
                     <p>
                         {isToday
-                            ? "Here’s what’s happening with your business today."
+                            ? `${hello.en}! Here’s what’s happening with your business today.`
                             : `Here’s how ${longDay(day)} looks for ${business.business_name}.`}
                     </p>
                 </div>

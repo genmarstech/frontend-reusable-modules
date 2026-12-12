@@ -5,8 +5,8 @@
   "start_url": "/businesses",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f8f7f2",
-  "theme_color": "#f8f7f2",
+  "background_color": "#fbf5ee",
+  "theme_color": "#fbf5ee",
   "lang": "en-KE",
   "categories": ["business", "productivity", "lifestyle"],
   "icons": [

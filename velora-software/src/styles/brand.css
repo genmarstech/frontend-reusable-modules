@@ -27,7 +27,7 @@
 .login-logo .brand-mark,
 .register-logo .brand-mark,
 .velora-footer .brand-mark {
-  box-shadow: 0 0 0 1.5px rgba(248, 247, 242, .28);
+  box-shadow: 0 0 0 1.5px rgba(251, 245, 238, .28);
 }
 
 .v-sidebar-logo {
@@ -86,7 +86,7 @@
 }
 
 .bk-powered span {
-  color: #3e5948;
+  color: #8a1538;
   font-family: "Playfair Display", serif;
   font-weight: 700;
   font-size: 14px;
@@ -153,7 +153,7 @@
   justify-content: center;
   min-height: 100vh;
   padding: 40px 24px 60px;
-  background: #f8f7f2;
+  background: #fbf5ee;
   color: #6c746b;
   font-family: "DM Sans", sans-serif;
   text-align: center;
@@ -162,7 +162,7 @@
 
 .v-status-brand {
   margin-bottom: 26px;
-  color: #202b26;
+  color: #15362a;
   font-family: "Playfair Display", serif;
   font-size: 28px;
   font-weight: 700;
@@ -170,7 +170,7 @@
 }
 
 .v-status-brand span {
-  color: #627c69;
+  color: #a3264f;
 }
 
 .v-status-art {
@@ -179,7 +179,7 @@
 
 .v-status-code {
   margin-top: 6px;
-  color: #627c69;
+  color: #a3264f;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -187,7 +187,7 @@
 
 .v-status-page h1 {
   margin: 10px 0 8px;
-  color: #26332c;
+  color: #194032;
   font-family: "Playfair Display", serif;
   font-size: clamp(28px, 4vw, 38px);
   font-weight: 500;

@@ -28,6 +28,7 @@ import "./styles/help.css";
 import "./styles/work.css";
 import "./styles/dialogs.css";
 import "./styles/admin.css";
+import "./styles/kenya.css";
 import { AuthProvider } from "./context/AuthContext.tsx";
 import DefaultRoutes from "./routes/DefaultRoutes";
 import { PageLoading } from "./components/ui";

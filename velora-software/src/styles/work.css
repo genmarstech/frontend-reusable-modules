@@ -68,7 +68,7 @@ button.work-img:hover img { transform: scale(1.03); }
 .work-progress {
     inset: 0;
     justify-content: center;
-    background: rgba(247, 244, 238, .6);
+    background: rgba(251, 245, 238, .6);
 }
 
 .work-tile.is-pending .work-img { cursor: default; }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Brand";
+import { BeadStrip } from "./Kenya";
 import { FEATURES, INDUSTRIES, NAV_PAGES, slugify } from "../pages/marketing/content";
 
 /** Becomes "scrolled" once the page moves, so the bar gains a border and tightens up. */
@@ -94,6 +95,7 @@ function SiteHeader() {
             {/* Outside the header: its backdrop blur would otherwise trap a fixed overlay inside it. */}
             {menuOpen && <button type="button" className="mobile-scrim" aria-label="Close menu" onClick={close} />}
             <header className={`velora-header ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "is-open" : ""}`}>
+                <BeadStrip className="k-header-beads" />
                 <a href="#main" className="skip-link">
                     Skip to content
                 </a>

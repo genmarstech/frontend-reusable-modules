@@ -1,14 +1,19 @@
 # Velora brand
 
 Velora is a calm, capable front desk for salons, barbershops, spas and beauty professionals in Kenya.
-The brand builds on the cream and green look the app already had. Improve it, don't redesign it.
+
+Since December 2026 the look is **"Effortlessly Kenyan"**: maroon and deep green on warm cream, with
+Maasai beadwork, the shuka check, a "Built for Kenya" flag badge and a Nairobi skyline. It should feel
+made in Kenya for Kenyan businesses, not like an imported template. The layout of the site stayed the
+same; colours and Kenyan details changed. The pieces are in `src/components/Kenya.tsx`, their styles and
+the palette in `src/styles/kenya.css`.
 
 ## Logo
 
-- **Mark**: two leaves opening into a "V" around a single bud, on a deep green tile. A business in
+- **Mark**: two leaves (cream and pink) opening into a "V" around a gold bud, on a maroon tile. A business in
   bloom, and a person being looked after. Source: `public/favicon.svg` and `<LogoMark />` in
   `src/components/Brand.tsx` (keep the two in sync).
-- **Wordmark**: `velora.` in Playfair Display Bold, lowercase, with the full stop in sage.
+- **Wordmark**: `velora.` in Playfair Display Bold, lowercase, with the full stop in maroon.
 - Use `<Logo />` (mark + wordmark) inside the page's logo link. Use the mark alone where space is tight
   (favicon, app icon, loading screen, "Powered by").
 - On dark green backgrounds the tile gets a faint light edge (see `src/styles/brand.css`).
@@ -18,24 +23,39 @@ The brand builds on the cream and green look the app already had. Improve it, do
 
 | Role | Hex |
 | --- | --- |
-| Cream (page background) | `#f8f7f2` |
-| Ink (headings, text) | `#202b26` |
-| Deep green (mark, buttons, CTA band) | `#3e5948` / `#354c3d` |
-| Sage (accents, italics) | `#627c69` |
-| Light sage (mark leaf, accents on dark) | `#a8bea9` |
-| Mist (soft fills) | `#edf2ec` |
-| Sand (warm accent in illustrations) | `#efe6d6` |
+| Cream (page background) | `#fbf5ee` |
+| Maroon (mark tile, buttons, accents, italic headline half) | `#8a1538` |
+| Maroon, dark (hover) | `#6e0f2c` |
+| Deep green (headings, dark bands, footer) | `#0f3d2e` |
+| Green (success: confirmed, paid, enabled; WhatsApp) | `#0e6b3e` |
+| Gold (bud, underline swoosh) | `#e0a030` |
+| Pink (mark leaf, accents on dark) | `#f3b6c9` |
+| Blush (soft fills, active menu item) | `#f9e6eb` |
+| Ink (body text) | `#1e1a17` |
+
+Keep success states green and errors red, so maroon never reads as an error.
+
+## Kenyan details
+
+- **Beadwork strip** (`<BeadStrip />`): top of the site header, the footer, the dashboard sidebar,
+  the log in panels and the final call to action. Red, white, blue, gold, black and green blocks.
+- **Shuka check** (`.k-shuka`): the corner of the home hero. Use it small; it is loud.
+- **Built for Kenya** badge (`<BuiltForKenya />`) with the flag, in the hero and footer.
+- **Nairobi skyline** (`<NairobiSkyline />`) behind the hero dashboard.
+- **Swahili greeting** on the dashboard ("Habari za asubuhi"), English underneath.
+- Prices in KES and M-Pesa up front.
 
 ## Type
 
-- **Playfair Display** for headings and the wordmark. Italic sage for the second half of a headline
-  ("Beautifully managed. *Effortlessly organised.*").
+- **Playfair Display** for headings and the wordmark. Italic maroon for the second half of a headline
+  ("Beautifully managed. *Effortlessly Kenyan.*").
+- **Dancing Script** only for the "Beauty. Business. Kenya." line on the home page.
 - **DM Sans** for everything else.
 
 ## Illustrations
 
 `src/components/Illustrations.tsx` holds original line illustrations drawn in SVG: a soft mist blob
-behind, white shapes with a deep green 2.5px outline, sage and sand fills, and a small leaf sprig taken
+behind, white shapes with a maroon 2.5px outline, pink and sand fills, and a small leaf sprig taken
 from the logo. They are decorative by default (`aria-hidden`); pass `title` when the picture carries
 meaning. Add new ones in the same style rather than using stock art. No hotlinked images.
 

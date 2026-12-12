@@ -56,6 +56,7 @@ import { WhatsNewDialog } from "../../components/WhatsNew";
 import { APP_VERSION } from "../../lib/version";
 
 import { rememberLastBusiness } from "../../lib/lastBusiness";
+import { BeadStrip } from "../../components/Kenya";
 import "../DashboardOverview.css";
 import "../../styles/dashboard.css";
 import "../../styles/dashboard-refresh.css";
@@ -332,6 +333,7 @@ function DashboardLayout() {
                 />
             )}
             <aside className="v-sidebar" id="v-sidebar" aria-label="Dashboard navigation">
+                <BeadStrip className="k-sidebar-beads" />
                 <Link to="/" className="v-sidebar-logo" aria-label="Velora home">
                     <Logo />
                 </Link>

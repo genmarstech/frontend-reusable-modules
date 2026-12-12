@@ -23,11 +23,11 @@
   grid-template-rows: auto 1fr auto;
   column-gap: 22px;
   padding: 18px 22px 16px 16px;
-  border: 1px solid #e3eae0;
+  border: 1px solid #eddde1;
   border-radius: 20px;
   background:
-    radial-gradient(120% 140% at 0% 0%, #eef3eb 0%, rgba(238, 243, 235, 0) 60%),
-    linear-gradient(135deg, #f5f8f2 0%, #fbf9f3 100%);
+    radial-gradient(120% 140% at 0% 0%, #f5e9ec 0%, rgba(245, 233, 236, 0) 60%),
+    linear-gradient(135deg, #faf0f3 0%, #fbf9f3 100%);
 }
 
 .v-tips-art {
@@ -44,7 +44,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #4f7058;
+  color: #a01f43;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .18em;
@@ -61,7 +61,7 @@
 
 .v-tips-head h3 {
   margin: 5px 0 10px;
-  color: #1f2b24;
+  color: #13372a;
   font-family: "Playfair Display", serif;
   font-size: 19px;
   font-weight: 500;
@@ -89,7 +89,7 @@
 .v-tips-hide:hover,
 .v-tips-hide:focus-visible {
   background: #fff;
-  color: #1f2b24;
+  color: #13372a;
 }
 
 .v-tips-list {
@@ -127,7 +127,7 @@
 .v-tips-list strong {
   display: block;
   margin-bottom: 2px;
-  color: #26332c;
+  color: #194032;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.35;
@@ -146,24 +146,24 @@
   height: 16px;
   margin-top: 2px;
   fill: none;
-  stroke: #3e5948;
+  stroke: #8a1538;
   stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .v-tips-leaf path:first-child {
-  fill: #c9d7c6;
+  fill: #dcc1c8;
   transition: fill .25s ease;
 }
 
 .v-tips-list li.is-active {
   background: #fffefb;
-  box-shadow: 0 1px 0 #e6ece3, 0 8px 20px rgba(62, 89, 72, .08);
+  box-shadow: 0 1px 0 #efe0e4, 0 8px 20px rgba(127, 24, 53, .08);
 }
 
 .v-tips-list li.is-active .v-tips-leaf path:first-child {
-  fill: #3e5948;
+  fill: #8a1538;
 }
 
 .v-tips-more {
@@ -174,12 +174,12 @@
   padding: 2px 0;
   border: 0;
   background: none;
-  color: #3e5948;
+  color: #8a1538;
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: #c4d2c2;
+  text-decoration-color: #d7bdc4;
   text-underline-offset: 3px;
   cursor: pointer;
 }
@@ -195,10 +195,10 @@
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
-  border: 1px dashed #c4d2c2;
+  border: 1px dashed #d7bdc4;
   border-radius: 10px;
   background: transparent;
-  color: #4f7058;
+  color: #a01f43;
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -207,7 +207,7 @@
 
 .v-tips-show:hover {
   border-style: solid;
-  background: #f3f6f1;
+  background: #f8eff1;
 }
 
 /* Compact (inside modals) and phones: small art beside the heading, one tip
@@ -245,7 +245,7 @@
 
 .v-tips.is-compact .v-tips-list li.is-shown {
   background: #fffefb;
-  box-shadow: 0 1px 0 #e6ece3;
+  box-shadow: 0 1px 0 #efe0e4;
 }
 
 .v-tips.is-compact .v-tips-more {
@@ -281,7 +281,7 @@
 
   .v-tips-list li.is-shown {
     background: #fffefb;
-    box-shadow: 0 1px 0 #e6ece3;
+    box-shadow: 0 1px 0 #efe0e4;
   }
 
   .v-tips-more {

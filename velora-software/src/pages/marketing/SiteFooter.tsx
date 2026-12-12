@@ -1,15 +1,20 @@
 import { Link } from "react-router";
 import { Logo } from "../../components/Brand";
+import { BeadStrip, KenyaFlag } from "../../components/Kenya";
 import { NAV_PAGES } from "./content";
 import { APP_VERSION } from "../../lib/version";
 
 function SiteFooter() {
     return (
         <footer className="velora-footer">
+            <BeadStrip className="k-footer-beads" />
             <Link to="/" className="velora-logo" aria-label="Velora home">
                 <Logo />
             </Link>
             <p>Bookings and appointments, thoughtfully made for businesses in Kenya.</p>
+            <p className="k-footer-built">
+                <KenyaFlag /> Built for Kenya · Prices in KES · Pay by M-Pesa
+            </p>
             <nav aria-label="Footer">
                 {NAV_PAGES.map((page) => (
                     <Link key={page.to} to={page.to}>

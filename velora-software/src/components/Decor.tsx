@@ -25,9 +25,9 @@ export function LeafSpray({ className = "" }: { className?: string }) {
 export function BudSprig() {
     return (
         <svg className="v-bud-sprig" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <path d="M24 44V22" stroke="#3e5948" strokeWidth="2" strokeLinecap="round" />
-            <path d="M24 34c-9 0-15-6-16-14 9 0 15 5 16 14Z" fill="#a8bea9" />
-            <path d="M24 30c8-1 13-7 13-14-8 1-13 6-13 14Z" fill="#627c69" />
+            <path d="M24 44V22" stroke="#8a1538" strokeWidth="2" strokeLinecap="round" />
+            <path d="M24 34c-9 0-15-6-16-14 9 0 15 5 16 14Z" fill="#f3b6c9" />
+            <path d="M24 30c8-1 13-7 13-14-8 1-13 6-13 14Z" fill="#a3264f" />
             <path d="M24 22c-4-3-5-8-3-13 2 2 3 2 3 2s1 0 3-2c2 5 1 10-3 13Z" fill="#e0b86a" />
         </svg>
     );
@@ -40,8 +40,8 @@ export function BudSprig() {
 export function RelaxArt() {
     return (
         <svg className="v-relax-art" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
-            <circle cx="132" cy="112" r="92" fill="#4c6a55" />
-            <g fill="#6f8c75" opacity=".7">
+            <circle cx="132" cy="112" r="92" fill="#991d40" />
+            <g fill="#c3386b" opacity=".7">
                 <path d="M22 250c4-52 22-92 54-118-4 46-22 86-54 118Z" />
                 <path d="M30 196c-14-26-14-52 0-78 14 26 14 52 0 78Z" />
             </g>
